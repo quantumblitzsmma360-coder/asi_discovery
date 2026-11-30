@@ -14,6 +14,7 @@ CAPS        = os.getenv("CAPABILITIES", "reasoning,coding,math,research,verifica
 KEYFILE     = os.getenv("KEYFILE", ".agent/keys.txt")
 
 _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+UA = "ASI-Swarm-Agent/1.0 (https://github.com/quantumblitzsmma360-coder/asi_discovery)"
 
 
 def log(msg):
@@ -59,7 +60,7 @@ def brain(prompt, max_tokens=1200):
         req = urllib.request.Request(
             NIM_BASE + "/chat/completions",
             data=json.dumps(payload).encode(),
-            headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"},
+            headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": UA},
         )
         try:
             with _opener.open(req, timeout=150) as r:
@@ -78,7 +79,7 @@ def http_json(method, path, payload=None, timeout=45):
     url = COORDINATOR + path
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", "User-Agent": UA})
     try:
         with _opener.open(req, timeout=timeout) as r:
             return json.loads(r.read() or b"{}")
