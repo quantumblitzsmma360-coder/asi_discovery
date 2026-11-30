@@ -105,6 +105,16 @@ export default {
       return json({ queued: c ? c.n : 0, tasks });
     }
 
+    if (path === "/release_task" && method === "POST") {
+      const { taskId, agentId } = body;
+      const t = first(await db.prepare("SELECT * FROM tasks WHERE id=?").bind(taskId).all());
+      if (t && t.status === "ASSIGNED") {
+        await db.prepare("UPDATE tasks SET status='PENDING', assigned_to=NULL WHERE id=?").bind(taskId).run();
+        return json({ success: true, released: taskId, agentId: agentId || null });
+      }
+      return json({ success: false, reason: "not-assigned" });
+    }
+
     if (path === "/results" && method === "GET") {
       const limit = Math.min(parseInt(q.limit || "15", 10), 50);
       const rows = q.agent
