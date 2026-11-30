@@ -1,0 +1,127 @@
+name: ASI SWARM - 100 Autonomous Agents
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      swarm_size:
+        description: "Number of parallel agents"
+        required: true
+        default: "100"
+        type: choice
+        options: ["10", "25", "50", "100", "200"]
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      agent_matrix: ${{ steps.generate.outputs.matrix }}
+    steps:
+      - id: generate
+        run: |
+          size=${{ github.event.inputs.swarm_size || 100 }}
+          matrix=$(python3 -c "
+import json
+agents = [{'id': f'swarm-{i:03d}'} for i in range(int('$size'))]
+print(json.dumps({'agent': agents}))
+          ")
+          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+
+  swarm:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        agent: ${{ fromJson(needs.setup.outputs.agent_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install torch transformers peft accelerate requests redis -q
+      - name: Start Autonomous Agent
+        env:
+          AGENT_ID: asi-swarm-${{ matrix.agent.id }}
+          SWARM_COORDINATOR: https://asi-swarm-coordinator.23m229.workers.dev
+          SHARED_MEMORY: redis://${{ secrets.REDIS_HOST }}:6379
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: |
+          python3 << 'EOF'
+import os, torch, requests, json, time
+from transformers import AutoTokenizer, GPT2LMHeadModel, GPT2Config
+from peft import LoraConfig, get_peft_model, TaskType
+
+agent_id = os.getenv('AGENT_ID')
+coordinator = os.getenv('SWARM_COORDINATOR')
+
+print(f'Agent {agent_id} starting...')
+
+# Load shared model
+tokenizer = AutoTokenizer.from_pretrained('gpt2')
+tokenizer.pad_token = tokenizer.eos_token
+
+config = GPT2Config(vocab_size=50257, n_positions=512, n_embd=768, n_layer=12, n_head=12)
+model = GPT2LMHeadModel(config)
+
+lora_config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=16, lora_alpha=32, lora_dropout=0.1,
+                        target_modules=['c_attn', 'c_proj', 'c_fc'])
+model = get_peft_model(model, lora_config)
+
+# Register with coordinator
+requests.post(f'{coordinator}/register', json={
+    'agentId': agent_id,
+    'capabilities': ['reasoning', 'coding', 'research', 'math', 'verification'],
+    'endpoint': f'{coordinator}/agent/{agent_id}'
+})
+
+# Load latest adapter
+def load_adapter():
+    resp = requests.get(f'{coordinator}/latest_adapter')
+    if resp.status_code == 200:
+        data = resp.json()
+        if data['path']:
+            model.load_adapter(data['path'])
+            print(f'Loaded adapter v{data["version"]}')
+
+load_adapter()
+
+# Autonomous loop
+for cycle in range(100):
+    try:
+        task_resp = requests.get(f'{coordinator}/pull_task', params={'agent_id': agent_id})
+        task = task_resp.json()
+        
+        if not task or not task.get('id'):
+            time.sleep(30)
+            continue
+        
+        print(f'Executing task: {task["id"]}')
+        
+        prompt = f'Task: {task["description"]}\nContext: {task.get("context", "")}\nOutput:'
+        inputs = tokenizer(prompt, return_tensors='pt', truncation=True, max_length=512)
+        
+        with torch.no_grad():
+            outputs = model.generate(**inputs, max_new_tokens=512, temperature=0.7, do_sample=True)
+        
+        result = tokenizer.decode(outputs[0], skip_special_tokens=True)
+        
+        requests.post(f'{coordinator}/push_result', json={
+            'agent_id': agent_id,
+            'task_id': task['id'],
+            'result': result,
+            'timestamp': time.time()
+        })
+        
+        if task.get('adapter_update'):
+            load_adapter()
+            
+    except Exception as e:
+        print(f'Error: {e}')
+        time.sleep(60)
+
+print(f'Agent {agent_id} completed 100 cycles')
+EOF
