@@ -12,8 +12,12 @@ on:
 # started, so no agent ever lived long enough to finish a task and the
 # shared store received nothing.
 concurrency:
+  # One fleet at a time. The run is short, so it finishes long before the
+  # next scheduled one, and the previous run is cancelled only if it is
+  # somehow still going. Without a group the runs piled up: three runs
+  # with two hundred and forty four jobs waiting for twenty runners.
   group: asi-swarm
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
