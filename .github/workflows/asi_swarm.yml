@@ -79,6 +79,9 @@ jobs:
           AGENT_ID: asi-swarm-${{ matrix.worker }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          MODEL: nvidia/nemotron-3-ultra-550b-a55b
+          NIM_BASE_URL: https://integrate.api.nvidia.com/v1
+          SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
         run: |
           python3 swarm_agent.py "$AGENT_ID"
 
