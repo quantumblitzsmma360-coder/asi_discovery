@@ -2,21 +2,35 @@ name: ASI SWARM - 100 Autonomous Agents
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Every twenty minutes. The run has to finish inside the gap, because
+    # the next run would otherwise cancel this one.
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 
+# The concurrency group does NOT cancel the running one. Without it every
+# scheduled run cancelled the previous run's hundred jobs the moment it
+# started, so no agent ever lived long enough to finish a task and the
+# shared store received nothing.
+concurrency:
+  group: asi-swarm
+  cancel-in-progress: false
+
 env:
-  SWARM_COORDINATOR: https://asi-swarm-coordinator.23m229.workers.dev
+  SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
   NIM_BASE_URL: https://integrate.api.nvidia.com/v1
   MODEL: nvidia/nemotron-3-ultra-550b-a55b
 
 jobs:
   swarm:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    # Shorter than the gap between the scheduled runs, so a run finishes
+    # before the next one begins.
+    timeout-minutes: 18
     strategy:
       fail-fast: false
-      max-parallel: 50
+      # The agents run for minutes, not hours, so all hundred can run at
+      # once and the whole fleet is up in one cycle.
+      max-parallel: 100
       matrix:
         worker: ["001","002","003","004","005","006","007","008","009","010",
                  "011","012","013","014","015","016","017","018","019","020",
@@ -72,17 +86,3 @@ jobs:
           path: .agent/
           retention-days: 3
           if-no-files-found: ignore
-
-  supervisor:
-    runs-on: ubuntu-latest
-    timeout-minutes: 100
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Run swarm supervisor
-        env:
-          SWARM_COORDINATOR: https://asi-swarm-coordinator.23m229.workers.dev
-        run: python3 swarm_supervisor.py
