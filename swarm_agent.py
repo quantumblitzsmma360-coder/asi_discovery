@@ -19,6 +19,8 @@ MAX_WAIT_S  = int(os.getenv("MAX_WAIT_SECONDS", "600"))
 MAX_RUN_S = int(os.getenv("SWARM_MAX_RUN_S", "960"))
 MAX_CYCLES = int(os.getenv("SWARM_MAX_CYCLES", "40"))
 MAX_IDLE = int(os.getenv("SWARM_MAX_IDLE", "3"))
+MODEL = os.getenv("MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+NIM_BASE = os.getenv("NIM_BASE_URL", "https://integrate.api.nvidia.com/v1")
 
 _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -27,23 +29,88 @@ def log(msg):
     print("[" + AGENT_ID + "] " + msg, flush=True)
 
 
-def brain(prompt):
-    payload = {"description": prompt, "context": {"agent": AGENT_ID}}
-    req = urllib.request.Request(BRAIN + "/brain/solve", data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "User-Agent": UA})
+def _keys():
+    """The NVIDIA keys, from the secret the workflow wrote."""
     try:
-        with _opener.open(req, timeout=900) as r:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            ".agent", "keys.txt")
+        txt = open(path, encoding="utf-8", errors="replace").read()
+    except Exception:
+        return []
+    out = []
+    for line in txt.splitlines():
+        line = line.strip()
+        if line and line not in out:
+            out.append(line)
+    return out
+
+
+def _looks_like_work(txt):
+    """Is this a deliverable, or a verdict?
+
+    A classifier answers in the shape of a verdict, and the safety guard
+    answered a code request with {"User Safety": "safe"}, which would
+    have been passed on as the result.
+    """
+    t = (txt or "").strip()
+    if len(t) < 40:
+        return False
+    if t.startswith("{") and t.endswith("}") and "safe" in t.lower() and len(t) < 120:
+        return False
+    return True
+
+
+def brain_direct(prompt, key, max_tokens=4000):
+    """Call NVIDIA directly.
+
+    The cloud agents had no brain to call: the brain service only ever ran
+    on the local box, and the agent's default was its own localhost, so
+    every agent registered, heartbeated and then produced nothing. The
+    keys are in the repository secret, so the agent calls the provider
+    itself.
+    """
+    msgs = [{"role": "user", "content": prompt}]
+    payload = {"model": MODEL, "messages": msgs,
+               "max_tokens": max_tokens, "temperature": 0.6}
+    req = urllib.request.Request(
+        NIM_BASE + "/chat/completions",
+        data=json.dumps(payload).encode(), method="POST",
+        headers={"Authorization": "Bearer " + key,
+                 "Content-Type": "application/json", "User-Agent": UA})
+    try:
+        with _opener.open(req, timeout=240) as r:
             j = json.loads(r.read() or b"{}")
-        out = j.get("result") or ""
-        if out:
-            return out, True
-        return "", False
     except urllib.error.HTTPError as e:
-        if e.code in (429, 503):
-            return "", False   # saturated -> retry, do not release
         return "", False
     except Exception:
         return "", False
+    msg = ((j.get("choices") or [{}])[0].get("message") or {})
+    txt = msg.get("content") or msg.get("reasoning_content") or ""
+    if not _looks_like_work(txt):
+        return "", False
+    return txt, True
+
+
+def brain(prompt):
+    # the local brain service first, if it is there
+    if BRAIN and not BRAIN.startswith("http://127.0.0.1"):
+        payload = {"description": prompt, "context": {"agent": AGENT_ID}}
+        req = urllib.request.Request(BRAIN + "/brain/solve", data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json", "User-Agent": UA})
+        try:
+            with _opener.open(req, timeout=900) as r:
+                j = json.loads(r.read() or b"{}")
+            out = j.get("result") or ""
+            if out:
+                return out, True
+        except Exception:
+            pass
+    # then the provider, with each key in turn
+    for k in _keys():
+        out, ok = brain_direct(prompt, k)
+        if ok:
+            return out, True
+    return "", False
 
 
 def http_json(method, path, payload=None, timeout=45):
