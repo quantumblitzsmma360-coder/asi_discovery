@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
+      # One bad benchmark must not cancel the other nine workers.
+      fail-fast: false
       matrix:
         worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         include:

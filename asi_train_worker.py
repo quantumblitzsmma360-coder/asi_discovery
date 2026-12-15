@@ -8,7 +8,6 @@ Run by .github/workflows/asi_training.yml with the environment variables:
     CONFIG      the benchmark name (mmlu, gsm8k, humaneval, bbh_*)
 """
 import os
-import json
 
 import numpy as np
 import torch
@@ -60,6 +59,15 @@ def load_benchmark(config_name):
     return load_dataset(ds_name, cfg)
 
 
+def pick_split(dataset):
+    """Some datasets (BBH) ship only a test split, never a train split."""
+    available = list(dataset.keys())
+    for name in ("train", "validation", "test"):
+        if name in available:
+            return dataset[name]
+    raise RuntimeError("no usable split in %s (have %s)" % (CONFIG, available))
+
+
 def tokenize_fn(examples):
     if CONFIG == "mmlu":
         texts = [
@@ -77,7 +85,10 @@ def tokenize_fn(examples):
 
 def main():
     dataset = load_benchmark(CONFIG)
-    train_data = dataset["train"].shuffle(seed=SEED).select(range(min(1000, len(dataset["train"]))))
+    split = pick_split(dataset)
+    print("Worker %s using split of %d examples" % (WORKER_ID, len(split)))
+
+    train_data = split.shuffle(seed=SEED).select(range(min(1000, len(split))))
 
     tokenized = train_data.map(tokenize_fn, batched=True, remove_columns=train_data.column_names)
     tokenized.set_format("pt", columns=["input_ids", "attention_mask"])
