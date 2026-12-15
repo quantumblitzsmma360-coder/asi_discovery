@@ -1,0 +1,19 @@
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install
+        run: pip install z3-solver
+      - name: the certificates
+        run: python verifier.py
+      - name: the test
+        run: python -m pytest -q test_verifier.py || python test_verifier.py

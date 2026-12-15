@@ -33,7 +33,16 @@ CONFIG = os.environ.get("CONFIG", "mmlu")
 SEED = 137
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOKENIZER_DIR = os.path.join(HERE, "gpt2_tokenizer")
+
+# The gpt2 tokenizer is committed next to this worker. Look in the obvious
+# places so the path works no matter where the worker is invoked from.
+_TOKENIZER_CANDIDATES = [
+    os.path.join(HERE, "gpt2_tokenizer"),
+    os.path.join(HERE, "asi", "gpt2_tokenizer"),
+    os.path.join(os.getcwd(), "gpt2_tokenizer"),
+    os.path.join(os.getcwd(), "asi", "gpt2_tokenizer"),
+]
+TOKENIZER_DIR = next((p for p in _TOKENIZER_CANDIDATES if os.path.isdir(p)), None)
 
 torch.manual_seed(SEED + WORKER_ID)
 np.random.seed(SEED + WORKER_ID)
@@ -41,12 +50,11 @@ np.random.seed(SEED + WORKER_ID)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Worker %s (%s): %s" % (WORKER_ID, CONFIG, device))
 
-if os.path.isdir(TOKENIZER_DIR):
+if TOKENIZER_DIR:
     tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_DIR, local_files_only=True)
     print("tokenizer loaded locally from %s" % TOKENIZER_DIR)
 else:
-    tokenizer = AutoTokenizer.from_pretrained("gpt2")
-    print("tokenizer fetched from the hub")
+    raise RuntimeError("gpt2_tokenizer not found in %s" % _TOKENIZER_CANDIDATES)
 tokenizer.pad_token = tokenizer.eos_token
 
 config = GPT2Config(

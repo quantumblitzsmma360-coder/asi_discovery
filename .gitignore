@@ -135,3 +135,6 @@ swarm_brain_v1/tokenizer_config.json
 # the runner cannot resolve cdn-lfs.huggingface.co
 !asi/gpt2_tokenizer/
 !asi/gpt2_tokenizer/**
+
+# the nested git dir of the old verifier-pack submodule
+_verifier_pack_dotgit.bak/
