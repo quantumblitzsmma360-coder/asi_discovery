@@ -93,9 +93,7 @@ cf_credential.py
 credential_keeper.py
 hcaptcha_token.txt
 kaggle_out_merge_b/swarm_brain_v1/tokenizer.json
-tokenizer.json
 kaggle_out_merge_b/swarm_brain_v1/tokenizer_config.json
-tokenizer_config.json
 kaggle_out_merge_v10/swarm_brain_v1/tokenizer.json
 kaggle_out_merge_v10/swarm_brain_v1/tokenizer_config.json
 kaggle_out_v11/out-BBH_bool/tokenizer.json
@@ -138,3 +136,5 @@ swarm_brain_v1/tokenizer_config.json
 
 # the nested git dir of the old verifier-pack submodule
 _verifier_pack_dotgit.bak/
+!gpt2_tokenizer/
+!gpt2_tokenizer/**
