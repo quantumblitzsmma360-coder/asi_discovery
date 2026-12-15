@@ -1,0 +1,464 @@
+[
+ {
+  "name": "ac.compare/air-conditioners",
+  "description": "US space heaters, air purifiers, humidifiers, dehumidifiers and ACs in stock, with dated prices.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ac.inference.sh/mcp",
+  "description": "run any ai model. compose agents, stack knowledge, connect tools. one api, pay per run.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ac.mizan/registry",
+  "description": "Player ban records from 560+ game community ban lists, with Steam's own bans. Reads need no key.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ac.snag/snag",
+  "description": "Gives your coding agent the captured console, network, replay and screenshot evidence for a bug.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ac.tandem/docs-mcp",
+  "description": "Remote MCP server for Tandem docs, install guides, SDKs, workflows, and agent setup help.",
+  "repo": "https://github.com/frumu-ai/tandem",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "academy.apexai/apex-ai-academy",
+  "description": "Co-Learn with your Agent: fact-checked AI lessons with Human and Agent views.",
+  "repo": "https://github.com/ApexAI-Academy/sample-agents",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "academy.ase/periodic-system",
+  "description": "Practices for building software with coding agents, each with a test you check on your repo.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "academy.jasonlau/classes",
+  "description": "Vibe coding classes for teens in Hong Kong: class info, AI tool age limits, guides, enquiries.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "academy.mycontent/google-ads",
+  "description": "Google Ads reporting and reviewable change plans using your own Google authorization.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "academy.serviceengineer/se-ai",
+  "description": "Medical equipment troubleshooting and spare parts lookup for biomedical and service engineers.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.apogee/apogee",
+  "description": "Bulk-launch and manage ads across many Meta, TikTok and Snapchat ad accounts for agencies.",
+  "repo": "https://github.com/ApogeeGIT/apogee-mcp",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.getle/leads",
+  "description": "Find B2B leads with verified work emails, find and verify emails, and run cold email outreach.",
+  "repo": "https://github.com/Adgrowofficial/getlead-mcp",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.inside/inside-ads",
+  "description": "Telegram ad exchange: estimate reach and cost with no account, then create and run campaigns.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.pantheon/mcp",
+  "description": "Meta ads library, competitor ads, brand voice, avatars and offer briefs from your Pantheon account.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.tide/mcp",
+  "description": "Sui blockchain data in plain English: transactions, wallets, coins, balances, fund flows and SQL.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ad.tributs/mcp",
+  "description": "Read-only access to Andorran accounting and tax data in Tributs: invoices, bank, IGI filings.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.alexeysound/alexey-sound",
+  "description": "Find and book a location sound recordist / production sound mixer in Dubai and the UAE.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.beachclubs/mcp",
+  "description": "Search UAE beach clubs, day pass prices, amenities, opening hours and events across all 7 emirates.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.begad/account",
+  "description": "Your Begad orders with live tracking, cart and wishlist, after you approve access (OAuth).",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.begad/shop",
+  "description": "Search and compare products on Begad, a UAE marketplace: deals, delivery fees, tracking, cart links.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.brainy.tax/uae-tax-rules",
+  "description": "Read-only UAE Corporate Tax, VAT and e-invoicing calculators with official legal citations.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.brainy.tipline/gta6",
+  "description": "Unofficial GTA 6 guide: sourced facts on characters, places, vehicles and release times.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.brainy/brainy-48",
+  "description": "Custom, model-agnostic AI automation. Free 48h diagnosis, receipts-to-Excel.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.brainy/grocery-prices",
+  "description": "Source-backed UAE costs: groceries, schools, housing, transport, utilities, telecom and relocation",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.datadubai/dubai-real-estate",
+  "description": "Dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.",
+  "repo": "https://github.com/datadubai/dubai-real-estate-dld",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.discond/discond",
+  "description": "UAE restaurant picks and live discounts across Fazaa, The Entertainer, Talabat and more.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.easyvoice/tts",
+  "description": "Hosted text-to-speech MCP server: 66 voices in 9 languages, long-form narration, podcasts.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.employerofrecord/moha",
+  "description": "Hire in the UAE without a local company: guide, quotes and accounts via an Employer of Record.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.employerofrecord/moha-account",
+  "description": "Act in your Moha workspace (OAuth): team, hires, approvals, time off, expenses, payroll.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.framerfy/store-builder",
+  "description": "Build a Shopify-backed Framer store: sync products, theme, cart, checkout, publish and verify.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.genosys/genosys",
+  "description": "Shop GENOSYS Korean skincare in the UAE from chat: find products, AED prices, order and pay.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.grovisor/grotax",
+  "description": "UAE Corporate Tax: CT computation, SBR, penalties, free zone test, TP and health-check.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.mrk/dubai-property",
+  "description": "Dubai real estate data: 2,400+ projects, developers, communities, purchase costs and Golden Visa.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.plantguide/dubai-gardening",
+  "description": "What to plant in Dubai, indoor plants, plant care in the heat, garden styles and Garden Care prices.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.projectory/mcp",
+  "description": "Find UAE off-plan developments, registered residential sales and research reports.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.propick/propick",
+  "description": "Manage your real-estate stock on Propick (Dubai): bulk listing sync, lookups and run reports.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.waggle/fenlight",
+  "description": "Google search results, forum threads, local and shopping data, keyword ideas, AI answer tracking.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ae.waggle/vera",
+  "description": "Scrape, search and extract the public web. 3,000 free credits at https://vera.waggle.ae/signup",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "aero.avioverse/library",
+  "description": "EASA regulations with AMC and GM, and EASA definitions, read-only, each with its page to cite",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "aero.events/events",
+  "description": "Find aviation events: airshows, fly-ins, workshops and club meets. Public and read-only.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "africa.divisi/divisi",
+  "description": "Farm, trade and learn together: what to plant and when, what ails a crop, prices near you.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "africa.lomi/mcp",
+  "description": "lomi. payments. https://mcp.lomi.africa/mcp and guest https://mcp.lomi.africa/mcp/guest",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "africa.startuplist/mcp",
+  "description": "Research African startups, investors and funding rounds, with source links on every record.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "africa.ugc/ugc",
+  "description": "The Human Ad Network. Campaigns, clipping, and Clip Studio from chat.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ag.hood/name-service",
+  "description": "Resolve .hood names on Robinhood Chain \u2014 forward/reverse, text records, availability & pricing.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ag.kaswari/kaswari-ag",
+  "description": "Kaswari Ag listings, farm comps, and crop envelopes. Public tools omit a key.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.almostimpossible/site",
+  "description": "Read-only access to the Almost Impossible agency website: case studies, team, news and pages.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.extremely/agency",
+  "description": "Your agency of AI agents in your AI app: what agents did, approvals, requests, jobs and reports.",
+  "repo": "https://github.com/maxkxd/extremely-autonomous-agents",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.goji/goji",
+  "description": "Answers on AEO, SEO, web and brand from GOJI's published material. Melbourne, Australia.",
+  "repo": "https://github.com/goji-agency/goji-mcp",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.granek.signal/signal",
+  "description": "B2B sales intelligence: companies with a fresh buying trigger, dossiers, decision makers, sources.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.justidea/justidea-agency",
+  "description": "Services, prices, inquiries and free analytics, AI and Google visibility scans by JustIdea, Poland.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.kesey/pretrip",
+  "description": "Screen regulated-health marketing copy against source-cited rulesets, all 50 states.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.lona/trading",
+  "description": "Backtest, optimize and walk-forward test trading strategies from AI agents on 80,000+ symbols",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.ottobot/business-contact-finder",
+  "description": "Check how to contact a business website, and whether that contact path actually works.",
+  "repo": "https://github.com/modelcontextprotocol/registry",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.ottobot/contractor-license-changes",
+  "description": "Did this contractor's licence change? Observed lapses and reinstatements, not a snapshot.",
+  "repo": "https://github.com/modelcontextprotocol/registry",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.shipmate/shipready-mcp",
+  "description": "Local scan of Next.js, Supabase and Stripe repos for missing RLS, leaked secrets, unsigned webhooks",
+  "repo": "https://github.com/Shipmate-agency/shipready-mcp",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.thebureauoflostcontext/bureau-public",
+  "description": "Bureau-operated public read-only MCP service for public Context Packets and Cases.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.thirdhemisphere/ai-authority-index",
+  "description": "Read-only CRISP scores and AI visibility data from Third Hemisphere's AI Authority Index.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "agency.zoll/ausfuhr",
+  "description": "Regeln und Suchen zur Ausfuhr aus der EU: Kumulierung, Pr\u00e4ferenznachweis, Incoterms, Warennummer",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.0si/disclosures",
+  "description": "Korean (DART/KIND) and US SEC filings with AI summaries, direction labels and market reaction.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.1325/mcp",
+  "description": "Verified directory of 47,000+ Black-owned U.S. businesses. Search, profiles, maps, rewards.",
+  "repo": "https://github.com/1325ai/1325ai",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.13f/mcp",
+  "description": "Public-filing data: 13F fund holdings, insider and Congress stock trades, lobbying, contracts.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.1alexander/ai-visibility-tracker",
+  "description": "Track brand mentions, citations and competitor visibility across ChatGPT, Gemini, Perplexity & more.",
+  "repo": "https://github.com/1alexander-ai/ai-visibility-tracker-mcp",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.1clickwebsite/mcp",
+  "description": "Build and edit WordPress websites for local service businesses and run Lead Gen demo-site batches.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.1court.state/court-directory",
+  "description": "US county court directory: clerk, courthouse address, e-filing, filing fees, and case lookup.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ },
+ {
+  "name": "ai.28in28/agent-service-desk",
+  "description": "Check SPF/DKIM/DMARC of a domain, get a non-binding Fix & Verify quote, re-verify after the DNS fix.",
+  "repo": "",
+  "url": "",
+  "version": ""
+ }
+]

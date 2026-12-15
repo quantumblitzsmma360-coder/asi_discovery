@@ -1,0 +1,15 @@
+{
+  "id": "thamizhamudhuj/asi-swarm-brain-v2-longctx",
+  "title": "ASI Swarm Brain V2 Longctx",
+  "code_file": "swarm_brain_merge_gpu.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "thamizhamudhuj/asi-swarm-collective-findings"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

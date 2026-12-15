@@ -1,0 +1,60 @@
+{
+ "published": [
+  "idea-d28f845a4f0055",
+  "idea-e59df30cae7c1b",
+  "idea-2791f9d3a192f1",
+  "idea-9687f1915a8f80",
+  "idea-dbda284972c268",
+  "idea-6815e87586cead",
+  "idea-8c292ff324a6ed",
+  "idea-1ae4c8e03ebe21",
+  "idea-c2e136289243d9",
+  "idea-6c36a4cd6e4d18",
+  "idea-e6ff1d6445a6b2",
+  "idea-c8b00f633c2e1f",
+  "idea-3f0d1d617fee4f",
+  "idea-96bbcd6af7c673",
+  "idea-509674be0d33a7",
+  "idea-c53d7e63e6b516",
+  "idea-3b8cd7e5096eae",
+  "idea-5f0bdc5d9202cc",
+  "idea-7ad3342e9f345c",
+  "idea-e0a189cac6d22d",
+  "idea-da242838c77af8",
+  "idea-fb1d6bb4f0343e",
+  "idea-3f28eb44bf2619",
+  "idea-8244b61ae985a3",
+  "idea-db655393f70404",
+  "idea-e85529d2335616",
+  "idea-cee509db7df52f",
+  "idea-c3b22a58d0293b",
+  "idea-cd21dbe178fcde",
+  "idea-31e11a1867a2d3",
+  "idea-a7f2b20043fbf8",
+  "idea-24a4295c16db6b",
+  "idea-695c4bcc2ef2fb",
+  "idea-287a708607d7e6",
+  "idea-485b2e19079a0e",
+  "idea-666086c23c4397",
+  "idea-44b3d98d1b20e3",
+  "idea-72c6ae3d03f81e",
+  "idea-e49b92b4abc726",
+  "idea-6247b6322c510b",
+  "idea-f23be628079a98",
+  "idea-e058b9b4116e62"
+ ],
+ "last_publish": {
+  "tantive": 1797326767,
+  "now": 1797326767
+ },
+ "cycles": 157,
+ "topics": [
+  "for a fixed contraction constant k in [0, 1/2] and radius r in (0, 100], the intelligence measure I(W) is non-",
+  "for a fixed contraction constant k in [0, 1/2] and radius r in (0, 100], the intelligence measure I(W) is non-"
+ ],
+ "colony_titles": [
+  "findings|for a fixed contraction constant k in [0, 1/2] and radius r in (0, 100], the intelligence measure I(W) is non-",
+  "science|for any weights x1, x2, the quantity x1*x1 + x2*x2 is non-negative",
+  "ai-agents|for any certified radius r and contraction constant k in [0, 1/2], the intelligence measure I satisfies I >= l"
+ ]
+}

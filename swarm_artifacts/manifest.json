@@ -1,0 +1,74 @@
+[
+  {
+    "file": "swarm_artifacts/h-1796047047-151-a88f625eefaf-0.py",
+    "agent": "asi-swarm-036",
+    "task": "h-1796047047-151",
+    "chars": 487
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-151-a88f625eefaf-1.py",
+    "agent": "asi-swarm-036",
+    "task": "h-1796047047-151",
+    "chars": 499
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-154-599572c5000c-8.py",
+    "agent": "asi-swarm-016",
+    "task": "h-1796047047-154",
+    "chars": 532
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-154-599572c5000c-9.py",
+    "agent": "asi-swarm-016",
+    "task": "h-1796047047-154",
+    "chars": 518
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-133-ad7864179e81-0.py",
+    "agent": "local-swarm-05",
+    "task": "h-1796047047-133",
+    "chars": 711
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-133-1f6db1e3f6a2-0.py",
+    "agent": "local-swarm-03",
+    "task": "h-1796047047-133",
+    "chars": 448
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-118-5e0f4cf51945-0.py",
+    "agent": "local-swarm-01",
+    "task": "h-1796047047-118",
+    "chars": 1280
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-118-5e0f4cf51945-1.py",
+    "agent": "local-swarm-01",
+    "task": "h-1796047047-118",
+    "chars": 1377
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-136-60880c3d3063-1.py",
+    "agent": "asi-swarm-016",
+    "task": "h-1796047047-136",
+    "chars": 437
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-136-60880c3d3063-2.py",
+    "agent": "asi-swarm-016",
+    "task": "h-1796047047-136",
+    "chars": 1205
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-136-60880c3d3063-3.py",
+    "agent": "asi-swarm-016",
+    "task": "h-1796047047-136",
+    "chars": 754
+  },
+  {
+    "file": "swarm_artifacts/h-1796047047-109-71c4a6cfb67f-2.py",
+    "agent": "local-swarm-04",
+    "task": "h-1796047047-109",
+    "chars": 256
+  }
+]

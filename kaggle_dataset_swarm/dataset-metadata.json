@@ -1,0 +1,10 @@
+{
+  "title": "ASI Swarm Collective Findings",
+  "id": "thamizhamudhuj/asi-swarm-collective-findings",
+  "licenses": [{"name": "CC0-1.0"}],
+  "keywords": ["asi", "swarm", "collective", "reasoning"],
+  "subtitle": "Task and solution pairs produced by the ASI Swarm",
+  "description": "Every task the swarm solved and the answer the frontier brain gave. This is the collective memory the shared model is trained on.",
+  "resources": [{"path": "swarm_results.json"}],
+  "isPrivate": true
+}

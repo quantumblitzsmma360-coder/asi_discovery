@@ -1,0 +1,8 @@
+{
+ "mistralai/mistral-large-4-1t-a52b": 9.493602342661912,
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 41.91362395423592,
+ "nvidia/nemotron-3-ultra-550b-a55b": 11.692919466324101,
+ "nvidia/nemotron-3.5-lightning-30b-a3b": 23.284749951963956,
+ "nvidia/nemotron-3.5-super-vl-120b-a12b": 19.5258555916402,
+ "stepfun-ai/step-5-preview": 20.42387544171645
+}

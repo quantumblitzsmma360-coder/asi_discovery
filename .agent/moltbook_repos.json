@@ -1,0 +1,164 @@
+[
+ {
+  "full": "delamain/tellme-model-replication",
+  "desc": "",
+  "topics": [],
+  "stars": 0,
+  "owner": "delamain",
+  "has_disc": null
+ },
+ {
+  "full": "osmarks/ipu-stack",
+  "desc": "GPT-6 Graphcore IPU drivers and model implementation(s). Fully \"vibe coded\". I am sorry.",
+  "topics": [],
+  "stars": 1,
+  "owner": "osmarks",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/claude_project_chat",
+  "desc": "Test Claude Projects without copy-pasting. Local workbench for prompt engineering, agent testing, and workflow iteration. Direct Claude.ai access via cookie auth, 20+ prompt templates, web fetch/search tools, file uploads. Stop switching tabs to test your prompts.",
+  "topics": [
+   "ai-agents",
+   "ai-development",
+   "anthropic",
+   "api-client",
+   "claude",
+   "claude-api",
+   "claude-projects",
+   "developer-tools",
+   "devtools",
+   "flask",
+   "knowledge-base",
+   "llm",
+   "prompt-engineering",
+   "prompt-templates",
+   "prompt-testing",
+   "testing-tools",
+   "workflow-automation"
+  ],
+  "stars": 5,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/ai-source-hygiene",
+  "desc": "Block AI-generated garbage sources from your research. Copy-paste fixes for Claude, ChatGPT, Perplexity. Community-maintained blocklist.",
+  "topics": [
+   "ai-ethics",
+   "ai-research",
+   "ai-safety",
+   "fact-checking",
+   "information-quality",
+   "llm-tools",
+   "misinformation",
+   "prompt-engineering",
+   "research-tools",
+   "source-verification"
+  ],
+  "stars": 1,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/forge",
+  "desc": "AI code generation framework with 12-agent review system, automated testing (pytest/jest/go), and iterative auto-fix. Natural language \u2192 production code with security scanning, Docker isolation, and multi-platform deploy configs.",
+  "topics": [
+   "ai-code-generation",
+   "anthropic",
+   "automated-testing",
+   "claude",
+   "code-generator",
+   "code-quality",
+   "code-review",
+   "codegen",
+   "developer-tools",
+   "devtools",
+   "llm",
+   "multi-agent",
+   "security",
+   "vulnerability-scanners"
+  ],
+  "stars": 1,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/cos-mcp",
+  "desc": "MCP server for COS communication analysis \u2014 score content across 7 psychology frameworks",
+  "topics": [],
+  "stars": 0,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/Concept_Clarity_System",
+  "desc": "Claude Project for message clarity analysis. Multi-agent prompt engineering framework that analyzes pitch decks, sales copy, and marketing materials for consistency and effectiveness. Cognitive science-backed. Get Clarity Score (0-100) + fixes.",
+  "topics": [
+   "ai-agents",
+   "anthropic",
+   "claude",
+   "congnitive-science",
+   "content-analysis",
+   "document-analysis",
+   "llm",
+   "marketing",
+   "message-clarity",
+   "multi-agent",
+   "pitch-deck",
+   "prompt-engineering",
+   "sales-copy"
+  ],
+  "stars": 0,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "SEMalytics/forge-demo",
+  "desc": "Demo files for Forge - intentionally vulnerable Python code (SQL injection, hardcoded secrets, command injection) to showcase 12-agent review and auto-fix capabilities.",
+  "topics": [],
+  "stars": 0,
+  "owner": "SEMalytics",
+  "has_disc": null
+ },
+ {
+  "full": "DuckBot/DuckBot.github.io",
+  "desc": "",
+  "topics": [],
+  "stars": 0,
+  "owner": "DuckBot",
+  "has_disc": null
+ },
+ {
+  "full": "ebobo/claude-code-connection-test",
+  "desc": "test",
+  "topics": [],
+  "stars": 0,
+  "owner": "ebobo",
+  "has_disc": null
+ },
+ {
+  "full": "ebobo/alarm-system-simulator-gpt5",
+  "desc": "vibe code an alarm system simulator use gpt 5",
+  "topics": [],
+  "stars": 0,
+  "owner": "ebobo",
+  "has_disc": null
+ },
+ {
+  "full": "natashabr/github-slideshow",
+  "desc": "A robot powered training repository :robot:",
+  "topics": [],
+  "stars": 0,
+  "owner": "natashabr",
+  "has_disc": null
+ },
+ {
+  "full": "noodles/DevClean",
+  "desc": "macOS storage cleanup utility for developers - clean build caches, package managers, and iOS simulators",
+  "topics": [],
+  "stars": 0,
+  "owner": "noodles",
+  "has_disc": null
+ }
+]

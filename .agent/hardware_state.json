@@ -1,0 +1,94 @@
+{
+ "kaggle": {
+  "access_token": {
+   "error": "HTTP 200",
+   "checked": 1796276188
+  },
+  "kjugygubgfy12": {
+   "kernels": [
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa",
+    "thamizhamudhuj/edith-asi-v530-gpu-jepa",
+    "thamizhamudhuj/edith-asi-v460-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1797325707
+  },
+  "thamizhamudhu": {
+   "kernels": [
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa",
+    "thamizhamudhuj/edith-asi-v530-gpu-jepa",
+    "thamizhamudhuj/edith-asi-v460-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1797325712
+  },
+  "hermes_v3_verifier_1796372755": {
+   "kernels": [
+    "thamizhamudhuj/wifi-csi-through-wall-pose-v2",
+    "thamizhamudhuj/asi-gpu-training-multi-benchmark-fine-tuning",
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1796389573
+  },
+  "hermes_v3_verifier_1796389678": {
+   "kernels": [
+    "thamizhamudhuj/wifi-csi-through-wall-pose-v2",
+    "thamizhamudhuj/asi-gpu-training-multi-benchmark-fine-tuning",
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1796391399
+  },
+  "hermes_v3_verifier_1796391666": {
+   "kernels": [
+    "thamizhamudhuj/wifi-csi-through-wall-pose-v2",
+    "thamizhamudhuj/asi-gpu-training-multi-benchmark-fine-tuning",
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1796393224
+  },
+  "hermes_v3_verifier_1796394784": {
+   "kernels": [
+    "thamizhamudhuj/wifi-csi-through-wall-pose-v2",
+    "thamizhamudhuj/asi-gpu-training-multi-benchmark-fine-tuning",
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1796395055
+  },
+  "hermes_v3_verifier_1796396517": {
+   "kernels": [
+    "thamizhamudhuj/wifi-csi-through-wall-pose-v2",
+    "thamizhamudhuj/asi-gpu-training-multi-benchmark-fine-tuning",
+    "thamizhamudhuj/edith-asi-v474-gpu-jepa"
+   ],
+   "n": 3,
+   "checked": 1796396876
+  }
+ },
+ "oracle": {},
+ "attempts": {
+  "oracle_signup": {
+   "last": {
+    "at": 1797320200,
+    "email": "fqtevmli@guerrillamailblock.com",
+    "status": 406,
+    "reply": "{'message': 'Invalid emailAddress attribute value in request payload.', 'code': 406}"
+   }
+  }
+ },
+ "kaggle_pushes": {
+  "merge_b": {
+   "at": 1797320183,
+   "ok": true,
+   "reply": "Kernel version 13 successfully pushed.  Please check progress at https://www.kaggle.com/code/thamizhamudhuj/asi-swarm-brain-merge-b"
+  },
+  "merge_a": {
+   "at": 1797320193,
+   "ok": true,
+   "reply": "Kernel version 21 successfully pushed.  Please check progress at https://www.kaggle.com/code/thamizhamudhuj/asi-swarm-brain-merge"
+  }
+ }
+}

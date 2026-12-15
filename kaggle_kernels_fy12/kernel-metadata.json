@@ -1,0 +1,13 @@
+{
+  "id": "kjugygubgfy12/asi-gpu-training-b",
+  "title": "ASI GPU Training B - Multi-Benchmark Fine-tuning",
+  "code_file": "asi_gpu_training.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

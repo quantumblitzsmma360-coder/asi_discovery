@@ -1,0 +1,8 @@
+{
+  "pairs_in": 734,
+  "rows": 734,
+  "train_loss": 2.5099142876224243,
+  "base": "gpt2",
+  "epochs": 3,
+  "lr": 3e-05
+}

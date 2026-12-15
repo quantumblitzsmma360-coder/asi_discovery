@@ -1,0 +1,2464 @@
+# Recursive
+
+> This file is very large and may be truncated. For an index of this content, please refer to https://docs.recursive.com/llms.txt instead.
+
+> Flint 1.1 documentation for model downloads, GPU serving, local inference, and coding harnesses. Direct API access is limited to select partners.
+
+# llama.cpp
+Source: https://docs.recursive.com/edge/llama-cpp
+
+Build a compatible runtime and serve a Flint GGUF locally.
+
+> [!NOTE]
+>
+> Check the [release resources](/resources/releases) for Flint 1.1 availability. The package or model tag in this guide may refer to an earlier Flint release; use a matching model and runtime revision.
+
+Use llama.cpp when you want direct control over the runtime build, GGUF artifact, device offload, and local server.
+
+Use a Flint-compatible llama.cpp revision and a matching GGUF. Keep the chat template and tool parser aligned with the model.
+
+## Choose your hardware
+
+> [card] [Apple Silicon / Metal](/local/mac)
+>
+> Build the supplied runtime with Metal and start a local server.
+
+> [card] [NVIDIA / CUDA](/local/nvidia)
+>
+> Build the supplied runtime with CUDA on Linux or WSL2.
+
+Both guides use a supplied artifact and runtime revision, bind the server to localhost, and connect through an OpenAI-compatible endpoint. Keep the model revision, quantization, context length, and tool-parser settings together when reporting results.
+
+Prefer [rec](/edge/rec) if you want Recursive to manage the matching model and runtime. For GPU serving with other engines, see [SGLang](/gpu/sglang) and [vLLM](/gpu/vllm).
+
+## Connect a coding harness
+
+Start `llama-server` using the [Mac](/local/mac) or [NVIDIA](/local/nvidia) recipe. Keep it running; `llama-cli` alone does not provide an HTTP endpoint. Our recipes use `--alias flint-local`, `--host 127.0.0.1`, and `--port 8080`.
+
+Use API base URL `http://127.0.0.1:8080/v1`, model `flint-local`, and placeholder key `local` for this unauthenticated localhost setup. If you enable server authentication, use its actual API key. Verify discovery:
+
+```bash theme={null}
+curl --fail-with-body --silent --show-error http://127.0.0.1:8080/v1/models
+```
+
+Match the client context budget to `--ctx-size` and preserve the supplied Flint chat template and tool parser.
+
+Choose your harness: [OpenCode](/guides/coding-agents#connect-local-runtimes), [Pi](/guides/pi#connect-local-runtimes), [OpenHands](/guides/openhands#connect-local-runtimes), [VS Code](/guides/vscode#llama-cpp-custom-configuration), or [Codex](/guides/codex#rec-through-the-local-bridge).
+
+For automatic setup with Recursive’s packaged runtime, use [Pi with rec, our recommended local harness](/edge/rec#recommended-harness). OpenCode is also supported.
+
+
+# LM Studio
+Source: https://docs.recursive.com/edge/lm-studio
+
+Download and run Flint through the desktop interface or the lms CLI.
+
+> [!NOTE]
+>
+> Check the [release resources](/resources/releases) for Flint 1.1 availability. The package or model tag in this guide may refer to an earlier Flint release; use a matching model and runtime revision.
+
+Use LM Studio Bionic for a desktop session, or the `lms` CLI to download, load, and serve Flint from your terminal.
+
+## Retrieve the Flint model
+
+### Desktop instructions
+
+1. [Download LM Studio Bionic](https://lmstudio.ai/download), install it, and open it.
+2. Open **Settings → Local Models → Explore** and search for `recursivesi/flint`.
+3. Select Flint, choose a format and variant that fit your available memory, and start the download. If prompted for a destination, select this computer.
+4. Once the download finishes, check **Settings → Local Models → Library** for the model.
+5. Open a new Bionic session, open the model picker, and select the downloaded Flint model under **Local**. Send a short message to confirm it loads and responds.
+
+See LM Studio’s [desktop download instructions](https://lmstudio.ai/docs/bionic/models/download-local-models) for more details.
+
+### CLI instructions
+
+The `lms` CLI ships with LM Studio. Install and open LM Studio at least once, then check that the CLI is available:
+
+```bash theme={null}
+lms --help
+```
+
+Download Flint and choose a variant that fits your machine when prompted:
+
+```bash theme={null}
+lms get recursivesi/flint
+```
+
+Load the downloaded model. The interactive picker lets you select Flint; `--identifier` gives it a stable name for clients:
+
+```bash theme={null}
+lms load --identifier flint
+```
+
+Chat from your terminal:
+
+```bash theme={null}
+lms chat flint
+```
+
+You can also select the downloaded model in a new Bionic session. See the [lms CLI documentation](https://lmstudio.ai/docs/cli) for installation help and additional commands.
+
+## Start a local inference server
+
+After loading Flint with the CLI above, start the server:
+
+```bash theme={null}
+lms server start --port 1234
+```
+
+Connect an OpenAI-compatible client using:
+
+| Setting | Value |
+| - | - |
+| API base URL | `http://127.0.0.1:1234/v1` |
+| Model ID | `flint` (set by `lms load --identifier flint`) |
+| API key | Your LM Studio API token if authentication is enabled |
+
+If you change the port or model identifier, use those values in your client. See [LM Studio’s server instructions](https://lmstudio.ai/docs/cli/serve/server-start).
+
+## Load with a compatible runtime
+
+Select a Flint-compatible runtime and the downloaded Flint model. Use the context length and settings supplied with the artifact. Verify a short chat before starting the local server or connecting a coding agent.
+
+When connecting a client, copy the base URL and model identifier shown by your running server. Check streaming and tool calling separately; successful desktop chat does not validate a coding-agent workflow.
+
+See [LM Studio Bionic’s documentation](https://lmstudio.ai/docs/bionic). For Recursive’s optimized Mac setup, use [rec](/edge/rec).
+
+
+# Ollama
+Source: https://docs.recursive.com/edge/ollama
+
+Run Flint 1.1 locally with one Ollama command.
+
+Run Flint 1.1 locally with Ollama using the packaged [**`flint-1.1`** model](https://ollama.com/library/flint-1.1).
+
+## Run Flint
+
+[Install Ollama](https://ollama.com/download), open the app or start its server, then run:
+
+```bash theme={null}
+ollama run flint-1.1
+```
+
+Ollama downloads the model on first use and starts an interactive chat. Later runs reuse the downloaded model. Type `/bye` to leave the chat.
+
+## Connect a coding harness
+
+After downloading Flint, leave the chat with `/bye` and keep Ollama running. Install your chosen harness, then run its command from your project directory.
+
+[Ollama’s Flint 1.1 announcement](https://x.com/ollama/status/2128188883842343214) includes the Claude Code launcher and highlights Claude Code, Codex, and Cline. Try one of these examples:
+
+```bash Claude Code theme={null}
+ollama launch claude --model flint-1.1
+```
+
+```bash Codex theme={null}
+ollama launch codex --model flint-1.1
+```
+
+```bash Cline CLI theme={null}
+cline auth --provider ollama \
+  --modelid flint-1.1 \
+  --baseurl http://localhost:11434
+cline --provider ollama --model flint-1.1 --auto-approve false
+```
+
+The [Claude Code launcher](https://docs.ollama.com/integrations/claude-code) configures Ollama’s Messages endpoint. The [Codex launcher](https://docs.ollama.com/integrations/codex) creates a session profile and model catalog. For Cline Desktop or VS Code, select the Ollama provider, base URL `http://localhost:11434`, and model `flint-1.1`; see the [Cline guide](/guides/cline#connect-through-ollama).
+
+Follow the [Claude Code tutorial](/guides/claude-code) to implement a Python function with Flint 1.1 and run its tests.
+
+### More harnesses
+
+| Harness | Command or configuration |
+| - | - |
+| Claude Code | `ollama launch claude --model flint-1.1` |
+| Hermes | `ollama launch hermes --model flint-1.1` — [Ollama setup](https://docs.ollama.com/integrations/hermes) |
+| OpenCode | `ollama launch opencode --model flint-1.1` |
+| Pi | `ollama launch pi --model flint-1.1` |
+| Codex | `ollama launch codex --model flint-1.1` — [install Codex first](/guides/codex#rec-through-the-local-bridge) |
+| VS Code | `ollama launch vscode --model flint-1.1` |
+| Cline | Select Ollama in [Cline’s provider settings](/guides/cline#connect-through-ollama) |
+| Kilo Code | [Custom provider](/guides/kilo-code#other-local-runtimes): base URL `http://127.0.0.1:11434/v1`, model `flint-1.1`, placeholder key `ollama` |
+| OpenHands | Set the [local profile](/guides/openhands#connect-local-runtimes) to Ollama’s URL, model ID, and key |
+
+These are connection recipes; the rec smoke-test results in individual guides do not establish Ollama compatibility for the same clients. Use an Ollama version that includes [the launcher](https://docs.ollama.com/cli#launch-integrations). Ollama recommends 64K or more context for Claude Code and Codex; allocate that only when your hardware supports it. Keep normal approvals enabled, confirm the selected model and endpoint in the harness, then run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle).
+
+### OpenHands connection
+
+OpenHands uses a [local connection profile](/guides/openhands#connect-local-runtimes). Keep the Ollama app/server running with your local Flint model installed. If you are using the CLI without the app, run `ollama serve` in a separate terminal; do not start a second server if one is already listening.
+
+Use `http://127.0.0.1:11434/v1` as the API base URL and `ollama` as the placeholder key. Check the exact model ID:
+
+```bash theme={null}
+curl --fail-with-body --silent --show-error http://127.0.0.1:11434/v1/models
+```
+
+Use **`flint-1.1`** as the model ID and confirm it appears in the response. Match the client context budget to Ollama’s configured model context. See [Ollama’s compatible API](https://docs.ollama.com/api/openai-compatibility).
+
+For automatic setup with Recursive’s packaged runtime, use [Pi with rec, our recommended local harness](/edge/rec#recommended-harness). OpenCode is also supported.
+
+
+# rec
+Source: https://docs.recursive.com/edge/rec
+
+Run Flint 1.1 on supported Macs and NVIDIA DGX Spark with rec v0.1.3.
+
+> [!NOTE]
+>
+> [rec v0.1.3](https://github.com/recursive-oss/rec/releases/tag/v0.1.3) runs Flint 1.1 and adds NVIDIA DGX Spark support. Update an existing installation using the instructions below.
+
+`rec` is the command-line tool for Recursive’s local inference engine, optimized to run Flint locally on supported Macs and NVIDIA DGX Spark. It downloads the model, starts the local server, and connects it to your coding harness. Launch Pi on either platform or OpenCode on macOS, or connect your own client to the local API.
+
+You can also run Flint locally through [Ollama](/edge/ollama), [Unsloth](/edge/unsloth), [LM Studio](/edge/lm-studio), or [llama.cpp](/edge/llama-cpp).
+
+> [!NOTE]
+>
+> On Linux, use Pi: the rec OpenCode launcher is not available yet. DGX Spark support does not imply support for arbitrary NVIDIA GPUs.
+
+## Mac requirements
+
+* Apple Silicon Mac with an M4 Pro, M4 Max, M5 Pro, or M5 Max and Metal support.
+* At least 48 GB unified memory.
+* About 30 GB free disk space for the model and runtime.
+* Node.js 22 and npm to launch Pi or OpenCode.
+
+rec checks your chip and memory before downloading Flint. It will not download the model on a Mac with an unsupported chip or less than 48 GB of unified memory.
+
+## NVIDIA DGX Spark requirements
+
+* NVIDIA DGX Spark running Linux.
+* A working NVIDIA driver and `nvidia-smi`; run `rec doctor` to check the release bundle’s hardware and driver requirements.
+* About 30 GB free disk space.
+* Node.js 22 and npm for Pi.
+
+Use the [shell installer](#shell-installer), then launch from your project directory:
+
+```bash theme={null}
+rec doctor
+rec launch pi
+```
+
+## Install rec
+
+Choose Homebrew or the shell installer and use the same method for updates.
+
+### Homebrew
+
+With [Homebrew](https://brew.sh) installed, run:
+
+```bash theme={null}
+brew tap recursive-oss/tap
+brew trust recursive-oss/tap
+brew install recursive-oss/tap/rec
+rec doctor
+```
+
+These commands use [Recursive’s official tap](https://github.com/recursive-oss/homebrew-tap#install). The formula conflicts with `sox` and `sox_ng`, which also install a command named `rec`.
+
+To upgrade a Homebrew installation:
+
+```bash theme={null}
+brew update
+brew upgrade rec
+rec --version
+rec doctor
+```
+
+The rec application version and Flint checkpoint version are separate. Check [Flint 1.1 upgrade status](/resources/releases#upgrade-status) before assuming an application update changes your model to 1.1.
+
+### Shell installer
+
+Run the installer from the [rec repository](https://github.com/recursive-oss/rec) in Bash or Zsh:
+
+```bash theme={null}
+curl -fsSL https://raw.githubusercontent.com/recursive-oss/rec/main/install.sh | bash
+```
+
+The installer downloads the latest rec release, verifies its checksum and size, checks your hardware, and installs `rec` in `~/.local/bin`. It adds that directory to your shell’s PATH for new terminals. The model downloads on first use.
+
+Open a new terminal, or update the current terminal’s PATH and check the installation:
+
+```bash theme={null}
+export PATH="$HOME/.local/bin:$PATH"
+rec doctor
+```
+
+### Update an existing installation
+
+For a Homebrew installation, use `brew update` followed by `brew upgrade rec`. For a shell-installer installation, run:
+
+```bash theme={null}
+rec update
+rec --version
+rec doctor
+```
+
+`rec update` is available in v0.1.3. If your older version does not recognize it, rerun the shell installer above. On a Homebrew installation, `rec update` directs you to `brew upgrade rec`. After updating, relaunch Pi or restart your client’s rec server so it uses the new release. The model managed by v0.1.3 is Flint 1.1.
+
+## Recommended harness
+
+We recommend **[Pi](/guides/pi)** for local Flint coding. Its lighter harness generally adds less overhead. Informal usage reports suggest roughly **1.5× faster workflows than OpenCode**, though results vary by task, hardware, and configuration. The estimate describes the overall coding workflow.
+
+## Launch Pi
+
+After installation, run this from your project directory:
+
+```bash theme={null}
+rec launch pi
+```
+
+The launcher starts or reuses the local server and supplies authentication, model configuration, and runtime settings. The first launch downloads the model and the matching Pi version. No separate Pi installation, manual provider configuration, or server startup is needed.
+
+## Launch OpenCode
+
+On macOS, if you prefer OpenCode, run this from your project directory:
+
+```bash theme={null}
+rec launch opencode
+```
+
+rec provides the same automatic server and connection setup with its matching OpenCode version. On DGX Spark / Linux, use `rec launch pi` instead.
+
+> [!TIP]
+>
+> Keep the launcher’s bundled sampling and output settings. The model server continues running after you close either harness or its terminal. Run `rec stop` when you are finished.
+
+## Connect another client
+
+`rec serve` exposes OpenAI-compatible **Chat Completions** and Anthropic-compatible **Messages** APIs for existing clients. The Pi and OpenCode launchers are optional: they automate server startup and client configuration. You can connect an editor extension, native VS Code Chat, or your own application directly.
+
+Start the server in any terminal, including VS Code’s integrated terminal:
+
+```bash theme={null}
+rec serve
+```
+
+On first use, rec downloads the matching model and runtime. Later runs reuse them. Wait for `flint is ready` and keep this terminal open while using your client.
+
+| Setting | Value |
+| - | - |
+| API base URL | `http://127.0.0.1:11500/v1` |
+| Model ID | `flint` |
+| API key | The local token returned by `rec auth token` |
+
+Treat the local token as a credential. Keep it in your client’s secret field and out of shared configuration files.
+
+For other harnesses, see [Claude Code](/guides/claude-code), [Kilo Code](/guides/kilo-code), [Hermes](/guides/hermes), or [Codex’s experimental bridge](/guides/codex#rec-through-the-local-bridge).
+
+### Cline in VS Code or Desktop
+
+Open **Cline Settings → API Configuration** and choose **OpenAI Compatible**. Set the Base URL to `http://127.0.0.1:11500/v1`, Model ID to `flint`, and paste the output of `rec auth token` into the API-key field. Start a new task with Flint. See the [Cline guide](/guides/cline#connect-other-local-engines).
+
+### Native VS Code Chat
+
+Run **Chat: Manage Language Models**, choose **Add Models → Custom Endpoint**, and select **Chat Completions**. Use model `flint`, the full endpoint `http://127.0.0.1:11500/v1/chat/completions`, and your rec token at the credential prompt. The [VS Code guide includes a complete configuration](/guides/vscode#connect-native-chat-to-rec).
+
+### Direct API request
+
+With the server running, send a request from another terminal:
+
+```bash theme={null}
+curl --fail-with-body --silent --show-error \
+  http://127.0.0.1:11500/v1/chat/completions \
+  -H "Authorization: Bearer $(rec auth token)" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"flint","messages":[{"role":"user","content":"What is 19 + 23?"}],"max_tokens":4096}'
+```
+
+The response uses the Chat Completions format. For coding harnesses, also verify [file edits and tool execution](/guides/coding-tools#verify-a-complete-tool-cycle). Match client token budgets to the running server. These localhost URLs assume the client runs on the same Mac; a remote extension or container has a different localhost.
+
+### Anthropic-compatible Messages API
+
+rec v0.1.3 also serves `http://127.0.0.1:11500/v1/messages`. For a client using `ANTHROPIC_BASE_URL`, set it to `http://127.0.0.1:11500` and select model `flint`. Supply the token from `rec auth token` through the client’s credential setting; the server accepts bearer authentication or `x-api-key`.
+
+### Use your own harness installation
+
+To see the connection environment and command used by rec without launching its bundled Pi:
+
+```bash theme={null}
+rec launch --args pi
+```
+
+Replace the printed harness path with your own Pi installation. The output also points to rec’s settings and sessions; remove those variables if you want to retain your own. On macOS, `rec launch --args opencode` provides the equivalent OpenCode configuration.
+
+## Manage rec
+
+| Command | What it does |
+| - | - |
+| `rec launch pi` | Start or reuse the server and open the recommended harness |
+| `rec launch opencode` | Start or reuse the server and open OpenCode |
+| `rec serve` | Run the model server in the current terminal |
+| `rec status` | Show the server’s status |
+| `rec stop` | Stop the server |
+| `rec pull` | Download the model without starting the server |
+| `rec doctor` | Check your hardware and installation |
+| `rec auth token` | Print the local API key |
+| `rec update` | Update a shell-installer installation; directs Homebrew users to `brew upgrade rec` |
+| `rec exec pi ARGS` | Run a bundled Pi command, such as installing a plugin |
+| `rec uninstall` | Remove a shell-installer installation, its downloaded models, and its settings |
+
+Run `rec COMMAND --help` for a command’s options. The engine handles one generation at a time; overlapping requests can receive HTTP 429.
+
+## Storage and uninstall
+
+The shell installer stores rec’s installation, models, settings, and server state under `~/.local/share/rec`, with a `~/.local/bin/rec` symlink. If you set an absolute `XDG_DATA_HOME`, rec uses `$XDG_DATA_HOME/rec` for its data directory.
+
+### Homebrew installation
+
+Stop the server and remove the Homebrew formula:
+
+```bash theme={null}
+rec stop
+brew uninstall rec
+```
+
+Homebrew keeps rec’s downloaded models, settings, and sessions in `~/.local/share/rec`. Removing the formula does not delete them. See the [tap’s uninstall instructions](https://github.com/recursive-oss/homebrew-tap#uninstall).
+
+### Shell-installer installation
+
+To remove a shell-installer installation and its managed data:
+
+```bash theme={null}
+rec uninstall
+```
+
+The command shows what it will remove and asks for confirmation. After confirmation, it stops the server, removes rec’s managed command links, and deletes its data directory, including downloaded models and rec settings. The PATH entry in your shell configuration remains.
+
+
+# Unsloth
+Source: https://docs.recursive.com/edge/unsloth
+
+Download Flint from Unsloth Studio’s Model hub, chat locally, and connect a coding harness.
+
+> [!NOTE]
+>
+> Check the [release resources](/resources/releases) for Flint 1.1 availability. The package or model tag in this guide may refer to an earlier Flint release; use a matching model and runtime revision.
+
+Run Flint locally in [Unsloth Studio](https://unsloth.ai). Download the model from **Model hub**, then load it for chat or connect a coding harness.
+
+See [Unsloth’s Flint guide](https://unsloth.ai/docs/models/flint) for their setup instructions, or [download Unsloth’s Flint GGUFs on Hugging Face](https://huggingface.co/unsloth/flint-GGUF).
+
+## Download Flint from Model hub
+
+1. Start Unsloth Studio and open its local URL, usually `http://127.0.0.1:8888`. If this is your first launch, complete the account setup.
+2. Choose **Model hub** in the sidebar, then the **Discover** tab.
+3. Search for **`flint`**.
+4. Select **flint-GGUF** published by **unsloth** with the verified badge. The repository is [`unsloth/flint-GGUF`](https://huggingface.co/unsloth/flint-GGUF).
+5. Choose a quantization in the model panel, then click **Download**. Leave Studio running until the download finishes; progress appears in the model panel and download tray.
+
+![Unsloth Studio Model hub with flint search results, unsloth/flint-GGUF selected, and the Q8_0 download in progress.](https://mintcdn.com/recursive-6e9e07fe/b5JuO7KaHcjwZD04/images/guides/unsloth-flint-model-hub.png?fit=max\&auto=format\&n=b5JuO7KaHcjwZD04\&q=85\&s=da40220a9414fb5cd4cc2466beeec469)
+
+Select flint-GGUF from the verified unsloth publisher in Model hub. This example shows a Q8_0 download in progress.
+
+The screenshot shows **Q8\_0**, a roughly **42 GB** download. Allow additional memory for the runtime and context. On a 48 GB Mac, a smaller variant such as **UD-Q4_K_XL** leaves more headroom. Choose the quantization for your available memory; you do not need to match the screenshot’s Q8_0 selection.
+
+## Load Flint and chat
+
+Once downloaded, find Flint under **Model hub → On Device**. Open **New chat**, select the downloaded Flint model and quantization in the model picker, and load it. Try a short prompt before connecting a harness:
+
+```text theme={null}
+Write a Python function that merges overlapping intervals.
+```
+
+Use a Studio runtime with Flint support. Keep the model’s chat template and end-of-sequence settings, and see [Flint generation settings](/guides/generation-settings) for sampling defaults. If loading reports an unsupported architecture, update Studio and its inference runtime before retrying.
+
+For other local serving workflows, see [Ollama](/edge/ollama), [LM Studio](/edge/lm-studio), or [llama.cpp](/edge/llama-cpp). Use [rec](/edge/rec) for Recursive’s optimized Mac workflow.
+
+## Connect a coding harness
+
+After loading Flint and checking a short reply, open **Settings → API**, create a key for your client, and keep it private. Use the server’s displayed port; common ports are 8000 and 8888. The Chat Completions base URL ends in `/v1`.
+
+Example for port 8888, using Python 3 for a hidden key prompt:
+
+```bash theme={null}
+export FLINT_BASE_URL="http://127.0.0.1:8888/v1"
+export LOCAL_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("Unsloth API key: "))')"
+curl --fail-with-body --silent --show-error "${FLINT_BASE_URL}/models" \
+  -H "Authorization: Bearer ${LOCAL_API_KEY}"
+```
+
+Use the exact loaded Flint ID from the response. Keep Unsloth open. See [Unsloth API setup](https://unsloth.ai/docs/basics/api).
+
+The [Unsloth launcher](https://unsloth.ai/docs/integrations/unsloth-start) offers these shortcuts after loading Flint. Run the chosen command from your project directory:
+
+| Harness | Command or configuration |
+| - | - |
+| OpenCode | `unsloth start opencode` |
+| Pi | `unsloth start pi --persist` |
+| Codex | `unsloth start codex --persist` — requires the GGUF/llama-server backend |
+| VS Code | `unsloth start vscode` |
+| Cline | Set the [OpenAI-compatible connection](/guides/cline#connect-other-local-engines) to Unsloth’s URL, model ID, and key |
+| OpenHands | Set the [local profile](/guides/openhands#connect-local-runtimes) to Unsloth’s URL, model ID, and key |
+
+Check that Flint is selected; these generic launcher commands do not establish Flint compatibility. Keep default harness approvals enabled and run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle). If you exported a GGUF and serve it with Ollama or standalone llama.cpp, use that server’s connection settings instead.
+
+For automatic setup with Recursive’s packaged runtime, use [Pi with rec, our recommended local harness](/edge/rec#recommended-harness). OpenCode is also supported.
+
+
+# SGLang
+Source: https://docs.recursive.com/gpu/sglang
+
+Serve Flint on B300 or H200 GPUs, from one replica to multiple nodes.
+
+Use [Flint 1.1’s SGLang serving bundle](https://huggingface.co/RecursiveSI/flint-v1.1/tree/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/sglang) to run an OpenAI-compatible server on NVIDIA GPUs. The bundle includes the model, tokenizer, Flint plugin, patched kernels, Dockerfile, and hardware-specific launch scripts.
+
+## Requirements
+
+This recipe serves **BF16 weights on one GPU per replica**.
+
+| Requirement | Configuration |
+| - | - |
+| Validated GPUs | B300 (x86_64) or H200, with at least 141 GB VRAM per replica |
+| Host | Linux with Docker and NVIDIA Container Toolkit configured for GPU access |
+| Driver | CUDA 13-compatible driver, normally R580 or newer; tested B300 driver: 580.126.20 |
+| H200 compatibility | Tested with 570.133.20 through the image’s CUDA forward-compatibility libraries |
+| Disk | About 80 GB for weights plus about 50 GB for the image; allow additional build/cache space |
+| Build network access | Docker Hub, PyPI, files.pythonhosted.org, flashinfer.ai, and GitHub release assets |
+
+80 GB GPUs cannot run this single-GPU BF16 recipe. B200 and GB200/GB300 use the Blackwell configuration but have not been validated with this bundle. The [Mac requirements](/edge/rec#mac-requirements) apply to rec, not this deployment.
+
+For older datacenter drivers, confirm that the container runtime loads the forward-compatibility libraries at `/usr/local/cuda/compat`. A driver compatibility error should be resolved before loading weights.
+
+## Prepare the serving bundle
+
+Download the BF16 model and serving kit from [RecursiveSI/flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1). The commands below pin the revision used for this guide so the weights, tokenizer, configurations, and launch scripts stay together.
+
+> [!NOTE]
+>
+> The pinned Flint 1.1 checkpoint is public and ungated. Its weights use Apache 2.0; see the model repository’s `LICENSE` and the serving kit’s `NOTICE`.
+
+Run in Bash, using your Python environment:
+
+```bash theme={null}
+python3 -m pip install -U huggingface_hub openai
+```
+
+Download into a new directory for this revision, verify its checksums, then build the image:
+
+```bash theme={null}
+export FLINT_REV='db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469'
+export FLINT_IMAGE="flint-sglang:${FLINT_REV:0:12}"
+hf download RecursiveSI/flint-v1.1 \
+  --revision "$FLINT_REV" \
+  --local-dir "flint-v1.1-$FLINT_REV" && \
+  cd "flint-v1.1-$FLINT_REV" && \
+  hf cache verify RecursiveSI/flint-v1.1 --revision "$FLINT_REV" --local-dir . && \
+  docker build -t "$FLINT_IMAGE" sglang
+```
+
+The download includes roughly 80 GB of weights. Keep the complete directory, including `sglang/`, for the launch commands below. When updating revisions, use a new directory: a Hugging Face download does not remove files deleted upstream.
+
+The bundled Dockerfile pins SGLang **0.5.16-cu130** by image digest and installs **flint_sglang 0.1.4**, **FlashInfer 0.6.16.post1**, and the Flint kernel patches. It includes PyTorch 2.11.0+cu130, Transformers 5.12.1, and sglang-router 0.3.2. A stock SGLang image alone does not contain this integration.
+
+## Start one replica
+
+Run one of the following commands from the same bundle directory. Both mount the downloaded model at `/model`, use GPU 0, and publish the API only on localhost.
+
+> [tab] B300
+>
+> ```bash theme={null}
+> docker run -d --name flint --gpus '"device=0"' --ipc=host \
+>   -p 127.0.0.1:30000:30000 \
+>   -v "$PWD:/model" -e MODEL=/model "$FLINT_IMAGE" \
+>   bash /model/sglang/serve_b300.sh
+> ```
+
+> [tab] H200
+>
+> ```bash theme={null}
+> docker run -d --name flint --gpus '"device=0"' --ipc=host \
+>   -p 127.0.0.1:30000:30000 \
+>   -v "$PWD:/model" -e MODEL=/model "$FLINT_IMAGE" \
+>   bash /model/sglang/serve_h200.sh
+> ```
+
+Check startup progress and readiness:
+
+```bash theme={null}
+docker logs --tail 100 flint
+curl --fail --silent --show-error http://127.0.0.1:30000/health_generate
+curl --fail --silent --show-error http://127.0.0.1:30000/v1/models
+```
+
+First startup takes roughly four minutes on B300 with fast local storage; concurrent loads from shared storage can take up to 15 minutes. Wait for the readiness log and a successful health check before sending requests. The model ID is **`flint`**.
+
+The scripts listen on all interfaces inside the container and do not enable authentication by default. Keep the localhost mapping above for local clients. For a network deployment, restrict access to a private network or authenticated gateway; the scripts also accept `--api-key` for server authentication.
+
+## Exact server configuration
+
+The launch scripts supply these flags automatically:
+
+| Flag | B300 | H200 |
+| - | - | - |
+| `--tp-size` | `1` | `1` |
+| `--attention-backend` | `fa4` | `fa3` |
+| `--moe-runner-backend` | `flashinfer_trtllm_routed` | `triton` |
+| `--enable-fp32-lm-head` | Enabled | Enabled |
+| `--context-length` | `262144` | `262144` |
+| `--chunked-prefill-size` | `4096` | `4096` |
+| `--swa-full-tokens-ratio` | `0.05` | `0.4` |
+| `--mem-fraction-static` | `0.8` | `0.9` |
+| `--disable-piecewise-cuda-graph` | Set | Not set |
+| `--disable-flashinfer-autotune` | Set | Not set |
+| `--tool-call-parser` | `flint` | `flint` |
+| `--reasoning-parser` | `flint` | `flint` |
+| `--grammar-backend` | `flint` | `flint` |
+
+Both scripts set `SGLANG_EXTERNAL_MODEL_PACKAGE=flint_sglang` and `FLASHINFER_USE_CUDA_NORM=1`. Keep these settings and the bundled tokenizer unchanged.
+
+| Environment variable | Purpose |
+| - | - |
+| `MODEL` | Local model directory; explicitly set to `/model` in the Docker examples |
+| `PORT` | Replica port, default `30000` |
+| `REVISION` | Immutable model revision when loading from a Hugging Face repository instead of a local path |
+| `FLINT_TRITON_CACHE_BASE` | Kernel cache root; defaults to `$HOME/.triton/cache`, with a separate host/port subdirectory for each replica |
+
+Arguments after the script name override its defaults. For example, append `--mem-fraction-static 0.85` to change the B300 memory allocation. Start with the tested defaults, then measure your workload before changing them.
+
+`--mem-fraction-static` allocates memory for weights and KV pools. `--swa-full-tokens-ratio` controls the sliding-window pool relative to the full-attention pool: increase it for many short concurrent requests, decrease it for fewer long requests. The 262,144-token context is specific to this BF16 configuration; input and generated tokens must fit within it.
+
+Tensor, expert, and pipeline parallelism, DP attention, quantized weights or KV cache, and speculative decoding have not been validated with this bundle. Do not replace the MoE runner with `flashinfer_trtllm` or `triton_kernel`, enable a MoE all-to-all backend, or switch attention to `flashinfer`: those paths do not preserve the required Flint routing or attention behavior.
+
+## Send requests and verify tools
+
+Install the client dependency in your Python environment:
+
+```bash theme={null}
+python3 -m pip install openai
+```
+
+A short request uses the standard OpenAI client:
+
+```python theme={null}
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:30000/v1", api_key="unused")
+response = client.chat.completions.create(
+    model="flint",
+    messages=[{"role": "user", "content": "Say hello in one sentence."}],
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=4096,
+    extra_body={"top_k": 20},
+)
+print(response.choices[0].message.content)
+```
+
+`unused` is a client placeholder for the localhost server above. If you enabled server authentication, use the configured key instead.
+
+Run the bundled examples from the model directory to check reasoning, tool calls, and follow-up answers:
+
+```bash theme={null}
+python3 sglang/example_client.py --base-url http://127.0.0.1:30000/v1
+python3 sglang/example_tools.py --base-url http://127.0.0.1:30000/v1
+```
+
+The examples exercise a full tool round trip, nested argument schemas, and parallel calls with canned tool results. Before connecting a coding harness, also verify streaming and the [complete tool cycle](/guides/coding-tools#verify-a-complete-tool-cycle) in that client.
+
+### Client settings
+
+* Use temperature **1.0**, top-p **0.95**, and top-k **20**. These are also the bundle’s generation defaults.
+* For difficult tasks, allow at least **32,768 output tokens**, subject to the remaining context budget. Reasoning counts toward `max_tokens`; `finish_reason: "length"` can mean the answer or tool call was cut off.
+* Flint decides whether to reason on each turn. This integration has no supported reasoning toggle or budget; `thinking` and `enable_thinking` template settings have no effect. Preserve `reasoning_content` when replaying assistant messages.
+* Send message content as strings, and include tool definitions on every tool-enabled request. Return the received `function.arguments` JSON string unchanged in the assistant tool-call record, followed by one tool result per call in order.
+* Set `strict: true` on a function definition when its arguments must match its JSON schema. Keep all three Flint parser/grammar flags enabled.
+* For structured answers, use `response_format` with `json_schema` or `json_object`. The Flint grammar permits reasoning before the constrained answer. If both tools and a response format are supplied, only the response-format constraint applies.
+
+For the general request interface, see [SGLang’s request documentation](https://docs.sglang.io/docs/basic_usage/send_request).
+
+### Tool and template limitations
+
+The [pinned serving-kit reference](https://huggingface.co/RecursiveSI/flint-v1.1/blob/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/sglang/README.md#chat-format-and-api-usage) documents these limits:
+
+* A string argument cannot contain literal `</tool_call>` text; the parser treats it as the end of the call.
+* In streaming responses, a call whose last argument is a JSON object can arrive without its final `}`; SGLang repairs only the last call.
+* Strict strings with surrounding whitespace can fail their schema. Validate received arguments before execution.
+* Tool tags in untrusted tool output are not escaped by the chat template; strip protocol tags before returning that output to the model.
+* When tools and a response format are combined, only the response-format constraint applies, and tool-call text can still be parsed as a call.
+
+## Scale across GPUs and nodes
+
+Scale this configuration with **independent single-GPU replicas** behind the bundled router. Each replica holds a complete copy of the weights; this does not split the model across GPUs.
+
+On each eight-GPU node, use the same bundle revision and image. Set `FLINT_NODE_IP` to that node’s private interface address. Run from its bundle directory:
+
+```bash theme={null}
+export FLINT_NODE_IP='REPLACE_WITH_THIS_NODES_PRIVATE_IP'
+docker run -d --name flint-8x --gpus all --ipc=host \
+  -p "$FLINT_NODE_IP:30000-30007:30000-30007" \
+  -v "$PWD:/model" -e MODEL=/model \
+  -e SERVE_SCRIPT=serve_b300.sh "$FLINT_IMAGE" \
+  bash /model/sglang/serve_node_8x.sh
+```
+
+For H200 nodes, set `SERVE_SCRIPT=serve_h200.sh`. Restrict worker ports to the router’s private network. Check each worker’s `/health_generate` endpoint before routing traffic.
+
+On a Linux host that can reach every worker, build or load the same image and set `FLINT_IMAGE` to its tag. Replace the example hostnames below with your private node names:
+
+```bash theme={null}
+FLINT_NODES=(node0.internal node1.internal)
+FLINT_WORKERS=()
+for node in "${FLINT_NODES[@]}"; do
+  for port in {30000..30007}; do
+    FLINT_WORKERS+=("http://$node:$port")
+  done
+done
+
+docker run -d --name flint-router --network host "$FLINT_IMAGE" \
+  python3 -m sglang_router.launch_router \
+  --host 127.0.0.1 --port 8000 --policy cache_aware \
+  --worker-urls "${FLINT_WORKERS[@]}"
+```
+
+Clients on the router host use **`http://127.0.0.1:8000/v1`**, model **`flint`**. For remote clients, place an authenticated gateway in front of the router. Run the same client and tool checks against this endpoint.
+
+`serve_node_8x.sh` stops all eight replicas if one exits. Use one container per GPU when you need independent restarts, with a distinct GPU and published port for each container.
+
+## Use an existing container
+
+For enroot/pyxis or another writable container environment, start from the exact base image pinned in the bundle’s `sglang/Dockerfile`. Inside that container:
+
+```bash theme={null}
+export FLINT_BUNDLE=/path/to/flint-bundle
+bash "$FLINT_BUNDLE/sglang/install.sh" "$FLINT_BUNDLE/sglang"
+MODEL="$FLINT_BUNDLE" PORT=30000 \
+  bash "$FLINT_BUNDLE/sglang/serve_h200.sh" --host 127.0.0.1
+```
+
+Use `serve_b300.sh` for B300. The installer changes the container’s Python packages and kernels in place; it needs network access and a writable Python installation. Save the resulting container before reuse. A fresh base image does not contain Flint support.
+
+## Troubleshooting
+
+| Symptom | Check |
+| - | - |
+| Unknown Flint architecture or missing parser | Build the bundled Dockerfile or run its installer; a stock image is insufficient. |
+| GPU out of memory | Check GPU capacity, competing processes, context, and concurrency. Start with the hardware-specific defaults. |
+| Literal reasoning or tool markers in `content` | Restore `--tool-call-parser flint --reasoning-parser flint --grammar-backend flint`. |
+| Empty or unfinished answer | Inspect `reasoning_content` and `finish_reason`; increase the output budget within the context limit if it ended with `length`. |
+| Tokenizer regex warning | Keep the shipped tokenizer; do not apply `fix_mistral_regex=True`. |
+| Slow first startup | Check weight storage throughput and compilation logs, especially when starting many replicas together. |
+
+Contact [support@recursive.com](mailto:support@recursive.com) with the full model revision, image ID, GPU/driver details, launch flags, and relevant logs. For output problems, include a sanitized request and response. Remove keys and private prompt data before sharing.
+
+
+# Hugging Face Transformers
+Source: https://docs.recursive.com/gpu/transformers
+
+Use the Flint 1.1 tokenizer and understand the modeling-code limitation.
+
+The [Flint 1.1 checkpoint](https://huggingface.co/RecursiveSI/flint-v1.1) includes a tokenizer and chat template that load with `AutoTokenizer`. Its release does not include Transformers modeling code. For model inference and an OpenAI-compatible API, use the matching [SGLang serving kit](/gpu/sglang).
+
+## Load the tokenizer
+
+Install `transformers` in a separate Python environment. The serving kit was tested with Transformers **5.12.1**.
+
+```bash theme={null}
+python3 -m venv .venv-flint
+source .venv-flint/bin/activate
+python -m pip install 'transformers==5.12.1'
+```
+
+```python theme={null}
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(
+    "RecursiveSI/flint-v1.1",
+    revision="db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469",
+)
+messages = [{"role": "user", "content": "Say hello in one sentence."}]
+prompt = tokenizer.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True,
+)
+print(prompt)
+```
+
+This downloads tokenizer assets, not model weights, and formats a prompt without running inference. Keep the tokenizer and chat template with their matching checkpoint. When formatting tool history directly, decode each `tool_calls[].function.arguments` JSON string into a dictionary before calling `apply_chat_template`.
+
+## Model loading
+
+Stock Transformers does not yet support Flint model loading. The earlier [model integration PR](https://github.com/huggingface/new-model-addition-rsi/pull/5) remains unmerged; its experimental fork has not been qualified here against Flint 1.1. Installing Transformers alone is insufficient for `AutoModelForCausalLM.from_pretrained`.
+
+The SGLang package supplies its own Flint configuration and model integration. Follow [SGLang](/gpu/sglang) for the pinned BF16 download, image build, launch scripts, and tool/reasoning parsers. For local quantized engines, see [release resources](/resources/releases).
+
+
+# vLLM
+Source: https://docs.recursive.com/gpu/vllm
+
+Configure Flint’s BF16 vLLM integration and understand its deployment prerequisites.
+
+Flint’s vLLM integration uses a dedicated model plugin with an OpenAI-compatible server. It requires a matching Flint export, tokenizer, and plugin installation.
+
+> [!NOTE]
+>
+> For Flint 1.1, use the matching [SGLang serving kit](/gpu/sglang). The externally installable Flint vLLM package and release-model serving recipe are still being prepared. The configuration below documents the integration baseline for environments that already have the plugin. For a packaged GPU serving workflow, use [SGLang](/gpu/sglang).
+
+## Configuration baseline
+
+| Setting | Existing integration |
+| - | - |
+| vLLM version | `0.24.0` |
+| Model implementation | `FlintForCausalLM`, registered by the `flint` plugin |
+| Precision | Unquantized BF16 (`--dtype bfloat16`) |
+| GPU evidence | One-B300 generation smoke test; eight B300s with data parallelism 8 and tensor parallelism 1 on an earlier checkpoint |
+| Tensor parallelism | `1` for the tested single-GPU configuration |
+| Basic launch context | `32768`; configure for the exact model export and available memory |
+| Served model name | `Flint` in the example below; client IDs are case-sensitive |
+
+This is an integration baseline, not qualification of the final release checkpoint. The earlier tests do not establish H200 support, a minimum VRAM requirement, multi-node serving, or a 262,144-token vLLM context. The SGLang hardware and memory settings are specific to that runtime.
+
+## Launch with an installed Flint plugin
+
+Before running the command, obtain a compatible environment with the Flint plugin installed and a complete BF16 model export. Keep the model configuration, weights, tokenizer, chat template, and generation configuration together. Installing stock vLLM alone does not install the Flint plugin.
+
+Replace the model path, then run:
+
+```bash theme={null}
+VLLM_PLUGINS=flint vllm serve /path/to/flint-model \
+  --host 127.0.0.1 --port 8000 \
+  --served-model-name Flint \
+  --dtype bfloat16 \
+  --tensor-parallel-size 1 \
+  --max-model-len 32768
+```
+
+`VLLM_PLUGINS=flint` selects an **already installed** plugin; it does not download one. If your deployment needs other vLLM plugins, preserve them in the comma-separated allowlist. A model configuration that loads successfully in Transformers does not establish that the vLLM model implementation is installed.
+
+This command is a local text-serving baseline. Flint-specific tool and reasoning parser settings for the external vLLM package remain to be published; do not copy SGLang’s parser flags into this command.
+
+## Verify the endpoint
+
+After the server reports ready, check model discovery and a short chat:
+
+```bash theme={null}
+curl --fail --silent --show-error http://127.0.0.1:8000/v1/models
+curl --fail --silent --show-error http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Flint",
+    "messages": [{"role": "user", "content": "Say hello in one sentence."}],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_tokens": 4096
+  }'
+```
+
+The request uses Flint’s recommended sampling settings. Keep input plus output within the server’s configured context. A length-limited response may need a larger output allowance and a compatible larger context; do not infer a release-wide maximum from this example.
+
+Before connecting a coding harness, verify streaming, parsed tool calls, and a [complete tool round trip](/guides/coding-tools#verify-a-complete-tool-cycle) with the supplied parser configuration. A successful text response alone is insufficient. Use the [SGLang guide](/gpu/sglang#send-requests-and-verify-tools) for the bundle that includes Flint’s tool and reasoning parsers and runnable checks.
+
+## Troubleshooting
+
+| Symptom | Check |
+| - | - |
+| Unsupported `FlintForCausalLM` architecture | Confirm the plugin is installed in the same Python environment as vLLM and included in `VLLM_PLUGINS`. |
+| Model loads but chat formatting fails | Use the tokenizer and chat template from the exact model export. |
+| Client cannot find the model | Use the model ID returned by `/v1/models`; the example serves `Flint`. |
+| Tools are missing or appear as raw text | Obtain the compatible tool/reasoning parser configuration before using an agent. |
+| Quantization or LoRA errors | This integration baseline supplies BF16 inference; quantization and LoRA are not provided by it. |
+
+See [vLLM’s plugin registration documentation](https://docs.vllm.ai/en/v0.24.0/contributing/model/registration/) for the extension mechanism. For a Flint package or deployment question, contact [support@recursive.com](mailto:support@recursive.com).
+
+
+# Claude Code
+Source: https://docs.recursive.com/guides/claude-code
+
+Use Flint in Claude Code to implement a Python function and run its tests.
+
+Use Flint 1.1 in Claude Code to read files, implement a shopping-cart total function, and run five tests. You can connect through Ollama or [rec](/edge/rec).
+
+> [!NOTE]
+>
+> This connection is experimental. Anthropic does not support routing Claude Code to non-Claude models.
+
+## Create a practice project
+
+You’ll need Python 3, [Claude Code](https://code.claude.com/docs/en/quickstart), and either [Ollama with Flint 1.1](/edge/ollama) or [rec v0.1.3 or newer](/edge/rec). Complete the installation for your chosen runtime before continuing.
+
+In your terminal, create a project directory:
+
+```bash theme={null}
+mkdir flint-cart-tutorial
+cd flint-cart-tutorial
+```
+
+Save these two files in the directory. The function starts unimplemented; the tests define the behavior Flint needs to build.
+
+```python cart.py theme={null}
+def total_cents(items):
+    """Sum unit_price_cents * quantity for each cart item.
+
+    Reject negative prices or quantities with ValueError.
+    """
+    raise NotImplementedError
+```
+
+```python test_cart.py theme={null}
+import unittest
+from cart import total_cents
+
+class CartTests(unittest.TestCase):
+    def test_empty_cart(self):
+        self.assertEqual(total_cents([]), 0)
+
+    def test_multiple_items(self):
+        self.assertEqual(total_cents([(1299, 2), (450, 3)]), 3948)
+
+    def test_zero_quantity(self):
+        self.assertEqual(total_cents([(500, 0)]), 0)
+
+    def test_negative_price(self):
+        with self.assertRaises(ValueError):
+            total_cents([(-1, 2)])
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            total_cents([(100, -1)])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+## Ollama launcher
+
+Choose one connection: use Ollama below, or expand the rec alternative.
+
+Set Ollama’s context length to **262,144 tokens (256K)** in the app’s settings. If you run Ollama from the terminal, stop your existing Ollama server first, then start it with:
+
+```bash theme={null}
+OLLAMA_CONTEXT_LENGTH=262144 ollama serve
+```
+
+Leave that terminal running. In another terminal, open `flint-cart-tutorial` and launch Claude Code with a matching context limit:
+
+```bash theme={null}
+CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 \
+CLAUDE_CODE_MAX_OUTPUT_TOKENS=32768 \
+MAX_THINKING_TOKENS=0 \
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+ollama launch claude --model flint-1.1 -- --permission-mode default
+```
+
+The [Ollama launcher](https://docs.ollama.com/integrations/claude-code) connects Claude Code to your local model. Run `/status` inside Claude Code and check that the model is `flint-1.1` and the base URL is `http://127.0.0.1:11434`.
+
+Flint supports a **262,144-token context window**, shared by the prompt, conversation, tool results, reasoning, and generated output. The separate **32,768-token output budget** limits one response; it does not reduce the context window to 32K.
+
+Full context requires enough available memory. After the first request, run `ollama ps` in another terminal and check the `CONTEXT` column. If your hardware requires a smaller allocation, lower both the Ollama server setting and `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to match. See [Ollama’s context settings](https://docs.ollama.com/context-length).
+
+> [accordion] Use rec instead of Ollama
+>
+> ### Start Flint
+>
+> [Install rec](/edge/rec) on a supported Mac or DGX Spark, then run:
+>
+> ```bash theme={null}
+> rec serve
+> ```
+>
+> Wait for `flint is ready`.
+>
+> ### Connect Claude Code
+>
+> From your project directory in another terminal, run:
+>
+> ```bash theme={null}
+> ANTHROPIC_BASE_URL=http://127.0.0.1:11500 \
+> ANTHROPIC_AUTH_TOKEN="$(rec auth token)" \
+> ANTHROPIC_MODEL=flint \
+> ANTHROPIC_DEFAULT_OPUS_MODEL=flint \
+> ANTHROPIC_DEFAULT_SONNET_MODEL=flint \
+> ANTHROPIC_DEFAULT_HAIKU_MODEL=flint \
+> CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 \
+> CLAUDE_CODE_MAX_OUTPUT_TOKENS=32768 \
+> MAX_THINKING_TOKENS=0 \
+> CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+> claude --model flint --permission-mode default
+> ```
+>
+> The root URL omits `/v1`; Claude Code appends `/v1/messages`. The token authenticates to rec. The [gateway variables](https://code.claude.com/docs/en/llm-gateway-connect) apply to this command only; the [model aliases](https://code.claude.com/docs/en/model-config#environment-variables) select Flint instead of requesting Claude model IDs from rec.
+>
+> The context override matches rec’s bundled 262,144-token configuration. Lower it if your running server uses a smaller limit; a client setting cannot increase server capacity. See [Claude Code’s context configuration](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction).
+>
+> The output budget allows up to 32,768 tokens per response within the remaining context. These settings request no extended thinking, disable nonessential traffic, and keep manual tool approvals enabled. They do not disable Flint’s own reasoning.
+>
+> Run `/status` inside Claude Code. Check that the model is `flint` and the base URL is `http://127.0.0.1:11500`.
+
+## Implement the function
+
+Paste this prompt into Claude Code:
+
+```text theme={null}
+Implement total_cents in cart.py using the requirements in its docstring.
+Read test_cart.py, change only cart.py, then run python3 -m unittest -v.
+Keep the summary brief and include the test result.
+```
+
+Review the proposed change before approving it. Flint should sum each item’s price times quantity and reject negative prices or quantities. Approve the test command when Claude Code requests permission.
+
+## Check the result
+
+The test output should end with `Ran 5 tests` and `OK`. The generated code and summary may differ from this example:
+
+![Claude Code shows Flint’s cart.py implementation and a test result of five tests passing with OK.](https://mintcdn.com/recursive-6e9e07fe/dp9MnGhOgdsBl_X1/images/guides/claude-code-ollama-tests.png?fit=max\&auto=format\&n=dp9MnGhOgdsBl_X1\&q=85\&s=0e4ec353b6a3383c1728fb5650f24148)
+
+Flint implements the function and passes all five tests in Claude Code. Rendered capture of actual terminal output.
+
+To check the result yourself, exit Claude Code and run this in the project directory:
+
+```bash theme={null}
+python3 -m unittest -v
+```
+
+If a test fails, paste its error into Claude Code and ask Flint to fix `cart.py` without changing the tests. Once all five pass, try the same workflow on a small task in your own project: provide the requirements, review the edit, and run the project’s tests.
+
+If you used rec, stop the server when finished:
+
+```bash theme={null}
+rec stop
+```
+
+## Troubleshooting
+
+* **Wrong model or endpoint:** run `/status` and check the values for your chosen runtime above. Exit and relaunch with the corresponding command if they differ.
+* **Authentication conflict:** check for existing credentials or managed settings using [Claude Code’s gateway troubleshooting](https://code.claude.com/docs/en/llm-gateway-connect#troubleshooting).
+* **Context errors:** keep the client limit at or below the server’s actual capacity. A client override cannot increase server capacity. See [Claude Code’s context configuration](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction).
+
+This exercise covers file reads, edits, and a test command. Features such as compaction and subagents need separate verification with your runtime. See [generation settings](/guides/generation-settings) before changing reasoning or context settings.
+
+
+# Cline
+Source: https://docs.recursive.com/guides/cline
+
+Use Flint locally in Cline Desktop, VS Code, or the terminal.
+
+[Cline](https://cline.bot) is a coding harness available as a desktop app, editor extension, and CLI. [Cline’s Flint announcement](https://x.com/cline/status/2112967125715529847) recommends connecting to a local model through Ollama.
+
+## Install Cline
+
+Choose your interface:
+
+* **Desktop:** download [Cline Desktop](https://cline.bot/desktop).
+* **VS Code:** open Extensions, search for **Cline**, install it, and open its sidebar.
+* **Terminal:** install Node.js 20 or newer (22 recommended), then run:
+
+```bash theme={null}
+npm install -g cline
+```
+
+See [Cline installation](https://docs.cline.bot/getting-started/installing-cline) for other editors and platforms.
+
+## Connect through Ollama
+
+[Install and start Ollama](/edge/ollama), then download and run Flint:
+
+```bash theme={null}
+ollama run flint-1.1
+```
+
+After checking a short reply, enter `/bye`. Keep the Ollama app or server running.
+
+### Desktop or VS Code
+
+Open **Cline Settings → API Configuration** and configure:
+
+| Field | Value |
+| - | - |
+| API Provider | **Ollama** |
+| Base URL | `http://localhost:11434` |
+| Model | `flint-1.1` |
+
+Select Flint from the model list, or enter its exact ID. Use the native Ollama URL above without `/v1`.
+
+In **Settings → Features**, enable **Use Compact Prompt**, as recommended by [Cline’s local-model guide](https://docs.cline.bot/running-models-locally/overview). Configure at least **32,768 tokens** of context in both Ollama and Cline when your hardware permits; Cline’s context setting must not exceed the server’s allocation. See [Ollama’s Cline integration](https://docs.ollama.com/integrations/cline) and [context configuration](https://docs.ollama.com/context-length).
+
+### Terminal
+
+Configure the local provider with the [Cline CLI](https://docs.cline.bot/cli/cli-reference):
+
+```bash theme={null}
+cline auth --provider ollama \
+  --modelid flint-1.1 \
+  --baseurl http://localhost:11434
+```
+
+From your project directory, start an interactive session with tool approvals enabled:
+
+```bash theme={null}
+cline --provider ollama --model flint-1.1 --auto-approve false
+```
+
+## Connect other local engines
+
+Start Flint in your chosen runtime before configuring Cline. For **rec**, [install rec](/edge/rec), then run:
+
+```bash theme={null}
+rec serve
+```
+
+Wait until Flint is ready. In another terminal, retrieve the local credential:
+
+```bash theme={null}
+rec auth token
+```
+
+In Cline Desktop or the editor extension, choose **OpenAI Compatible** and enter the matching settings:
+
+| Runtime | Base URL | Model ID | API key |
+| - | - | - | - |
+| [rec](/edge/rec) | `http://127.0.0.1:11500/v1` | `flint` | Token from `rec auth token` |
+| [Unsloth](/edge/unsloth#connect-a-coding-harness) | Displayed server URL ending in `/v1` | Exact loaded Flint ID | Key from Unsloth Settings → API |
+| [llama.cpp](/edge/llama-cpp) | `http://127.0.0.1:8080/v1` | `flint-local`, matching `--alias` | Configured server key, or `local` for the unauthenticated localhost recipe |
+
+Paste credentials into Cline’s API-key field. Match the context and output limits to your running server and use Flint’s [generation settings](/guides/generation-settings). See [Cline’s compatible-provider guide](https://docs.cline.bot/provider-config/openai-compatible) for the configuration fields.
+
+For [LM Studio Bionic](/edge/lm-studio), load Flint and start the local server. Choose **LM Studio** in Cline, use `http://localhost:1234` (or the port shown by LM Studio), and select the loaded Flint model.
+
+These loopback addresses assume Cline and the model server run on the same computer. With a remote editor or container, use an address reachable from the process running Cline.
+
+## Try a task
+
+Start a new task:
+
+```text theme={null}
+Read this project and explain how to run its tests. Do not change files yet.
+```
+
+Then try a small edit and run the [complete tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle). A text reply alone does not verify file editing or command execution. Keep tasks focused and start a new task when the context grows too large.
+
+If Flint is missing, confirm it is loaded in the selected runtime. For connection errors, check that the server is running and that the URL and port match your provider. For authentication errors with rec or Unsloth, recheck the runtime’s key.
+
+
+# Codex CLI
+Source: https://docs.recursive.com/guides/codex
+
+Use Flint in Codex CLI to implement a Python function and run its tests.
+
+Use Flint 1.1 in Codex CLI to implement a Python function and run five tests. This walkthrough connects rec through a local LiteLLM helper; an Ollama launcher alternative is below.
+
+> [!WARNING]
+>
+> The rec bridge is experimental. Codex requires a Responses-compatible endpoint; the helper translates requests to rec’s Chat Completions API. Compaction, custom catalogs, and connected integrations require separate verification.
+
+## Create a practice project
+
+You’ll need Python 3 and a supported [rec installation](/edge/rec). In your terminal, create a project directory:
+
+```bash theme={null}
+mkdir flint-codex-tutorial
+cd flint-codex-tutorial
+```
+
+Save these two files in the directory. The function starts unimplemented; the tests define the behavior Flint needs to build.
+
+```python cart.py theme={null}
+def total_cents(items):
+    """Sum unit_price_cents * quantity for each cart item.
+
+    Reject negative prices or quantities with ValueError.
+    """
+    raise NotImplementedError
+```
+
+```python test_cart.py theme={null}
+import unittest
+from cart import total_cents
+
+class CartTests(unittest.TestCase):
+    def test_empty_cart(self):
+        self.assertEqual(total_cents([]), 0)
+
+    def test_multiple_items(self):
+        self.assertEqual(total_cents([(1299, 2), (450, 3)]), 3948)
+
+    def test_zero_quantity(self):
+        self.assertEqual(total_cents([(500, 0)]), 0)
+
+    def test_negative_price(self):
+        with self.assertRaises(ValueError):
+            total_cents([(-1, 2)])
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            total_cents([(100, -1)])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+## Install Codex and start rec
+
+Install [Codex CLI](https://learn.chatgpt.com/docs/cli) if needed:
+
+```bash theme={null}
+npm install -g @openai/codex
+```
+
+Start rec in a terminal and wait for `flint is ready`:
+
+```bash theme={null}
+rec serve
+```
+
+## rec through the local bridge
+
+In another terminal, install the helper with Python 3.11:
+
+```bash theme={null}
+python3.11 -m venv ~/.venvs/flint-litellm
+~/.venvs/flint-litellm/bin/pip install 'litellm[proxy]==1.101.6' 'prisma==0.15.0'
+mkdir -p ~/.config/flint-litellm
+```
+
+Save this as `~/.config/flint-litellm/rec.yaml`. Credentials are read from the environment:
+
+```yaml theme={null}
+model_list:
+  - model_name: flint
+    litellm_params:
+      model: openai/flint
+      use_chat_completions_api: true
+      api_base: http://127.0.0.1:11500/v1
+      api_key: os.environ/LOCAL_API_KEY
+    model_info:
+      mode: completion
+general_settings:
+  master_key: os.environ/FLINT_PROXY_KEY
+```
+
+`use_chat_completions_api: true` enables the required Responses-to-Chat-Completions translation. `mode: completion` alone is insufficient for this pinned helper. Prisma supports its authentication-error handling; no database is needed.
+
+Load the rec key and create a separate key for the local helper:
+
+```bash theme={null}
+export LOCAL_API_KEY="$(rec auth token)"
+umask 077
+if [ ! -e ~/.config/flint-litellm/proxy-key ]; then
+  python3 -c 'import secrets; print("sk-" + secrets.token_hex(32))' \
+    > ~/.config/flint-litellm/proxy-key
+fi
+export FLINT_PROXY_KEY="$(cat ~/.config/flint-litellm/proxy-key)"
+~/.venvs/flint-litellm/bin/litellm \
+  --config ~/.config/flint-litellm/rec.yaml \
+  --host 127.0.0.1 --port 4000
+```
+
+Keep this terminal open. Codex connects to the helper on port **4000**, which forwards to rec on **11500**.
+
+## Add Flint to Codex
+
+Merge this provider table into `~/.codex/config.toml`, updating it if it already exists. Preserve your other settings:
+
+```toml theme={null}
+[model_providers.flint_bridge]
+name = "Flint via local LiteLLM"
+base_url = "http://127.0.0.1:4000/v1"
+env_key = "FLINT_PROXY_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+```
+
+## Start a Flint session
+
+In a new terminal, return to `flint-codex-tutorial`, load the helper key, and start Codex:
+
+```bash theme={null}
+export FLINT_PROXY_KEY="$(cat ~/.config/flint-litellm/proxy-key)"
+codex -c 'model_provider="flint_bridge"' \
+  -c model_context_window=262144 \
+  --model flint --disable apps --disable plugins \
+  --ask-for-approval on-request --sandbox workspace-write
+```
+
+Check `/status`: the model must be `flint` and the provider **Flint via local LiteLLM**. The context setting matches rec’s 262,144-token window; use a smaller value only if your server is configured with less context.
+
+For this local exercise, disable any configured MCP servers for the session by adding `-c mcp_servers.SERVER_NAME.enabled=false` for each server name. Keeping apps, plugins, and MCP integrations off avoids adding unrelated tool definitions to the prompt. Your normal configuration remains available on the next launch.
+
+A context override does not supply a Codex model catalog. If you see a fallback-metadata warning, see [custom model metadata](#custom-model-metadata) before using advanced features.
+
+## Implement the function
+
+Paste this prompt into Codex CLI:
+
+```text theme={null}
+Implement total_cents in cart.py using the requirements in its docstring.
+Read test_cart.py, change only cart.py, then run python3 -m unittest -v.
+Keep the summary brief and include the test result.
+```
+
+Review the proposed edit and approve the test command when prompted. Keep normal tool approvals enabled.
+
+## Check the result
+
+The test command should report `Ran 5 tests` and `OK`. The generated code and summary may differ from the example.
+
+![Codex CLI using Flint through rec to implement cart.py and pass all five unit tests.](https://mintcdn.com/recursive-6e9e07fe/LA8t0ad8hML99ND2/images/guides/codex-rec-tests.png?fit=max\&auto=format\&n=LA8t0ad8hML99ND2\&q=85\&s=62b7faf4541232a39c9dd541a944a586)
+
+Flint implements the function and passes five tests in Codex CLI. Rendered capture of actual terminal output.
+
+Exit the chat and run the tests yourself from the project directory:
+
+```bash theme={null}
+python3 -m unittest -v
+```
+
+If a test fails, paste its error into a new turn and ask Flint to fix `cart.py` without changing `test_cart.py`. Once all five pass, try a small task in your own project.
+
+Exit Codex and stop the helper with `Ctrl+C`. Stop rec when finished:
+
+```bash theme={null}
+rec stop
+```
+
+> [accordion] Ollama, Unsloth, and llama.cpp alternatives
+>
+> ### Ollama
+>
+> Install Codex with `npm install -g @openai/codex` and prepare Flint with [Ollama](/edge/ollama). The Ollama launcher does not need the LiteLLM helper. From a disposable project directory, run:
+>
+> ```bash theme={null}
+> ollama launch codex --model flint-1.1
+> ```
+>
+> Choose `flint-1.1`. Ollama’s [Codex launcher](https://docs.ollama.com/integrations/codex) provides a session profile and model catalog. Its guide calls for at least 64K context; verify that your Flint runtime and hardware support that budget.
+>
+> ### Unsloth
+>
+> Load a compatible Flint GGUF in [Unsloth](/edge/unsloth#connect-a-coding-harness), then run from your project directory:
+>
+> ```bash theme={null}
+> unsloth start codex --persist
+> ```
+>
+> The [Unsloth launcher](https://unsloth.ai/docs/integrations/unsloth-start) currently requires its GGUF/llama-server backend for Codex. `--persist` retains the managed Codex home; use it on subsequent launches too. Confirm Flint is selected and test tool execution and continuation.
+>
+> ### llama.cpp through the local bridge
+>
+> Start the supplied Flint-compatible [llama.cpp server](/edge/llama-cpp). For a build exposing Chat Completions, use the pinned helper below to translate Codex’s Responses requests. Save the following as `~/.config/flint-litellm/local.yaml` after completing the helper installation:
+>
+> ```yaml theme={null}
+> model_list:
+>   - model_name: flint
+>     litellm_params:
+>       model: openai/flint-local
+>       use_chat_completions_api: true
+>       api_base: http://127.0.0.1:8080/v1
+>       api_key: os.environ/LOCAL_API_KEY
+>     model_info:
+>       mode: completion
+> general_settings:
+>   master_key: os.environ/FLINT_PROXY_KEY
+> ```
+>
+> `openai/` selects the upstream provider format; `use_chat_completions_api: true` forces Responses-to-Chat-Completions translation. The request goes to the configured local URL. Match the suffix to the server’s `--alias`. Sampling uses the server defaults.
+>
+> Export `LOCAL_API_KEY="local"` in the helper terminal for the unauthenticated localhost server, or privately supply its actual key if authentication is enabled. Follow [Start the helper](#start-the-helper), skipping the Nebius key prompt and using `--config ~/.config/flint-litellm/local.yaml` instead of `config.yaml`. Create/load `FLINT_PROXY_KEY` as shown there; it protects the bridge and is separate from the model server’s credential.
+>
+> Then follow [Add Flint to Codex](#add-flint-to-codex) and [Start a Flint session](#start-a-flint-session). Codex connects to port **4000**; the helper forwards to llama.cpp on **8080**. The custom catalog and tool-translation limitations below still apply.
+>
+> The remaining walkthrough uses Nebius as the upstream; substitute `local.yaml` when following it for a local server.
+
+> [accordion] Partner endpoints and advanced bridge reference
+>
+> ## Install Codex and the helper
+>
+> Use Node.js/npm and Python 3.11 on macOS, Linux, or WSL. Skip the Codex installation if it is already installed.
+>
+> ```bash theme={null}
+> npm install -g @openai/codex
+> codex --version
+> python3.11 -m venv ~/.venvs/flint-litellm
+> ~/.venvs/flint-litellm/bin/pip install 'litellm[proxy]==1.101.6' 'prisma==0.15.0'
+> mkdir -p ~/.config/flint-litellm
+> ```
+>
+> The Prisma package is needed by this pinned proxy's authentication-error handler, even for this database-free setup. Without it, a missing key can produce HTTP 500 instead of an authentication error. You do not need to configure a database or run Prisma migrations.
+>
+> Save this as `~/.config/flint-litellm/config.yaml`. Your real Nebius key belongs in the environment variable, not this file.
+>
+> ```yaml theme={null}
+> model_list:
+>   - model_name: flint
+>     litellm_params:
+>       model: nebius/dedicated/shadowlaunch/ll-alpha
+>       api_base: https://api.tokenfactory.us-north1.nebius.com/v1
+>       api_key: os.environ/NEBIUS_API_KEY
+>       temperature: 1
+>       top_p: 0.95
+>       extra_body:
+>         top_k: 20
+>     model_info:
+>       mode: completion
+> general_settings:
+>   master_key: os.environ/FLINT_PROXY_KEY
+> ```
+>
+> ## Start the helper
+>
+> In the first terminal, paste your Nebius key at the hidden prompt:
+>
+> ```bash theme={null}
+> export NEBIUS_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("Nebius API key: "))')"
+> ```
+>
+> Create a separate key for the local helper on the first run. This command preserves an existing helper key on subsequent runs:
+>
+> ```bash theme={null}
+> umask 077
+> if [ ! -e ~/.config/flint-litellm/proxy-key ]; then
+>   python3 -c 'import secrets; print("sk-" + secrets.token_hex(32))' \
+>     > ~/.config/flint-litellm/proxy-key
+> fi
+> export FLINT_PROXY_KEY="$(cat ~/.config/flint-litellm/proxy-key)"
+> ~/.venvs/flint-litellm/bin/litellm \
+>   --config ~/.config/flint-litellm/config.yaml \
+>   --host 127.0.0.1 --port 4000
+> ```
+>
+> Keep this terminal open. The helper listens only on your machine and forwards model requests to the upstream selected in its YAML: Nebius in `config.yaml`, or your local model server in `local.yaml`.
+>
+> ## Partner provider configuration
+>
+> Merge this block into `~/.codex/config.toml`. If the table already exists, update it instead of adding a duplicate. Preserve your existing settings.
+>
+> ```toml theme={null}
+> [model_providers.flint_bridge]
+> name = "Flint via local LiteLLM"
+> base_url = "http://127.0.0.1:4000/v1"
+> env_key = "FLINT_PROXY_KEY"
+> wire_api = "responses"
+> requires_openai_auth = false
+> supports_websockets = false
+> ```
+>
+> ### Custom model metadata
+>
+> `flint` is a local routing alias, not a model built into Codex. Without a matching model catalog, Codex can warn that it is using fallback metadata. Requests can still reach the helper, but context accounting, compaction, reasoning controls, and tool choices may not match Flint. Keep this recipe to small experimental tasks until those behaviors are qualified.
+>
+> For a supported rollout, Recursive must supply a catalog matching the deployed Codex version with `slug = "flint"`, verified Flint capabilities and limits, and `upgrade = null`. Load that catalog with `model_catalog_json` as described in the [official gateway rollout guide](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway). Do not rename Flint to an OpenAI model to hide the warning. LiteLLM's ordinary `/v1/models` response is not itself a Codex model catalog.
+>
+> ## Start a partner session
+>
+> Open a second terminal. Replace the project path with a disposable copy of your repository:
+>
+> ```bash theme={null}
+> export FLINT_PROXY_KEY="$(cat ~/.config/flint-litellm/proxy-key)"
+> cd /path/to/project-copy
+> codex -c 'model_provider="flint_bridge"' --model flint
+> ```
+>
+> Check the startup header or `/status`: the selected model must be `flint` and the provider must be `flint_bridge` / Flint via local LiteLLM. Existing profiles and managed settings can affect the session; stop if another model or provider is selected.
+>
+> Use the practice files and task prompt above to check file edits and test execution. Keep normal approval and sandbox settings enabled.
+>
+> To return to your usual setup, exit Codex and launch it normally. Stop the helper with `Ctrl+C` when finished. For a later session, repeat **Start the helper** and **Start a Flint session**, reusing the existing local helper key.
+>
+> ## Troubleshooting
+>
+> * **Cannot connect:** check that the helper is running on `127.0.0.1:4000` and both terminals loaded the same `FLINT_PROXY_KEY`.
+> * **Model not found:** use `flint` in Codex and the correct upstream in the helper’s YAML: `nebius/dedicated/shadowlaunch/ll-alpha` for Nebius, or `openai/` followed by your local server’s model ID.
+> * **Unknown model metadata:** see [custom model metadata](#custom-model-metadata). Fallback metadata does not establish Flint's context limits or tool compatibility.
+> * **HTTP 500 with `No module named 'prisma'`:** install both pinned packages from the first step and restart the helper. Then check that both terminals loaded the same helper key.
+> * **Text works but tools fail:** record the failing call, bridge error, and exact versions. LiteLLM 1.101.6 includes a Codex tool-translation fix.
+>
+> Codex uses `wire_api = "responses"`. Changing it to `"chat"` does not make a Chat Completions endpoint compatible. See the official [gateway requirements](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility) and [provider configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+>
+> Helper references: [LiteLLM Codex setup](https://docs.litellm.ai/docs/proxy/client_setup/codex_cli), [Nebius provider](https://docs.litellm.ai/docs/providers/nebius), and [1.101.6 release notes](https://docs.litellm.ai/release_notes/v1.101.6/v1-101-6).
+
+
+# OpenCode
+Source: https://docs.recursive.com/guides/coding-agents
+
+Select Flint-40B in OpenCode’s free tier or connect a local Flint runtime.
+
+## Use Flint for free
+
+1. Open OpenCode’s model picker.
+2. Select the **free tier**, then choose **Flint-40B**.
+3. Start a chat and use Flint.
+
+> [!NOTE]
+>
+> Free-tier access is subject to available capacity and rate limits. If capacity is unavailable or you reach a limit, wait and try again later.
+
+> [!NOTE]
+>
+> **Hosted data use:** OpenCode’s [Flint 40B Free privacy policy](https://opencode.ai/docs/console/models/#privacy) states that data is retained for 30 days and may be used to improve the model during the free period. This applies to the hosted free option above. For inference on your own machine, use a [local runtime](#run-locally).
+
+To connect OpenCode through your OpenRouter account, follow the [OpenRouter login example](/guides/openrouter#opencode).
+
+## Run locally
+
+On macOS, complete the [rec setup](/edge/rec), then run this from your project directory:
+
+```bash theme={null}
+rec launch opencode
+```
+
+On DGX Spark / Linux, use [Pi with rec](/guides/pi#automatic-setup-with-rec); the rec OpenCode launcher is not available there yet.
+
+This provides rec’s automatic, one-command setup: the launcher supplies the local server, authentication, and model configuration.
+
+Use the Ollama or Unsloth launcher below, or configure a llama.cpp connection.
+
+## Connect local runtimes
+
+### Ollama
+
+Prepare Flint using the [Ollama guide](/edge/ollama), then run from your project directory:
+
+```bash theme={null}
+ollama launch opencode
+```
+
+Select `flint-1.1` in the launcher. Use a build that includes this command. Ollama’s [OpenCode integration](https://docs.ollama.com/integrations/opencode) recommends at least 64K context; configure that only when the Flint runtime and device can support it.
+
+### Unsloth
+
+Load the compatible Flint model in [Unsloth](/edge/unsloth#connect-a-coding-harness), then run:
+
+```bash theme={null}
+unsloth start opencode
+```
+
+Confirm the selected model is Flint. See [Unsloth’s launcher](https://unsloth.ai/docs/integrations/unsloth-start).
+
+### llama.cpp: custom configuration
+
+Start the server using the [Mac](/local/mac) or [NVIDIA](/local/nvidia) guide. Use these connection details with OpenCode’s [configuration guide](https://opencode.ai/docs/config/):
+
+| Setting | Value |
+| - | - |
+| Base URL | `http://127.0.0.1:8080/v1` |
+| Model ID | `flint-local` |
+| API key | `local` for the unauthenticated example; otherwise your server’s credential |
+| Context and output limits | Your local server’s configured limits |
+
+Run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle) after connecting.
+
+## Recommended settings
+
+These settings are for manually configured local endpoints. Keep rec’s bundled defaults when using its launcher. No manual configuration is needed to select **Flint-40B** from the free tier.
+
+| Setting | Recommendation | Why |
+| - | - | - |
+| Temperature | `1.0` | Flint default |
+| Top-p | `0.95` | Flint default |
+| Top-k | `20` | Flint default; requires endpoint support |
+| Output budget | `65536` tokens when supported | Gives reasoning and the final answer room to finish |
+| Context limit | The deployed endpoint’s actual limit | Keeps context management aligned with the server |
+| Automatic compaction | Enabled, with a buffer equal to the output budget | Leaves room for the next response as history grows |
+| Main and auxiliary agents | The same Flint model | Keeps title, summary, and compaction requests on Flint |
+| Reasoning effort | Omit | Flint 1.1 has no supported reasoning toggle |
+| Session sharing | Disabled | Prevents sharing a coding session through OpenCode |
+| Automatic updates | Disabled for reproducibility | Keeps the harness version reproducible |
+
+The 64K output budget is a recommended client policy, not a claim that every endpoint supports 64K output. Lower it to the provider’s supported output limit when necessary. The context limit must be larger than the output budget and leave room for your prompt, tools, and conversation.
+
+## When to change the configuration
+
+* **The endpoint rejects `top_k`:** confirm its supported extension or server-side configuration. Omit `top_k` from requests if unsupported; keep the supported temperature and top-p values.
+* **The endpoint rejects the token budget:** lower the configured output budget and adjust the compaction buffer accordingly.
+* **The endpoint or local context changes:** update the harness’s context limit to match. A configured number does not increase server capacity or establish long-context quality.
+* **Responses end during reasoning:** inspect the finish reason and raise the output budget only within the endpoint’s supported limits.
+* **Tool calls fail:** verify the model’s chat template and serving parser, then try the [minimal tool loop](/guides/tool-use) outside OpenCode.
+
+Run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle) after configuring your endpoint.
+
+## Other harnesses
+
+See the dedicated [Pi](/guides/pi), [OpenHands](/guides/openhands), and experimental [Codex CLI](/guides/codex) guides, or compare the options in [coding harnesses](/guides/coding-tools). Confirm that your client preserves tool-call IDs, sends tool results with the correct role, and supports the reasoning format your endpoint returns.
+
+See [generation settings](/guides/generation-settings) for model-level behavior. OpenCode’s [configuration guide](https://opencode.ai/docs/config/) explains configuration precedence.
+
+
+# Hermes
+Source: https://docs.recursive.com/guides/hermes
+
+Use Flint in Hermes Agent to implement a Python function and run its tests.
+
+Use Flint 1.1 in Hermes Agent to implement a Python function and run five tests through a local rec server.
+
+## Create a practice project
+
+You’ll need Python 3 and a supported [rec installation](/edge/rec). In your terminal, create a project directory:
+
+```bash theme={null}
+mkdir flint-hermes-tutorial
+cd flint-hermes-tutorial
+```
+
+Save these two files in the directory. The function starts unimplemented; the tests define the behavior Flint needs to build.
+
+```python cart.py theme={null}
+def total_cents(items):
+    """Sum unit_price_cents * quantity for each cart item.
+
+    Reject negative prices or quantities with ValueError.
+    """
+    raise NotImplementedError
+```
+
+```python test_cart.py theme={null}
+import unittest
+from cart import total_cents
+
+class CartTests(unittest.TestCase):
+    def test_empty_cart(self):
+        self.assertEqual(total_cents([]), 0)
+
+    def test_multiple_items(self):
+        self.assertEqual(total_cents([(1299, 2), (450, 3)]), 3948)
+
+    def test_zero_quantity(self):
+        self.assertEqual(total_cents([(500, 0)]), 0)
+
+    def test_negative_price(self):
+        with self.assertRaises(ValueError):
+            total_cents([(-1, 2)])
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            total_cents([(100, -1)])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+## Start Flint
+
+Install Hermes using its official quickstart, then start rec in a terminal:
+
+```bash theme={null}
+rec serve
+```
+
+Wait for `flint is ready`. Retrieve the credential in another terminal:
+
+```bash theme={null}
+rec auth token
+```
+
+## Configure the custom endpoint
+
+Outside a running Hermes chat, run:
+
+```bash theme={null}
+hermes model
+```
+
+Choose **Custom endpoint (self-hosted / VLLM / etc.)** and enter:
+
+| Setting | Value |
+| - | - |
+| API base URL | `http://127.0.0.1:11500/v1` |
+| API key | Token from `rec auth token` |
+| API mode | Chat Completions |
+| Model name | `flint` |
+| Context length | `262144` for rec’s bundled configuration |
+
+The wizard saves the provider configuration. Use `hermes model` to add an endpoint; `/model` inside a chat switches among configured options. See the official [custom-provider guide](https://hermes-agent.nousresearch.com/docs/integrations/providers#custom--self-hosted-llm-providers).
+
+In another terminal, return to `flint-hermes-tutorial` and start a new chat:
+
+```bash theme={null}
+hermes chat --cli
+```
+
+Check that the active provider is your custom endpoint and the model is `flint`. Keep your other provider profiles if you want to switch back later.
+
+## Implement the function
+
+Paste this prompt into Hermes Agent:
+
+```text theme={null}
+Implement total_cents in cart.py using the requirements in its docstring.
+Read test_cart.py, change only cart.py, then run python3 -m unittest -v.
+Keep the summary brief and include the test result.
+```
+
+Review the proposed edit and approve the test command when prompted. Keep normal tool approvals enabled.
+
+## Check the result
+
+The test command should report `Ran 5 tests` and `OK`. The generated code and summary may differ from the example.
+
+![Hermes Agent using Flint through rec to implement cart.py and pass all five unit tests.](https://mintcdn.com/recursive-6e9e07fe/LA8t0ad8hML99ND2/images/guides/hermes-rec-tests.png?fit=max\&auto=format\&n=LA8t0ad8hML99ND2\&q=85\&s=c557ad813986e33f2dff469d0bc96dc9)
+
+Flint implements the function and passes five tests in Hermes Agent. Rendered capture of actual terminal output.
+
+Exit the chat and run the tests yourself from the project directory:
+
+```bash theme={null}
+python3 -m unittest -v
+```
+
+If a test fails, paste its error into a new turn and ask Flint to fix `cart.py` without changing `test_cart.py`. Once all five pass, try a small task in your own project.
+
+Stop rec when finished:
+
+```bash theme={null}
+rec stop
+```
+
+> [accordion] Use Ollama instead of rec
+>
+> ## Ollama launcher
+>
+> With [Flint 1.1 available in Ollama](/edge/ollama), run from your project directory:
+>
+> ```bash theme={null}
+> ollama launch hermes --model flint-1.1
+> ```
+>
+> [Ollama’s launcher](https://docs.ollama.com/integrations/hermes) configures the local provider. Confirm model `flint-1.1` and endpoint `http://127.0.0.1:11434/v1`; the rec configuration above uses a different model alias and port. Skip optional messaging integrations when testing a local coding task.
+>
+> Configure Ollama for [Flint’s 262,144-token context](/guides/claude-code#ollama-launcher) when memory permits, and set Hermes’s context to match the actual server allocation. Then use the same practice files and prompt above.
+
+## Troubleshooting
+
+* **Wrong provider or model:** exit the chat and run `hermes model` to check the custom endpoint. Use `flint` on rec and `flint-1.1` on Ollama.
+* **Authentication errors:** retrieve the rec token again and update the custom provider. Do not put the token in the project.
+* **Context errors:** use the running server’s limit; Flint supports 262,144 tokens, but a smaller local allocation requires a matching client setting.
+
+For another server, use its [base URL, model ID, and key](/guides/coding-tools#local-model-connections). See [generation settings](/guides/generation-settings) before changing sampling or response budgets.
+
+
+# Kilo Code
+Source: https://docs.recursive.com/guides/kilo-code
+
+Use Flint in Kilo CLI to implement a Python function and run its tests.
+
+Use Flint 1.1 in Kilo Code to implement a Python function and run its tests. This walkthrough uses the CLI with rec; the graphical provider settings are included below.
+
+## Create a practice project
+
+You’ll need Python 3 and a supported [rec installation](/edge/rec). In your terminal, create a project directory:
+
+```bash theme={null}
+mkdir flint-kilo-tutorial
+cd flint-kilo-tutorial
+```
+
+Save these two files in the directory. The function starts unimplemented; the tests define the behavior Flint needs to build.
+
+```python cart.py theme={null}
+def total_cents(items):
+    """Sum unit_price_cents * quantity for each cart item.
+
+    Reject negative prices or quantities with ValueError.
+    """
+    raise NotImplementedError
+```
+
+```python test_cart.py theme={null}
+import unittest
+from cart import total_cents
+
+class CartTests(unittest.TestCase):
+    def test_empty_cart(self):
+        self.assertEqual(total_cents([]), 0)
+
+    def test_multiple_items(self):
+        self.assertEqual(total_cents([(1299, 2), (450, 3)]), 3948)
+
+    def test_zero_quantity(self):
+        self.assertEqual(total_cents([(500, 0)]), 0)
+
+    def test_negative_price(self):
+        with self.assertRaises(ValueError):
+            total_cents([(-1, 2)])
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            total_cents([(100, -1)])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+## Start Flint
+
+Install Kilo Code from its [official getting-started guide](https://kilo.ai/docs/getting-started). Start rec in a terminal:
+
+```bash theme={null}
+rec serve
+```
+
+Wait for `flint is ready`. Keep that terminal open. The launch command below reads your key from rec without storing it in the project.
+
+## Connect the CLI
+
+The CLI can use the same endpoint without entering a key in a shared project file. Create the configuration directory, then save the JSON below as `~/.config/kilo/flint.json`:
+
+```bash theme={null}
+mkdir -p ~/.config/kilo
+```
+
+```json theme={null}
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "model": "flint-local/flint",
+  "enabled_providers": ["flint-local"],
+  "provider": {
+    "flint-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Flint (rec)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11500/v1",
+        "apiKey": "{env:FLINT_REC_API_KEY}"
+      },
+      "models": {
+        "flint": {
+          "name": "Flint 1.1 (rec)",
+          "tool_call": true,
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
+    }
+  }
+}
+```
+
+In another terminal, return to `flint-kilo-tutorial` and run:
+
+```bash theme={null}
+FLINT_REC_API_KEY="$(rec auth token)" \
+KILO_CONFIG="$HOME/.config/kilo/flint.json" \
+kilo --pure --model flint-local/flint --mini
+```
+
+Use an explicit trusted `KILO_CONFIG` path: an untrusted project config can filter environment references and provider settings. The 262,144-token context matches rec’s bundled configuration; the separate 32,768-token limit is the response budget. Lower the context only if your server is configured with a smaller window. Check that the model picker shows **Flint 1.1 (rec)** before continuing.
+
+## Implement the function
+
+Paste this prompt into Kilo CLI:
+
+```text theme={null}
+Implement total_cents in cart.py using the requirements in its docstring.
+Read test_cart.py, change only cart.py, then run python3 -m unittest -v.
+Keep the summary brief and include the test result.
+```
+
+Review the proposed edit and approve the test command when prompted. Keep normal tool approvals enabled.
+
+## Check the result
+
+The test command should report `Ran 5 tests` and `OK`. The generated code and summary may differ from the example.
+
+![Kilo CLI using Flint through rec to implement cart.py and pass all five unit tests.](https://mintcdn.com/recursive-6e9e07fe/LA8t0ad8hML99ND2/images/guides/kilo-code-rec-tests.png?fit=max\&auto=format\&n=LA8t0ad8hML99ND2\&q=85\&s=b2131f3c2ccee24613c3f8da19c73946)
+
+Flint implements the function and passes five tests in Kilo CLI. Rendered capture of actual terminal output.
+
+Exit the chat and run the tests yourself from the project directory:
+
+```bash theme={null}
+python3 -m unittest -v
+```
+
+If a test fails, paste its error into a new turn and ask Flint to fix `cart.py` without changing `test_cart.py`. Once all five pass, try a small task in your own project.
+
+Stop the local model server when finished:
+
+```bash theme={null}
+rec stop
+```
+
+> [accordion] Connect the graphical app instead
+>
+> ## Add a custom provider
+>
+> In Kilo Code, open **Settings → Providers → Custom provider** and enter:
+>
+> | Field | Value |
+> | - | - |
+> | Provider ID | `flint-local` |
+> | Display name | Flint (rec) |
+> | Provider API | OpenAI Compatible (Chat Completions) |
+> | Base URL | `http://127.0.0.1:11500/v1` |
+> | API key | Token from `rec auth token` |
+> | Model | `flint` |
+>
+> Fetch models if available, add `flint`, submit the provider, and choose Flint (rec) in the model picker. The configured selector is `flint-local/flint`. See Kilo’s [compatible-provider setup](https://kilo.ai/docs/ai-providers/openai-compatible) and [custom models](https://kilo.ai/docs/code-with-ai/agents/custom-models).
+>
+> Open the practice project in Kilo Code and use the same task prompt above. The capture shows the CLI, not the graphical app.
+
+## Other local runtimes
+
+For Ollama, use the OpenAI-compatible provider with base URL `http://127.0.0.1:11434/v1`, model `flint-1.1`, and placeholder key `ollama`. Match the configured context to the running server.
+
+See the [runtime connection table](/guides/coding-tools#local-model-connections) for other servers. For connection or tool errors, check the selected model, endpoint, and key, then see [troubleshooting](/resources/troubleshooting).
+
+
+# OpenHands
+Source: https://docs.recursive.com/guides/openhands
+
+Connect OpenHands to local Flint through Ollama, Unsloth, or llama.cpp, or to Nebius.
+
+Run OpenHands on your computer and choose a local model server below. For the hosted Nebius path, get your assigned API key through the [1Password access handoff](/guides/coding-tools#get-access); those model requests go to Nebius.
+
+For cloud access through OpenRouter, see the [OpenRouter sign-in example](/guides/openrouter#openhands).
+
+## Start OpenHands
+
+Install and start [Docker Desktop](https://docs.docker.com/desktop/), then install [uv](https://docs.astral.sh/uv/getting-started/installation/). On Windows, use WSL. See the [OpenHands local setup guide](https://github.com/OpenHands/docs/blob/main/openhands/usage/run-openhands/local-setup.mdx) for platform requirements.
+
+Replace the project path with a disposable copy of your repository. OpenHands will be able to edit files in that directory.
+
+```bash theme={null}
+uv tool install openhands --python 3.12
+cd /path/to/project-copy
+openhands serve --mount-cwd
+```
+
+Keep the terminal open, then visit `http://localhost:3000` in your browser.
+
+## Connect local runtimes
+
+OpenHands is not currently listed in Ollama’s launcher integrations, so it requires a connection profile. Start a compatible Flint server using [Ollama](/edge/ollama), [Unsloth](/edge/unsloth#connect-a-coding-harness), or [llama.cpp](/edge/llama-cpp). In **Settings → LLM → Advanced**, choose **None** for Provider Connection and create a local profile:
+
+| Server | Custom Model | Base URL when OpenHands and the model share a host | API key |
+| - | - | - | - |
+| Ollama | `openai/flint-1.1` | `http://127.0.0.1:11434/v1` | `ollama` |
+| Unsloth | `openai/` followed by the exact loaded Flint model ID | Displayed server URL plus `/v1` | Key from Unsloth Settings → API |
+| llama.cpp | `openai/flint-local` — match `--alias` | `http://127.0.0.1:8080/v1` | `local`, or the configured server key |
+
+Name the profile **Flint (local)**, save, select it as active, and start a new conversation. Here `openai/` selects the compatible API protocol; the configured Base URL determines the destination. Verify the model ID with `/v1/models`. Configure enough server context for OpenHands’ system prompt and tools; its [local-model guide](https://github.com/OpenHands/docs/blob/main/openhands/usage/llms/local-llms.mdx) recommends 32K or more when hardware permits.
+
+### Local server networking
+
+The browser’s location does not determine where model requests originate. If the OpenHands process making those requests is in Docker, `127.0.0.1` points inside that container. Use `http://host.docker.internal:11434/v1` for host Ollama, `http://host.docker.internal:8080/v1` for host llama.cpp, or the corresponding Unsloth port. On Linux, the container needs the `host.docker.internal:host-gateway` mapping.
+
+That mapping alone does not make a host loopback listener reachable on Linux. Use a host-network configuration supported by your Docker setup, or bind the model server to a Docker-reachable interface with authentication and firewall restrictions. Do not expose an unauthenticated server to your LAN. Test `/v1/models` from the same container or environment that sends OpenHands’ model requests before starting a task.
+
+Run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle). If you prefer automatic setup with OpenCode, [rec handles it in one command](/guides/coding-tools#automatic-setup-with-rec).
+
+## Connect Flint
+
+For the separate Nebius partner endpoint, use this profile.
+
+Open **Settings → LLM → Advanced** and create a profile. If a Provider Connection is selected, choose **None** so you can enter the URL and key.
+
+| Field | Value |
+| - | - |
+| Profile name | `Flint (Nebius)` |
+| Custom Model | `nebius/dedicated/shadowlaunch/ll-alpha` |
+| Base URL | `https://api.tokenfactory.us-north1.nebius.com/v1` |
+| API key | Your assigned Nebius key from 1Password |
+
+Keep the `nebius/` prefix in Custom Model. Select **Save Changes** and make **Flint (Nebius)** active. If your version shows **Settings → Agent**, select an OpenHands agent and this LLM profile.
+
+## Try a task
+
+Start a new conversation and ask:
+
+```text theme={null}
+Read this project and explain how to run it. Do not change files yet.
+```
+
+Then run the [file-editing and shell-check task](/guides/coding-tools#verify-a-complete-tool-cycle) to verify tool execution.
+
+If the app will not start, check that Docker is running. If your files are missing, stop OpenHands with `Ctrl+C` and run the launch command again from the project directory. For authentication or model errors, recheck the profile and start a new conversation.
+
+References: [OpenHands LLM profiles](https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/llm-profiles.mdx) and [LiteLLM’s Nebius provider](https://docs.litellm.ai/docs/providers/nebius).
+
+
+# Pi
+Source: https://docs.recursive.com/guides/pi
+
+Try Flint free through Radius, or connect Pi to a local Flint runtime.
+
+[Pi](https://pi.dev) is our recommended harness for local Flint coding. It has less harness overhead; see the [recommendation and approximate speed comparison](/edge/rec#recommended-harness). For the quickest start, try Flint free in the cloud through Radius, or choose a local setup below.
+
+## Cloud runtimes
+
+Try Flint free through **Radius** without downloading or serving the model locally.
+
+1. [Install Pi](#install-pi), then run `pi` from your project directory.
+2. In Pi, enter:
+
+   ```text theme={null}
+   /login radius
+   ```
+
+   Complete the login flow.
+3. Open the model picker:
+
+   ```text theme={null}
+   /model
+   ```
+
+   Choose **`recursive/flint`** under **`radius`**, then press Enter.
+4. Start a task. For example: “Read this project and explain how to run its tests.”
+
+> [!NOTE]
+>
+> Pi labels this option **“Flint (free, trains on data)”**. Requests use the hosted Radius provider; use a local runtime below when you want inference on your own machine.
+
+## Automatic setup with rec
+
+After [installing rec](/edge/rec), use Node.js 22 and npm and run this from your project directory:
+
+```bash theme={null}
+rec launch pi
+```
+
+rec installs its matching Pi version, starts or reuses the local Flint server, and supplies authentication and model settings. You can skip the manual installation and provider configuration below. Closing Pi leaves the server running; use `rec stop` when you are finished.
+
+## Connect local runtimes
+
+To use Pi with a different local serving stack, choose one of the following paths.
+
+### Unsloth launcher
+
+Load Flint in [Unsloth](/edge/unsloth#connect-a-coding-harness), then launch from your project directory:
+
+```bash theme={null}
+unsloth start pi --persist
+```
+
+Confirm Flint is selected. `--persist` retains Unsloth-managed Pi sessions; use it again on later launches. [Launcher reference](https://unsloth.ai/docs/integrations/unsloth-start).
+
+### Ollama launcher
+
+Prepare Flint with [Ollama](/edge/ollama), then run from your project directory:
+
+```bash theme={null}
+ollama launch pi
+```
+
+Select **`flint-1.1`**. The [Ollama launcher](https://docs.ollama.com/integrations/pi) installs Pi if needed and configures the provider for you. Node.js and npm are required; no manual `models.json` is needed for this path.
+
+### llama.cpp: custom configuration
+
+After [installing Pi](#install-pi), start the [llama.cpp server](/edge/llama-cpp). Merge this configuration into `~/.pi/agent/models.json`, preserving other providers:
+
+```json theme={null}
+{
+  "providers": {
+    "local-flint": {
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "${LOCAL_API_KEY}",
+      "models": [{
+        "id": "flint-local",
+        "name": "Flint (local)",
+        "reasoning": false,
+        "input": ["text"],
+        "contextWindow": 32768,
+        "maxTokens": 8192,
+        "compat": { "maxTokensField": "max_tokens" }
+      }]
+    }
+  }
+}
+```
+
+The example budgets require a server configured for at least 32,768 total tokens and an 8,192-token output budget. Replace them with your validated limits. Sampling is left to the server’s Flint configuration; `reasoning: false` disables Pi’s thinking controls, not Flint’s reasoning.
+
+For the unauthenticated localhost example, launch with:
+
+```bash theme={null}
+export LOCAL_API_KEY="local"
+pi --provider local-flint --model flint-local
+```
+
+Keep the model ID equal to the server’s `--alias`. If server authentication is enabled, supply its actual key through `LOCAL_API_KEY`.
+
+Use `/model` to reload configuration. Run the [tool-cycle check](/guides/coding-tools#verify-a-complete-tool-cycle). See [Pi’s compatible-endpoint setup](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md#configure-a-compatible-endpoint).
+
+## Install Pi
+
+Use Node.js **22.19 or newer** and Python 3 on macOS, Linux, or WSL. The current package is `@earendil-works/pi-coding-agent`; older guides use a different package and credential syntax.
+
+```bash theme={null}
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+pi --version
+mkdir -p ~/.pi/agent
+```
+
+
+# Flint documentation
+Source: https://docs.recursive.com/index
+
+Run Flint and connect it to your coding harness.
+
+Flint is Recursive’s model for fast, local agentic coding, built with our autoresearch system, the Eureka Machine. [Flint 1.1](/models/flint) is the latest release, with improvements to agentic coding, tool use, and cross-harness generalization.
+
+> [card] [Join our Discord community](https://discord.gg/5hRxnYkSYD)
+>
+> Meet other developers using Flint, ask questions, and share feedback with the Recursive community.
+
+> [card] [Flint 1.1 is available](/resources/releases)
+>
+> Run Flint 1.1 locally with rec v0.1.3, or serve the BF16 checkpoint with its matching SGLang kit. See release resources for setup.
+
+## Local usage
+
+Run Flint locally with [rec](/edge/rec), [Ollama](/edge/ollama), [Unsloth](/edge/unsloth), [LM Studio](/edge/lm-studio), or [llama.cpp](/edge/llama-cpp). Choose an option below for setup instructions.
+
+For a quick start on a supported Mac or NVIDIA DGX Spark, we recommend [rec with Pi](/edge/rec#recommended-harness). rec downloads the model and connects the harness automatically.
+
+> [card] [rec](/edge/rec)
+>
+> Run Flint 1.1 on supported Macs or DGX Spark with automatic Pi setup. OpenCode is also available on macOS.
+
+> [card] [Ollama](/edge/ollama)
+>
+> Download and run Flint with Ollama, then connect it to your coding harness.
+
+> [card] [Unsloth](/edge/unsloth)
+>
+> Use Flint in Unsloth’s local app and connect it to your coding harness.
+
+> [card] [LM Studio](/edge/lm-studio)
+>
+> Import Flint for desktop chat and local serving with a compatible runtime.
+
+> [card] [llama.cpp](/edge/llama-cpp)
+>
+> Run Flint with a compatible GGUF and runtime build, with direct control over GPU offload and local serving.
+
+## Coding harnesses
+
+Connect Flint to a coding harness using a local runtime or cloud provider.
+
+> [card] [OpenCode](/guides/coding-agents)
+>
+> Connect OpenCode to a local Flint runtime, or use hosted Flint-40B on its free tier, subject to capacity and rate limits.
+
+> [card] [Pi](/guides/pi)
+>
+> Try Flint free through Radius, or launch locally with rec.
+
+> [card] [Cline](/guides/cline)
+>
+> Use Flint in Cline Desktop, VS Code, or the terminal through a local model server.
+
+> [card] [OpenHands](/guides/openhands)
+>
+> Connect OpenHands to a local Flint runtime or hosted provider.
+
+> [card] [Claude Code](/guides/claude-code)
+>
+> Connect to rec’s Messages API with an experimental local setup.
+
+> [card] [Kilo Code](/guides/kilo-code)
+>
+> Add Flint as a custom Chat Completions provider.
+
+> [card] [Hermes](/guides/hermes)
+>
+> Configure a custom endpoint for local Flint.
+
+> [card] [Codex](/guides/codex)
+>
+> Use runtime launchers or an experimental Responses bridge.
+
+## More ways to run Flint
+
+| You want to… | Start with |
+| - | - |
+| Run Flint with llama.cpp | [llama.cpp](/edge/llama-cpp) |
+| Load Flint in Python | [Hugging Face Transformers](/gpu/transformers) |
+| Serve Flint on GPUs | [SGLang](/gpu/sglang) or [vLLM](/gpu/vllm) |
+
+For published evaluation results, see [Flint 1.1 benchmarks](/models/benchmarks). For model behavior and recommended defaults, see the [Flint overview](/models/flint) and [generation settings](/guides/generation-settings). For specifications and checkpoints, see the [Flint 1.1 model card](https://huggingface.co/RecursiveSI/flint-v1.1).
+
+## A first task worth trying
+
+Start with a small repository you know. Ask Flint to explain one function, add a focused test, then fix the behavior that test exposes. Check the diff and test output after each step.
+
+For setup issues, see [troubleshooting](/resources/troubleshooting). For downloads and release information, see [release status](/resources/releases).
+
+
+# Choose your setup
+Source: https://docs.recursive.com/local/choose-your-setup
+
+Match your model artifact, runtime, and hardware before you download.
+
+> [!NOTE]
+>
+> Check the [release resources](/resources/releases) for Flint 1.1 availability. rec v0.1.3 runs Flint 1.1 on supported Macs and DGX Spark. Other packages or model tags may refer to earlier releases; use a matching model and runtime revision.
+
+| Your environment | Starting point | What you need |
+| - | - | - |
+| Optimized Mac inference | [rec](/edge/rec), Recursive’s first-party CLI | M4 Pro, M4 Max, M5 Pro, or M5 Max with at least 48 GB unified memory |
+| NVIDIA DGX Spark | [rec](/edge/rec#nvidia-dgx-spark-requirements) with Pi | DGX Spark running Linux; use rec v0.1.3 or newer |
+| Desktop model runner | [Ollama](/edge/ollama) or [LM Studio](/edge/lm-studio) | A confirmed Flint-compatible app/runtime and artifact |
+| Unsloth workflow | [Unsloth](/edge/unsloth) | A Flint-specific recipe and compatible destination runtime |
+| Apple Silicon with a custom build | [llama.cpp on Mac](/local/mac) | A compatible GGUF artifact and supplied Metal-capable runtime revision |
+| NVIDIA GPU on Linux or WSL2 | [llama.cpp on NVIDIA](/local/nvidia) | A compatible GGUF artifact, runtime revision, driver, and CUDA toolkit |
+| Python inference with Hugging Face | [Transformers](/gpu/transformers) | Matching model and library revision |
+| GPU serving engine | [SGLang](/gpu/sglang) or [vLLM](/gpu/vllm) | Supplied compatible build, model revision, and GPU configuration |
+| Partner with hosted access | [Partner quickstart](/guides/partner-api) | Assigned partner endpoint, model ID, and API key |
+
+## Before you start
+
+Choose these together:
+
+* **Model:** the exact file, quantization, and checksum or immutable repository revision.
+* **Runtime:** the repository and commit that can load that file.
+* **Configuration:** context length, cache options, tool parser or grammar, and any device-specific flags.
+
+Keep these values together when comparing results or reporting an issue.
+
+## Download a GGUF
+
+Choose the Flint GGUF that matches your runtime and quantization from [Recursive on Hugging Face](https://huggingface.co/RecursiveSI). Download all parts if the model is split across files. Keep the model revision and checksum with your local copy.
+
+The llama.cpp examples use a local file at `/absolute/path/to/flint.gguf`; replace that path with your download and [serve it with llama.cpp](/edge/llama-cpp). For LM Studio Bionic, [retrieve Flint with `lms get recursivesi/flint`](/edge/lm-studio#retrieve-the-flint-model). For Ollama, [run the packaged Flint model directly](/edge/ollama#run-flint).
+
+The GGUF is separate from the MLX model managed by rec. Use the format required by your runtime; NVFP4 names a quantization format and does not imply a GGUF file.
+
+## Plan for memory
+
+The model download size is only part of runtime memory. Allow room for the KV cache, compute buffers, the operating system, and the applications running alongside inference. Larger contexts and parallel requests can increase memory use.
+
+Start with the context length supported by your runtime. If the process runs out of memory, reduce the context or use a smaller supported quantization. On NVIDIA systems, partial CPU offload may let a model load but can substantially change performance.
+
+## Connect a coding harness
+
+[rec](/edge/rec) packages the model and runtime and configures Pi automatically on both platforms, or OpenCode on macOS. For another serving stack, use the [local harness connection settings](/guides/coding-tools#local-model-connections).
+
+
+# Flint 1.1 benchmarks
+Source: https://docs.recursive.com/models/benchmarks
+
+Release benchmark scores, cross-harness tool calling, and quantization comparisons.
+
+These are the published results from the [Flint 1.1 model card](https://huggingface.co/RecursiveSI/flint-v1.1/blob/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/README.md#evaluation), compared with the previous Flint release. Results depend on the evaluation harness, sampling settings, precision, and runtime.
+
+## Coding, tools, search, and instruction following
+
+![Six benchmark comparisons between Flint and Flint 1.1: Terminal-Bench 2.1, SWE-bench Pro v2, SWE-bench Verified, filtered MCP-Atlas, WideSearch, and IFEval](https://mintcdn.com/recursive-6e9e07fe/u-fVP6XxU7UpGg2m/images/benchmarks/flint_1.1_benchmarks.png?fit=max\&auto=format\&n=u-fVP6XxU7UpGg2m\&q=85\&s=31d4eda9d0d5da8e35c945e1cc721eef)
+
+| Benchmark | Metric | Flint | Flint 1.1 |
+| - | - | - | - |
+| Terminal-Bench 2.1 | Mean pass\@1, 5 attempts | 54.9% | 64.5% |
+| SWE-bench Pro v2 | Mean pass\@1, 5 attempts | 89.7% | 91.5% |
+| SWE-bench Verified | Mean pass\@1, 5 attempts | 74.2% | 76.6% |
+| MCP-Atlas, filtered | pass\@0.75 | 44.2% | 66.8% |
+| WideSearch | Item F1 | 58.0 | 66.6 |
+| IFEval | Mean pass\@1, 5 attempts | 95.1% | 96.2% |
+
+Flint 1.1 evaluation uses temperature **1.0**, top-p **0.95**, and top-k **20**. Terminal-Bench 2.1 runs with Terminus 2 and counts solutions found through web retrieval as unsuccessful. Both SWE-bench evaluations use mini-swe-agent. MCP-Atlas uses **407 of 500 tasks**, excluding broken tasks; compare scores on the same filtered set. WideSearch reports Item F1, rather than a task solve rate.
+
+## Tool-calling generalization
+
+![Solve rates and unexecutable tool-call error rates for Flint and Flint 1.1 across six coding-agent harness configurations](https://mintcdn.com/recursive-6e9e07fe/u-fVP6XxU7UpGg2m/images/benchmarks/flint_1.1_tool_calling.png?fit=max\&auto=format\&n=u-fVP6XxU7UpGg2m\&q=85\&s=c61102a8bb88ee6a32a82c6a3b79fb6c)
+
+Each harness configuration uses **200 coding tasks, with one attempt per task**. Tool-call errors measure the share of model replies the harness could not execute; they are not task-failure rates.
+
+| Harness configuration | Flint solve rate | Flint 1.1 solve rate | Flint tool-call errors | Flint 1.1 tool-call errors |
+| - | - | - | - | - |
+| Pi | 92.0% | 91.0% | 0.2% | 0.1% |
+| Mini-SWE-Agent, default arguments | 86.0% | 92.5% | 0.1% | 0.0% |
+| Mini-SWE-Agent, renamed arguments | 73.0% | 92.0% | 75.7% | 0.1% |
+| Claude Code | 67.0% | 93.5% | 78.0% | 0.1% |
+| Cline | 88.0% | 91.0% | 32.2% | 0.1% |
+| Codex | 83.5% | 92.0% | 21.2% | 0.4% |
+
+These model evaluations do not establish that every public runtime and harness integration is configured or deployed. Use the matching [runtime and release instructions](/resources/releases) for your setup.
+
+## Quantization robustness
+
+![BF16 and simulated NVFP4 solve rates and tool-call errors, averaged over six coding-agent harness configurations for Flint and Flint 1.1](https://mintcdn.com/recursive-6e9e07fe/u-fVP6XxU7UpGg2m/images/benchmarks/flint_1.1_quantization.png?fit=max\&auto=format\&n=u-fVP6XxU7UpGg2m\&q=85\&s=e61e143b4feb37068b5652885411c48a)
+
+The comparison averages the six harness configurations above, with 200 tasks per configuration and one attempt per task. The **4-bit NVFP4 checkpoint is simulated in BF16** for this evaluation.
+
+| Model | BF16 solve rate | Simulated 4-bit solve rate | Drop | BF16 tool-call errors | Simulated 4-bit tool-call errors |
+| - | - | - | - | - | - |
+| Flint | 81.6% | 78.2% | 3.4 points | 34.6% | 32.7% |
+| Flint 1.1 | 92.0% | 90.8% | 1.2 points | 0.1% | 0.0% |
+
+This is an accuracy comparison, not an inference-speed or memory benchmark. It does not measure rec’s Apple Silicon INT4 runtime. Evaluate the actual checkpoint, precision, and runtime you intend to use.
+
+
+# Flint 1.1
+Source: https://docs.recursive.com/models/flint
+
+Flint 1.1 capabilities, model specifications, and runtime options.
+
+Flint is designed for agentic coding: understanding repositories, generating code, making edits, and running tests. The model generates text and tool requests; your harness executes the tools and returns their results.
+
+Flint 1.1 is a newly post-trained release using the same pretrained base as Flint. The [BF16 checkpoint](https://huggingface.co/RecursiveSI/flint-v1.1) includes the configuration, tokenizer, chat template, and an [SGLang serving kit](/gpu/sglang). It is released under [Apache 2.0](https://huggingface.co/RecursiveSI/flint-v1.1/blob/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/LICENSE).
+
+## Model specifications
+
+| Property | Flint 1.1 |
+| - | - |
+| Architecture | Decoder-only mixture-of-experts Transformer |
+| Total parameters | 39.8 billion |
+| Active parameters per token | Approximately 2.5 billion, including the output head |
+| Layers | 49: 2 dense and 47 MoE |
+| Experts per MoE layer | 256 routed, 6 selected per token, plus one shared expert |
+| Documented BF16 context | 262,144 tokens, including prompt and generated output |
+| Input and output | Text |
+
+See [benchmarks](/models/benchmarks) for the release scores, harness comparisons, quantization results, and evaluation methodology.
+
+> [!NOTE]
+>
+> For Flint 1.1 GPU serving, use the matching [SGLang bundle](/gpu/sglang). [rec v0.1.3](/edge/rec) runs Flint 1.1 locally on supported Macs and NVIDIA DGX Spark. Other local-runtime packages and hosted model aliases can point to earlier Flint releases; check the [release resources](/resources/releases) before choosing a setup.
+
+## Run locally
+
+Use [rec v0.1.3](/edge/rec) on an **M4 Pro, M4 Max, M5 Pro, or M5 Max** with **at least 48 GB unified memory**, or on an **NVIDIA DGX Spark running Linux**. Pi is available on both platforms; OpenCode’s rec launcher is currently macOS-only.
+
+After installing rec, launch from your project directory:
+
+```bash theme={null}
+rec launch pi
+```
+
+rec starts the model server and configures Pi, our [recommended local harness](/edge/rec#recommended-harness). On macOS, use `rec launch opencode` for OpenCode. To use your own serving stack, see [local serving workflows](/local/choose-your-setup).
+
+## Capabilities
+
+| Capability | Behavior |
+| - | - |
+| Input and output | Text |
+| Coding | Repository understanding, code generation, edits, and tests |
+| Tool use | Through a compatible runtime and coding harness |
+| Reasoning | Model decides whether to reason on each turn; no supported toggle or budget |
+
+## Context length
+
+The Flint 1.1 BF16 SGLang configuration uses a **262,144-token context window**. For hard problems, allow at least **32,768 output tokens**, subject to the remaining context budget. Context includes the prompt, conversation history, tool definitions, tool results, reasoning, and the answer.
+
+For local inference, use the limit configured by your runtime. Available memory, quantization, and cache settings determine how much context fits on your device; the BF16 SGLang limit is not a local memory guarantee. With rec, keep the context and output settings supplied by its launcher. With llama.cpp, set `--ctx-size` and match your harness to that value.
+
+## Reasoning and generation settings
+
+Allow enough output tokens for both reasoning and the final answer. If a response ends with `finish_reason: length`, increase the output budget within your runtime’s limit or shorten the conversation.
+
+Use your runtime’s [generation settings](/guides/generation-settings). When launching Pi or OpenCode with rec, keep the launcher’s bundled sampling and output settings.
+
+
+# FAQ
+Source: https://docs.recursive.com/resources/faq
+
+Frequently asked questions about Flint.
+
+## Is there a Flint API?
+
+Yes. The Flint API is available to select partners. [Request access](https://docs.google.com/forms/d/e/1FAIpQLSfDvXhI4TnouEVP0F-5zvURAtToei-y-wWay6IOQ4wK6blwUg/viewform).
+
+
+# Release resources
+Source: https://docs.recursive.com/resources/releases
+
+Download Flint 1.1 and choose a matching serving runtime.
+
+## Flint 1.1
+
+Flint 1.1 updates agentic coding, multi-turn tool use, and generalization across coding harnesses. It uses the same pretrained base as [Flint 1.0](https://huggingface.co/RecursiveSI/flint), with new post-training. See the [model overview](/models/flint), [benchmark results](/models/benchmarks), and [model card](https://huggingface.co/RecursiveSI/flint-v1.1) for specifications, evaluations, and limitations.
+
+| Resource | Release |
+| - | - |
+| BF16 checkpoint | [RecursiveSI/flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1) |
+| Documented revision | `db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469` |
+| Serving kit | [SGLang bundle at this revision](https://huggingface.co/RecursiveSI/flint-v1.1/tree/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/sglang) |
+| Weight license | [Apache 2.0](https://huggingface.co/RecursiveSI/flint-v1.1/blob/db1fdc0fbffecf3b1df4fa2b0d44b75e5237e469/LICENSE) |
+
+The repository contains about 80 GB of BF16 weights plus the model configuration, tokenizer, chat template, and serving kit. Follow the [SGLang guide](/gpu/sglang) to download and verify the pinned revision, build its image, and serve one replica on a B300 or H200 GPU.
+
+## Local and alternative runtimes
+
+Quantized variants are prepared separately for NVIDIA and Apple Silicon runtimes. Existing Flint downloads, Ollama tags, LM Studio entries, GGUF files, and older rec installers do not establish that you are running Flint 1.1. Check the exact checkpoint revision and matching runtime release before comparing results.
+
+* [rec](/edge/rec) manages the model and optimized engine for supported Macs or DGX Spark; use the model version supplied by its release.
+* [Local serving workflows](/local/choose-your-setup) explain artifact formats and runtime selection. NVFP4 is not a GGUF file format.
+* [Transformers](/gpu/transformers) covers tokenizer access and the current modeling-code limitation.
+* [vLLM](/gpu/vllm) documents the earlier plugin integration baseline; it is not a qualified Flint 1.1 serving recipe.
+
+## Upgrade status
+
+[rec v0.1.3](https://github.com/recursive-oss/rec/releases/tag/v0.1.3), released on **2026-12-02**, runs Flint 1.1 on supported Apple Silicon Macs and adds **NVIDIA DGX Spark on Linux**. The [Homebrew formula](https://github.com/recursive-oss/homebrew-tap/blob/main/Formula/rec.rb) also installs v0.1.3.
+
+* **Homebrew:** run `brew update`, then `brew upgrade rec`.
+* **Shell installer:** run `rec update` if available, or rerun the [public installer](/edge/rec#shell-installer) when upgrading from an older version without that command.
+* **Verify:** run `rec --version` and `rec doctor`, then relaunch your harness or rec server.
+
+See the [rec guide](/edge/rec) for hardware requirements and full setup. Use Pi on Linux; rec’s OpenCode launcher is currently macOS-only. For BF16 GPU serving on B300 or H200, use the matching [SGLang kit](/gpu/sglang).
+
+## Cloud access
+
+Existing [OpenCode](/guides/coding-agents) and [Pi / Radius](/guides/pi#cloud-runtimes) workflows use their provider's model catalog. Confirm the served checkpoint with your provider; a Flint model name alone does not identify version 1.1. Direct Recursive API access is limited to [select partners](/resources/faq).
+
+| Provider or local server | Existing model selector | Flint 1.1 confirmation |
+| - | - | - |
+| OpenCode free tier | `flint-40b-free`, displayed as Flint 40B Free in the [provider catalog](https://opencode.ai/docs/console/models/#endpoints) | The catalog name does not identify a checkpoint revision; a 1.1 rollout has not been verified here. |
+| Pi / Radius | `recursive/flint` under `radius` | A 1.1 rollout has not been verified here. |
+| rec v0.1.3 local API | `flint` | The release bundles Flint 1.1. The alias remains `flint`. |
+
+For partner endpoints, use the model ID assigned by your provider. Do not substitute the Hugging Face repository name for an API model ID.
+
+Follow [Recursive](https://www.recursive.com) for release announcements. Hosted API terms and data practices are separate from the weight license.
+
+
+# Troubleshooting
+Source: https://docs.recursive.com/resources/troubleshooting
+
+Diagnose model loading, memory, API, and tool-use problems.
+
+> [accordion] rec will not download the model
+>
+> Check the [rec hardware requirements](/edge/rec#mac-requirements): a supported Mac needs an M4 Pro, M4 Max, M5 Pro, or M5 Max and at least 48 GB unified memory. DGX Spark requires Linux and a working NVIDIA driver. Confirm free disk space and internet access, then run `rec doctor`. On Linux, use Pi; rec’s OpenCode launcher is not yet available.
+
+> [accordion] The runtime reports an unknown architecture or model metadata error
+>
+> Check the exact runtime commit against your model documentation. An upstream release or a branch without Flint support may not load the artifact. Verify the download checksum and keep split GGUF parts together. Do not rename another model’s metadata to force it to load.
+
+> [accordion] The model runs out of memory
+>
+> Reduce the configured context length and parallel requests. Close memory-heavy applications. Check that the quantization and cache configuration match your runtime documentation. Model-file size excludes the cache and working buffers, so fitting the download in memory is not sufficient.
+
+> [accordion] Local inference is unexpectedly slow
+>
+> Inspect startup logs for Metal or CUDA initialization and actual GPU offload. Check for CPU offload, memory swapping, and competing GPU workloads. Compare the same prompt length and output budget; prompt processing, reasoning, and answer generation contribute different delays.
+
+> [accordion] The API returns an authentication or model error
+>
+> Use the exact base URL, key, and model ID from the same provider. Include `/v1` only where specified. A key for one provider will not authenticate to another. See the [API error table](/guides/api#handle-errors).
+
+> [accordion] The response stops before the final answer
+>
+> Inspect `finish_reason`. A value of `length` means the output budget was exhausted, potentially during reasoning. Increase the budget within the endpoint’s limit, remove unnecessary history, or split the task. Also check for custom stop strings.
+
+> [accordion] Tool calls appear as text or contain invalid arguments
+>
+> Verify the tokenizer, chat template, parser, and grammar configuration as a matched set. Run the [minimal tool loop](/guides/tool-use) outside the coding harness. Validate JSON arguments in your application and return errors as tool results rather than executing malformed requests.
+
+> [accordion] The coding agent repeats actions or drifts from instructions
+>
+> Try a shorter task and a fresh conversation. Keep tool outputs concise, inspect whether a tool failed, and verify the harness’s context handling and reasoning-field round trip. Preserve a minimal reproducer before resetting the session.
+
+## Join the community
+
+[Join our Discord community](https://discord.gg/5hRxnYkSYD) to ask questions, share feedback, and discuss Flint with other developers.
+
+## Report a reproducible issue
+
+Contact [support@recursive.com](mailto:support@recursive.com) for help. When reporting an issue, include:
+
+```text theme={null}
+Model ID and immutable revision:
+Quantization / model filename:
+Runtime repository and commit:
+Device, operating system, and driver:
+Harness and version:
+Context length and generation settings:
+Minimal prompt or steps:
+Expected behavior:
+Actual behavior and finish reason:
+Relevant sanitized logs:
+```
+
+Remove API keys, tokens, personal data, and unrelated repository content from your report. A small reproducer helps distinguish a model issue from a runtime, provider, or harness issue.
+
+

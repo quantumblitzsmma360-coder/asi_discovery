@@ -1,0 +1,12 @@
+{
+  "out-GSM8K:GSM8K": {
+    "correct": 0,
+    "total": 120,
+    "accuracy": 0.0
+  },
+  "out-MMLU:MMLU": {
+    "correct": 36,
+    "total": 120,
+    "accuracy": 0.3
+  }
+}

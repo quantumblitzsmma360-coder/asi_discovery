@@ -1,0 +1,7042 @@
+[
+ {
+  "id": "daniel-kim/danielkim-autonomous-agents",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "daniel-kim/daniel-kim-agents-autonomous",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "awacke1/Multi-Agent-Systems-MAS-Autonomous-Agents-Interacting",
+  "likes": 12,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "agentharbor/autonomous-data-exploration",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hughpearse/autonomous-agent-prompt-to-task-inference",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Girishug/autonomous-ops-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sachinmosambe/Autonomous-Multi-Agent-Blog-Creation-System",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rorshi/autonomous-ai-agent-sim",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Yosafxai/AionVanguard_Autonomous_Trading_Agent_02",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "vamsimyla/autonomous-ai-agent-sales",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Autonomous-Scientific-Agents/chemgraph-leaderboard",
+  "likes": 14,
+  "sdk": "gradio"
+ },
+ {
+  "id": "arjitmat/autonomous-market-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "razabhai15/agentx-autonomous-ai-assistant",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "dubzee88/autonomous-ai-agent-architect",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "BurningYolo/GenAI-Multi-Agent-Autonomous-Research-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MCP-1st-Birthday/A.R.I.A-Autonomous_Rendering_and_Imaging_Agent",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ReddyHere/Autonomous-QA-Agent-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ReddyHere/autonomous-agent",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Pablo-Aznar/ml-autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "harshangi/autonomous-agent-app",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jananijayalakshmi2403/autonomous-research-discovery-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "reddappa-ai143/autonomous_AI_agent_for_meeting_transcripts",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "adebnath/Agentic_AI_for_Autonomous_Academic_Research_and_Literature_Survey",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Spdoc/autonomous-super-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MRM5/Autonomous_Agentic_AI",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Furqan09Ahmed/autonomous-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "muhammadibrar66/Autonomous_Business_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sree849/autonomous-ai-cleaning-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mrshibly/autonomous-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "andygan59/autonomous-ai-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Likhitha2805/autonomous-research-agent",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Muhammad-Alam/autonomous-research-agentV2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tsktsf/autonomousagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "snehily21/autonomous_social_media_growth_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dj-29/autonomous-student-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ravi2814/crm-autonomous-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "himanshub2507/my-autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ronsoberano01/autonomous-pentesting-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ayush0110/autonomousagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JoseAndresLopez/autonomous-agent-tools",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ShivaThamme/autonomous-multi-agent-rag-assistant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sayyedarham/autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "selimreza0321/my-autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "huvimal/Autonomous-Software-Engineer-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Exxe/autonomous-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kashif1085/autonomous-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dgvj007/autonomous-research-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "PYAE1994/poe-autonomous-agent-backend",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Keerthan1893/autonomous-agents",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kristinaSamuel/autonomous-business-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "alperenim1/autonomous-jidoka-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "zzzhuk/autonomous-agent-core",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sagardeveloper/autonomous-business-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Visal9252/Autonomous_Multi-Agent_Research_System",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Krishp1/Autonomous-Coding-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "auto-agent-99/autonomous-manus-clone",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "harshbhatnagar-123/Autonomous_trading_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hashmi-hashmi/autonomous-business-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "behonestabhi/Autonomous-AI-Research-Newsletter-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "weedras/autonomous-bio-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "thecloudrazor/autonomous-data-journalism-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MarwanRagab/autonomous-search-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "agrawalpraveen12/Autonomous-Multimodal-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kushalram/Autonomous-Agentic-SIEM",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lunaandhermes1/Hermes-3-Autonomous-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arhamsabri/autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abhisheksinha567/autonomous-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "binzhango/repro-ml-agent-autonomous-ml-engineering",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Srishti280992/repro-effgen-enabling-small-language-models-as-capable-autonomous-agents",
+  "likes": 8,
+  "sdk": "static"
+ },
+ {
+  "id": "ahsan398/autonomous-research-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "binzhango/repro-ml-agent-autonomous-ml-engineering-v2",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "kalikho/repro-effgen-enabling-small-language-models-as-capable-autonomous-agents",
+  "likes": 10,
+  "sdk": "static"
+ },
+ {
+  "id": "Firemedic15/repro-ml-agent-reinforcing-llm-agents-for-autonomous-machine-learning-engineering",
+  "likes": 9,
+  "sdk": "static"
+ },
+ {
+  "id": "micobur/advanced-autonomous-agentic-system-with-model-routings",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "pixeloffice/x402-autonomous-agent-starter",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "chantellharris/autonomous-financial-research-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "FlyingNunchucks/01-autonomous-decision-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "deepanshu422/Autonomous-AI-Agent-Backend-Server",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Michaellllaidi/autonomous-agent-core",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "desaikrisha16/Autonomous-Financial-AI-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "KevinRyan570058/mark-imti-autonomous-agent-workspace",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Mariaaa123/autonomous-ai-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "12345mch/Autonomous-ai-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "saikarun/autonomous-hackathon-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "MF180/autonomous-bug-fixing-agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "karthik006/breaking-autonomous-agents",
+  "likes": 2,
+  "sdk": "static"
+ },
+ {
+  "id": "SENDRASOA/LOGOS-Autonomous-Agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "ZaiThreatLab/campus-autonomous-scheduling-and-resource-optimization-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "nezuhub/ai-agent.txt",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "camel-ai/camel-agents",
+  "likes": 136,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AiAgent/CarperAI-stable-vicuna-13b-delta",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jpfearnworks/ai_agents",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Shad0ws/AI-Agent-with-Google-Search-APIs",
+  "likes": 5,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ImplementAI/AI_Consultation_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agentsora/anime-ai-detect",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "TheKitten/AI-Agent-with-Google-Search-APIs",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "kevinwang676/AI-Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bstraehle/agentic-ai",
+  "likes": 9,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Master-Agent/ai-comic-factory",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "camel-ai/agent-trust-Trust-Game-Demo",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "camel-ai/agent-trust-Repeated-trust-game-Demo",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "coeusAI2024/CareSharing_AI_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "bstraehle/multi-agent-ai-crewai-deep-research",
+  "likes": 38,
+  "sdk": "gradio"
+ },
+ {
+  "id": "menikev/Olympics-AI-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "bstraehle/multi-agent-ai-langgraph-deep-research",
+  "likes": 17,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bstraehle/multi-agent-ai-microsoft-chess",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bstraehle/multi-agent-ai-microsoft-coding",
+  "likes": 44,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bstraehle/multi-agent-ai-langgraph-chess",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "HighRoller/Ai_Agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "waveup/smart_ai_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sohoso/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "harry85/AI-Agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "harry85/AI-agent-Language",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "harry85/multi-agent-ai-autogen-coding",
+  "likes": 17,
+  "sdk": "gradio"
+ },
+ {
+  "id": "wicked-ai/agent-pipeline",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ositamiles/AI_Agent_Templates",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "AiAgents/WeChatAgents",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Mahesh-MD/AI_Agent_System",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Mahesh-MD/AI_Compliance_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Muzammil-Ahmed/AI-Agent-Wikipedia",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Mustafa464774/Ai.Agent.WikiPedia",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Eesa7894578954/AiAgentWikepedia",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ParishayAzer/AI-Agent-Wikipedia",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Makshoof/AI-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Mustafa464774/Ai_AgentWikipedia",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "samee69/ai-agent_wikipedia",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Muzammil-Ahmed/AI-Wikipedia.Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "saniyashiraz/Ai-Agent-Wikipedia",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Mahesh-MD/Cyber_AI_Agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Zylora/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "parthib11/AI_Agent_For_Research",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Aditya782/Agentic-AI-Trip-Planner",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "vimper008/ai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hikage-shinomori/website-testing-ai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Nikhil-Murade/TalentEdge-AI-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "aamesa/AI-Travel-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JanfNavf/Simple_Natural_Language_AI_Agent_Calculator",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "siddhartharya/email_writing_ai_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "siddhartharya/email_writing_ai_agent-nemotron",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Spanicin/agentic-ai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ryefoxlime/AI_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "julienokumu/History_AI_Agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sabih110/ai-agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Siddamma/mule-ai-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Siddamma/mule-ai-agent1",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Anupam251272/SEO-AI-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ronakpanchal/AI_Agent_Medical_Clinical_notes",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Redmind/Agentic_AI",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AppsC/AIAgents",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "selcuksntrk/p_mage_ai_agent",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Akshayram1/AI_AGENT_BLOG_WRITER",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Akshayram1/ai_agent_phidata",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sango07/MediAI-Medical-AI-Agent",
+  "likes": 30,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Akshayram1/Ai_leagal_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Lilmo19/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "NextGenLabs/ai_agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ovnarski/ai_marketing_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sosa123454321/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ivanfioravanti/phidata-multimodal-ai-agent",
+  "likes": 8,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rajesh-a/customer_support_agentic-ai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ranadani/AI_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sabahat-shakeel/AI-Agent_Chatbots",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "amanjain96/AI_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "aikenml/AI-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ziixh/Crypto-AI-Agent",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Aleksmorshen/ai-agent-chatbot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nitti510x/ai-agent-marketing-research-api",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "deepakpant/resume-maker-ai-agent",
+  "likes": 6,
+  "sdk": "docker"
+ },
+ {
+  "id": "AmnaHassan/Blog-AI-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "chongcch7/ai_web_agent",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "chongcch7/ai_finance_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "cipherunhsiv/agentic-ai-summ",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "debabrata-ai/llama3-customer-support-agent-demo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dhairya-1105/ai_sales_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DebabrataHalder/AI-AGENT-Data-Analyst-Debabrata",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "crossdominater/MediAI-Medical-AI-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Yunfeng20/ai_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jaothan/Jb_Applier_AI_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Sushma628/AI_sales_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Adi016/AIAgent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "galileo-ai/agent-leaderboard",
+  "likes": 455,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Adi016/AIAgentnewsresearcher",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "VAH6002/sre-ai-agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "jzou19950715/Huggingface_AI_Agent_Function_Testing",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jzou19950715/Huggingface_AI_Agent_Function_Testing_2",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "VAH6002/agentic-ai-scm",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "SahiL3630/my-ai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Dorcatz123/Multi_AI_Agents_for_Research",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "riteshcp/stock_agent_swarm.py",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "siddhartharya/emailwriter-react-swarm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shanoor/AgentSwarm-MVP",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "duqing026/swarm-nexus-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "babarkhan1235808/swarm-agent-ui",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Shishirendu/agent_swarm",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Kiwchauat/open-model-agent-swarm-thai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tripolskypetr/agent-swarm-kit-docs",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "triyambakam/apex-agent-swarm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "build-small-hackathon/agent-swarm-workbench",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "1337V/agent-swarm-kit-docs",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "aminediroHF/agent-swarm-train",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "aminediroHF/agent-swarm-dashboard",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "BurnyCoder/agent-swarm-reward-hacking-epidemiology",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "agent-harness-workshop/aidev-swarm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "agent-harness-workshop/aidev-swarm-staging",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lijiacai/openai-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Mairu10/Multi-Agent-openAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "nakas/openai_gradio_app_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kaushikdatta/OpenAI_AgentSDK",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "AmanRaghuvanshi/OpenAI_Gemma-3_MistralOCR_RAG_Agent-OCR",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Shailesh-Kumar/bsc-voice-agent-openai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shamoon-ai/OpenAI-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Minahiln/OpenAI_Agents_SDK_AgenticAI_Chatbot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Mansoor-7429/openai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ayeshakhann/openai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Didier/Learning_openai-agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "RinuMichael/deep_research_openaiAgentsSDK",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mohamedsamy680/career-agent-openai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Abdulatif-ai/1-openai-help-docs-ai-agent",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "esarunkumar/my_openai_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "k8tems/LangChain_AgentGPTBot",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mvnhat/langchain-agent-demo",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pazukdev/langchain-agent-dev",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shanaka/langchain_agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Aasher/Langchain_Search_Agent",
+  "likes": 3,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "mmcc007/langchain-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hughpearse/langchain-rag-web-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "hughpearse/langchain-react-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "samikivela/langchain-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/langchain-llm-agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DrishtiSharma/langchain-csv-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "JimmyChin1998/LangChain_CrewAI_AI_Agent_Experiment",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "ymgong3616/langchain_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ShubhamGaur/GenAI-QA-LangChain-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "PushpalathaChenna/langchain_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nixonthe/langchain_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "RAM123sai/LangChain_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yogeshkumarpilli/AgenticAI_Langchain",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lukmanaj/langchain-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Rishavmishra3/Search_Engine_With_Langchain_Tools_And_Agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "unikill066/AI-Travel-Agent-Langchain",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Sharath1036/langchain-multi-agents",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Apoorv24/LangChain_Agent_Bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Nlyle20/langchain_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "benedictleejr/langchain-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jeongsk/langchain-rag-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "salmeida/langchain-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Benny-Tang/langchain-marketing-agent-dev",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Npatta01/langchain-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Amolika/langchain-llm-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "SurajTechAI/Multi-Agent-RAG-system-using-LangChain",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Ikhimwin/tableau-langchain-analytics-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Hidanny/langchain-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "KiranSY/search-engine-with-langchain-tools-and-agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "jeevitha-app/langchain-ai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "evanderpool/langchain-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "5jinam/search-agent-langchain",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "CryptoScoutv1/CryptoScout_CrewAI_TradeAdvisor",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "eaglelandsonce/crewaiongemini",
+  "likes": 10,
+  "sdk": "gradio"
+ },
+ {
+  "id": "seanma/crewaiongemini",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Skier8402/crewai_article_editor",
+  "likes": 5,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "anelawrence/crewai_app",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "GenAICoder/Crewai_research_demo_agent",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "K00B404/crewaiongemmi",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dromerosm/crewai-multiagent-research",
+  "likes": 25,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LiuZiyi/14-mlBasics-crewai-basics",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LiuZiyi/15-mlBasics-crewai-folder",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LiuZiyi/16-mlBasics-crewai-tools-openai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "LiuZiyi/17-mlBasics-crewai-tools-groq",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "guilhermef2data/langflow-crewai",
+  "likes": 10,
+  "sdk": "docker"
+ },
+ {
+  "id": "LiuZiyi/18-mlBasics-crewai-tools-duckduckgo",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "mikemoz/crewai",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "key2xanadu/finbot-crewai-streamlit",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "key2xanadu/crewai-groq",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "JBHF/exa-crewai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Prathamesh1420/crewaigent",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "genaitiwari/CrewAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "typesdigital/crewai_bot",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "boylbs313/crewai-serper",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Prathamesh1420/Youtube_to_blog_converter_with_crewai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "harshit4311/crew-ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "harshit4311/crew.ai-blood-test-report",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "itsJB/CREWAI_LLAMA3.1_FINANACE_AGENT",
+  "likes": 4,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ysharma/crewai_multiagents_gradio",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/docqa-assistant-using-crewai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ysharma/crewai-multiagent-gradio-chatbot",
+  "likes": 14,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ysharma/CrewAI-Gradio-Support-Agent",
+  "likes": 13,
+  "sdk": "gradio"
+ },
+ {
+  "id": "genaitiwari/CrewAILatest",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "hdu/CrewAI_Demo",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "GeminiAi/crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "algebradavid/multi-agent-ai-crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Alimubariz124/Crewai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Sarath0x8f/AI-Agents-using-CrewAI",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Shaishav06/News_Agent_Using_CrewAi",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "genaitiwari/CrewAIAgentic",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "SabariRaviKumar/CrewAI-Project",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "RizwanRizwan/travelplanner-crewai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "guilherme-batata/dashboard-crewai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sanjaydubey733/Trip-Planner-using-CrewAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "stanlee321/ays_stories_crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AshuRanjan/Crewai_blogposts",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "tanbushi/crewai-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ankitpatil3003/Content-Reseracher-Writer-Using-CrewAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "PriyankaHundalekar/CrewAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "SyedHasanCronosPMC/crewai-article-writer",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "patmakur/crewai-article-writer",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AMLAI2020/Crew_AI_Learn",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "shivrajkarewar/Article-Writer-CrewAI",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "matosb/crewai-multi-agent-v1",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "SubodhD/Agent_CrewAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "pxbus/crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "satish1373/crewai-research-writer",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nareshcse/SQLGenAI_CrewAI",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Chintalasrikar/crewai-notes-generator",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "awacke1/multi-agent-ai-crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gLiTcH9724/CrewAI-SQL-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "low-key-007/crewai-blog-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "crystalai/crewai-constellation-codex",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "swapniild1601/radio-jingle-crewai",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "167AliRaza/CrewAi",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "qitiya/crewai-app-28314809",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-29843527",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-30396756",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-30773118",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-30863949",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-30883350",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-31244990",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-77808543",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-79520394",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-80381895",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-80808205",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-81841650",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-82035846",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-83519006",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-83723804",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-83903430",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-84443685",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-84667946",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "qitiya/crewai-app-09616607",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-14600194",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-14904520",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-15151784",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-15777165",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-16004498",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-16395760",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-16782362",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-60278381",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-60644688",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "crystalai/crewai-constellation-codex-guardian",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Haniyya/CrewAI-Job-Finder",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ayushhgface25/CrewAI-Multi-Agent-News-Research-Tool",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "oreo1223/crewai-app-78538913",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-79802540",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-79980511",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "oreo1223/crewai-app-80499583",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "20four60/Auto-GPT",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "wilche/Auto-GPT",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "aliabid94/AutoGPT",
+  "likes": 250,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Kevin676/AutoGPT",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mikehanada/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Jaggi/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ewave/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "glebr/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "vs4vijay/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "msmilauer/AutoGPT-duplicated2",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ajithmadan09/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MathysL/AutoGPT4",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ChandraMohanNayal/AutoGPT",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hebherve/AutoGPT1",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MojoSamurai/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "EdB1/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "zee2221/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rohan13/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hebherve/AutoGPT12",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dimitry12/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "idirectork/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pbrown13/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "oktaner/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mofitn3577/AUTO-GPT",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kukuhtw/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "oriasirmi/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "avivdm1/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "acifol/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Bruticus/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "airvidcinematic/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "lexamp/AutoGPT2",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "chatgpt-openai/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LokeEros/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Baneefear/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Bitsak/AutoGPT2",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gblocher/AutoGPT2",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "StephanMyburg/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "JohnTan38/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Jamkonams/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LolorzoloL/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DaleChen/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hosseinxj0152/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LolorzoloL/AutoGPTWeb",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ramiin2/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ibagur/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Hslavinsky/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kcagle/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Vito99/AutoGPT1",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "coding-alt/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "cn3113645/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Arthios/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "posix4e/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dennis1940/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "popeking/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "lukbit/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MetaWabbit/Auto-GPT",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "1line/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "chrishanna/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "umair894/AutoGPT-Sunny",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "fuckyoudeki/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Betacuckgpt/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Betacuckgpt/AutoGPT123",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "myclassunil/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nazzysweet/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hamelcubsfan/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tedinvestigasi/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Coderteq/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "potterbear5/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tianhei/autogpt",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "xcoolcoinx/Auto-GPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "PeepDaSlan9/AutoGPT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "grosspaydigital/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrSkunk570/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ylavie/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "evanwoods/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "macqo21/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ypat/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "alisrbdni/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "skullsquadron/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ivanmeer/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Farhan1572/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "timmyd69buck2/kaitchup-Llama-2-7b-4bit-32g-autogptq",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "unity2009/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Not-Grim-Refer/autogpt-agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "foxcz95/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Altayebhssab/AutoGpt",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "googlesprojectzero/auto-gpt-web",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "emori1968/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "seawolf2357/autogpt2",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SAFIrehman/AUTOGPT",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "anthromom/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tawanamohammadi/tawanamohammadi-autogpt",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "aiblogfirst/autogpt-babyagi-godmode-guide",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "OnyxMunk/autogpt-space",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "marmast/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "essaid1/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sdadonlie/autogpt-agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ozkanmucaht/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "trkqo/AutoGPT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "TEN-framework/ten-agent-demo",
+  "likes": 55,
+  "sdk": "docker"
+ },
+ {
+  "id": "swaleha19/agent_tuning_framework",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "EdgyCoder/frameworkless-agent-demo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mabdomid/meddebate-multi-agent-medical-reasoning-framework",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "hudahazimah05/Al-Agent-LLamaIndex-Framework",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SatheeshAntony/AgentFrameworkHandson",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "peramsu/ai_agent_without_framework",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Cyyy167515/ai-agent-framework",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hemant2747/multi-agent-framework",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jomasego/repro-agentsteertts-a-multi-agent-closed-loop-framework-for-composite-instruction-text-to-speech",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "kaoola/agent-engineering-framework",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gchauhan/repro-egg-an-expert-guided-agent-framework-for-kernel-generation",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "illesc/llm-agents-tora-70b-v1.0",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Orami01/llm-agents-tora-70b-v1.0",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nep-0/llm-agents-tora-7b-v1.0",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "typesdigital/llm-agents-tora-70b-v1.0",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "awacke1/AutoGen-Multi-Agent-System-LLM-Chat",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ryanlee0417/llm-agents-tora-code-7b-v1.0",
+  "likes": 13,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AhmedMagdy7/llm-agents-tora-code-13b-v1.0",
+  "likes": 13,
+  "sdk": "gradio"
+ },
+ {
+  "id": "PDragonLabs/llm-math-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Nohrdk/llm-agents-tora-code-13b-v1.0",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MuzammilAhmed1997/HBL_LLM_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yeshavyas27/llm_agent_data_analyst",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bohmian/llm_agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "NavinManaswi/LLMAgent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "abirami03/Search_Engine_LLM_n_Agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "elus-llm/First_agent_template",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mcmchammer/llm_agents_basic_principles_weather_agent",
+  "likes": 8,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Proptelligence/Multi_LLM_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DHEERAJ9182/Multi_LLM_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ChockqOteewy/llm-multi-tool-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Yogesh-S/Dataframe_agent_llm",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "wangston9/ctg-llm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "diepala/LLM_agent_course_Final_Assignment_Template",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "voltron123/LLM_AI_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "thainq107/llm-agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Oussama57/agent_LLM_GAIA",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/llm-can-tell-funny-jokes",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/LLM-GameMaster-MPC-Server",
+  "likes": 19,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/LLM-GameMaster-Agent",
+  "likes": 13,
+  "sdk": "gradio"
+ },
+ {
+  "id": "suvenduchk/Search-Engine-with-LLM-and-Agents",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Yadav122/llm-ai-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ArchCoder/llm-excel-plotter-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "alexdatamed/Lecture5_LLM_RAG_Agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "SaritMeshesha/langraph-llm-data-analyst-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "MarceloAgustinOrigoniGuillaume/first_LLM_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "caiiofc/llm-agent-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "HGKo/vision_llm_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "GermanySutherland/Agentic-AI-NLP-LLM",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "alissongsouza/rpg-agent-llm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Aditya-Darshan-G/LLM-Agent-POC",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "saiful19/LLM-Driven-Real_Estate-Voice-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ukmastercom/itinera-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JFernandoGRE/LLM-Agents_Generated_Consensus_Statements",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "deadven7/Agentic-AI-LLM-Healthcare-Claims-Analysis",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "FourLabs-UN2/agentflow-studio-visual-llm-builder",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "FourLabs-UN2/agentflow-builder-visual-llm-agent-creator",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "FourLabs-UN2/llm-agent-flow-orchestrator",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "panda0007/Search_Engine_LLM_with_AGENTS_TOOLS",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "panda0007/Search_ENGINE_LLM_Agent_Tools",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "HonzaH/mcp-agent-llm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "satyam-k/llm-code-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dynamodenis254/my_career_profile_agentic_llm",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "CHANDRANATHBHATTACHARYA/llm-agent-final",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LeroyDyer/LLM_AGENT",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hugoprd/security-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "danielrosehill/Agentic-LLM-Price-Comparisons",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "LetsTryGPT/agent4-multi-llm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mysticfelicity/llm-quiz-solver-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "vivek151205/llm-quiz-solver-agent-p2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "trrithvik/llm-analysis-agent-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "avinash241/llm-analysis-tds-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MuhammadBilalML01/llm-analysis-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "IITIANAMAN/llm-quiz-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ak9248/llm-analysis-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mysticfelicity/llm-quiz-solver-agent-v2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "23f2005290/LLM-Analysis-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "rsanjit/llm-analysis-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Duckshot/voice-agent-llm",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "gernicks30/llm-agents-sim-20251202-060434",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nikhilshekokar/LLM_training_agent_template",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bogdanlugininlpnu/llm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "akshaybgundale/search_engine_llm_and_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "akshaybgundale/search_engine_llm_and_agents",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "timonpakimon/llm_agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "yureeets123/llm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "outlier1217/btc-llm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LLM-course/Agentic-zork",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "akshay617/Search_Engine_LLMAgent",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "tomiconic/ai-mail-agent-llm",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LLM-course/Text-game-agent-EILLES",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Abdelrahman-a99/AI-Job-Agent-llm-server",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "favasmhd/ecoptiai-llm-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LLM-course/text-adventure-agent-gklajer",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mithiladharankar/One-shot_LLM_Tool-using_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ManjushaTambe/LLM_Langflow_AI_Agent_Demo",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shc17/multi-agent-llm-hallucination-detector",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mattderya/pharma-rag-llm-agent",
+  "likes": 2,
+  "sdk": "docker"
+ },
+ {
+  "id": "skanungo2007/qa-360-agent-os-grok-llm",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "alketbak/llm-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "yasinemirkutlu44/LLM-Orchestrated_Agentic_AI_Researcher",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dungvq1234/my-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "prateekdata/llm_agent",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "NikhilKhatri/Meta-LLM-Combat-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ShrivatsBogam/skillmap-career-agent-llm",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Dps5786/pcap-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Isometron/llm_cancer_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrKryptoMed/bct-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Joannes10/bct-llm-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shenmali/agentic-evals-llm-as-judge",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Rishabh12j/Crew_Groq_Travel_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "piyushgupta135/crew_agent_generator",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "saadtoorx/multi-agent-job-application-crew",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "etendra2501/Sporo-Health-RAG-Crew-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sowmiyan-s/Multi-Agent-Data-Analysis-with-CrewAI",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "5dimension/agentcrew-ai-orchestrator",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "00Boobs00/multi-agent-ai-crewai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "davidleocadio94DLAI/multi-ai-agent-systems-with-crewai_article-writing-crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-translator",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-promptfoo",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "K2-k2/Multi-Agent-Research-Crew",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-data-insights",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-code-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-mcp-explorer",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-researcher",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-content-writer",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-image-generator",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "arimatch1/crewhub-agent-storyboard",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "necdetduruk/pytorch-agent-crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kadambari2018/multi-agent-content-crew",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "siddheshgawade11/Multi-Agent-Content-Crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "souban078/multi-agent-content-crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Omkarbhilore/Multi-Agent_Content_Creation_Crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "s1rwmishh/multi-agent-content-crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Pratik2910/multi-agent-content-crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Vaibhav0409/Multi-Agent_Content_Creation_Crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Swaaaaa/multi_Agent_Content_Creation_Crew",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "samiulttr/my_crewai_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "bosaj/multi-agent-crewai-analytics",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "notsoham11/multi-agent-travel-crew",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "SajidAhemd/financial-analysis-agent-crew",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Yilineee/moltbook3",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yxcker/moltbook-replica",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "nishtahir/moltbook-galaxy",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "VishalMysore/moltbookjava",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sumit1986/Moltbook",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "goldfishceo/moltbook-cn",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sarunsmenon/moltbook",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MagicDippyEgg/my-moltbook-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zyronx/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "FECUOY/my-openclaw-server",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "getzero11/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "WaiHung/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "galal7742/my-openclaw",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "sim4ai/openclaw",
+  "likes": 3,
+  "sdk": "docker"
+ },
+ {
+  "id": "jamcold/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "anything256327/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ATX-9903/my-openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "quinnz/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "openclawww/claw8",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "venlane2026/my-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "rgraeves0/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "CardShack/Kris-OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "wop/openclaw",
+  "likes": 3,
+  "sdk": "docker"
+ },
+ {
+  "id": "shenjianxin/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "CyberYV/OpenClawAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kapilmoond/my-openclaw-bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "star8521/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "icyBear02/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ZEROLegion/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclaw_plus",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Erich415/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zzdayss/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tianmingyun999/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lillianser/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tjarvis5678/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "weicloudphone/openclaw",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "tjarvis5678/openclaw5",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "WinkFloyd/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hbestm/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JanusCR/openclaw-fallback",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ivannnn7/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Alex-8848/OpenClaw",
+  "likes": 3,
+  "sdk": "docker"
+ },
+ {
+  "id": "123xttt123/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "duqing026/open-claw",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "a8926764/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jaisamyukth/Openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "duqing026/open-claw-cn",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mmwong1984/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "bwliew/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Aristide16/mon-openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "janu01/openclaw-bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "huxiaoping/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hademen/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "davisc1/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "wbteve/my-openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mayafree/openclaw-moltbot",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "wwqg/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "cnrock/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hugangba/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dunjian-86/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "qwarweww/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "inwinter04/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MawanRequiem/openclaw-hf-space",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "crysavage/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dunjian-86/openclawbot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "klg0470/my-openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawvip",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "WinkFloyd/openclaw9",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Raincal/OpenClaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zhangyu0806/ziyu-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hwybao/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shsdasda/yourname-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "szjackyzhuang/openclaw-telegram-bot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shenshouer/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "huigu/OpenClaw-AI",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "leemissen/openclaw",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "xiege588/guohong-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jkes6204/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zzming999110/zzm-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "wuran/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "happyNeo/muyu-openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "repath/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "WinkFloyd/openclawz",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "aajgjoakgo11455/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "han145/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "monkeytt/openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "huezcy/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hfzvf/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawplusvip",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawbgf",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawuu",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawhhhhhh",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawhhuuuhhh",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawikfjfjdkfo",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawfoyfyodoydd",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawx",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mraboodai/openclawxxxx",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ftevxk/ftevxk-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "xxl1010/my-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "himanshu-711/openclaw_browser",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "HadyAbouellail/openclaw-bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Tysonye/tyson-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kriss0110/openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "coffeecn/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zhou-tony/openclaw",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "bonza/openclaw",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tlwei/k.er-openclaw-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "danielrosehill/Claude-Agent-Picker-Idea",
+  "likes": 2,
+  "sdk": "static"
+ },
+ {
+  "id": "Elff091125/Claude-fda-agent2-110425",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Elff091125/Claude-fda-agent3-110425",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Elff091125/Claude-fda-agent4-110425",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Freesia090425/Claude-agent-111025",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Freesia090425/Claude-agent-111125",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Lisa111425/Claude-Agent-1118-25",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "LAI-TEQUMSA/proactive-claude-agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "karan-01/AGENTIC_CLAUDE_WORKSPACE",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "claude-bonnaud/marc-aurele-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MdKhalid13/claude-agent-demo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Wright27/free-claude-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Gaussa/claude-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Gaelle77777/my-claude-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "karidasd/claude-gguf-local-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Ai-agent-claude/claude-banana-v1.2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "localellm/WebGPU-qwen3-5-9b-claude-gbo-fire-deckard-agent-heretic-bf16-i1-gguf",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "EricMingle69/gaia-claude-code-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "tae62jj/gaia-agent-claude",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "AIshfaq/GenAI-Agent-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ChienChung/SmartRAG_Multi-Agent_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ChienChung/SmartRAG_Multi-Agent_Assistant_",
+  "likes": 2,
+  "sdk": "docker"
+ },
+ {
+  "id": "shubhamgs/RAG_Multi-Agent_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sagarnildass/Deep_Research_Assistant_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "arihant18/multi-source-multi-agent-finance-assistant",
+  "likes": 2,
+  "sdk": "docker"
+ },
+ {
+  "id": "prernajeet14/Multi_Agent_Finance_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Google-Sheets-Assistant",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "2524shreyash/Research_Assistant_Agentic_AI_Application",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "2524shreyash/Research_Assistant_Agentic_AI_Applications",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp_doomsweek_assistant",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/DIY_assistant",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ai-research-assistant",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/HealthMateAI-Medical-Triage-Assistant",
+  "likes": 21,
+  "sdk": "gradio"
+ },
+ {
+  "id": "uzairbinasif/civil-specialized-assistant-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mma666/agentic_dealii_assistant",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/AI-MEETING-ASSISTANT-BY-MEHDINATHANI",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Indian-Tax-Assistant",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/n8n-assistant-mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Application-Assistant",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Personalized-Movie-Recommender-Assistant",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Agentic_Research_Assistant",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp-sql-query-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/smart-calendar-assistant",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/AI-arXiv-Assistant",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Skipz6787/Assistant_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DakshChaudhary/Agentic_Research_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Madiharehan/Agentic-Travel-Assistant-App",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tariq321/Legal-document-Assistant-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "artempris/gaia_agentic_assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rohithsiddi/AgentFlow-Multi-Agent-Workflow-Orchestration-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pradeep-y/agentic-rag-legal-assistant-uk",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Dharmaraj39/personal-assistant-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Anushka119/Multi_Agent_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "A7medAyman/Agentic-Procurement-Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Sayandip/Multi_Agent_Research_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nilayjaini/Agentic_AI_Resume_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "CelesteFarm/agentic_assistant_for_celeste",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "madheaven/ai-agent-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "rishuu300/Multi-Agent-Assistant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "satya00089/insurance-agent-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "danielrosehill/Code-Gen-Agent-Prompt-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kedar09/Agentic-Legal-Case-Assistant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "muhammadibrar66/Research_Assistant_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LaiLarry/Consulting_Assistant_Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "munsifjaved/Health_Assistant_AI_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "CodeGeasrb/rigobot-agentic-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "167AliRaza/Agentic_Carbon_Footprint_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "167AliRaza/Agentic-Carbon-Footprint-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AgentVikram/meetnote-ai-meeting-assistant",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "maneeshmukundan/Stock_Assistant_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SamSrivat/agentic_research_assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ruthlessnoble/car-assistant-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "arnel8888/react-agent-ai-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Lahoudjohn/AI-Agent-Powered-Business-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "onrask/CS_Agent_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Hariom1111/Multi_Agent_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kkrish/agentic-ai-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MCP-1st-Birthday/Home-Assistant-Diagnostics-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DarkFn/Agentic-Loan-Assistant-DarkFn",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MYTHEEN/Lab_Analysis_Agent-Healthcare_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Rithick4/testbot-ai-agent-assistant",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Ganashree23/HR-Assistant-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yxyxyyx2004/ml-agent-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "GhufranAI/Multi-Agent_Research_Assistant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "GhufranAI/Multi_Agent_Research_Assistant_with_Tavily",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "AndriiOsidachLpnu/agent-exam-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mostafa-atef21/Medium-Assistant-using-LangGraph-AI-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Navya-Sree/multi-agent-code-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Nihal2000/AI-Digital-Library-Assistant-Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Zainaaz/Academic_Assistant_AI_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "chaurasiaavneesh1/AI_Notes_Assistant_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MoKhaa/cinebot-agentic-movie-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "nannamaisarah02/final-study-assistant-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "aeshaaaa/Recipe_Cooking_Assistant_Agentic_RAG",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "irfan2407/agentic-rag-course-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "davidleocadio94DLAI/ai-agents-in-langgraph_research-assistant-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yao05/assistant_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Cooldude99/agentic-ai-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jabeer90081/multi-agent-assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jabeer90081/multi-agent-assistant-bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abhinavvathadi/agentic-profile-lead-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Thols-data-art-26/Finance_assistant_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "smmehedi71/developer-assistant-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ajaysathri/research-assistant-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Tuktuk123/ai-agent-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Yannick-Agent/soc-2-compliance-assistant-for-small-saas",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bymanoj/agentic_research_assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Divyavj1/research-assistant-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ukazee/bio-agent-career-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shahidshaikh/Multi-Agent_Research_Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "docqueryswap/Agentic_Document_Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hirenpurabiya/agentic-financial-assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Tarikua/AI-Agentic-Research-Assistant",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "OOOOM/AI_MOCK_INTERVIEW_ASSISTANT_AGENT",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Loknath1108/Multi-Agent-Research-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "No-Gas-Labs-001/Ninja_Agent_Runtime",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "Mike0021/chat-ui-agent-runtime",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "siagent/agent-runtime-map",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "china12n/007-ai-agent-runtime",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Alexair/Multi-Agent-Network-Visualization",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SidKarthik/multi_doc_retrieval_agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "cmagganas/Retrieval-Augmented-Multi-Agent-Multi-Source-QA",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MultiAgentSystems/MapAI-ClinicsAndMedCenters",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "MultiAgentSystems/WhisperLlamaMultiAgentSystems",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "MultiAgentSystems/WhisperGPTMultiAgentSystems",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "MultiAgentSystems/MultiSystemAgentUI",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "awacke1/MultiAgentMoMo",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "emitran/multi-agents",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "pareshrchaudhary/MultiAgentRAG-OpenAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "davoodwadi/MultiAgentAdversary",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pareshrchaudhary/MultiAgentRAG-Gemini",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Blifai/blif-multi-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "noorulamean444/multi-agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "awacke1/Olorun-MultiAgentSystem-Sim",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rawahabinkhalid/multi-agent-brd-generator",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SreeAru/Multi-Service-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "prithvi26/fitness_multiagent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yasserrmd/adhoc-multi-agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "GOKULSINGHSHAH123/multiAgentai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pratikshahp/Multi-agent-weather-app",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sudhanshu7/Multi-Model-Agent",
+  "likes": 3,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "IvanLee/Multi_agent_debate",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ccchian/Multi_agent_debate",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Mahad56/Multi-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rajibdeloitte/multiagentfinetune",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Mustafa-Shoukat1/Email_Personalization_Outreach_Campaign_Multi-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Csplk/multi-agent-web-browser",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dzip/Multi_Agent_APP",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hughpearse/langgraph-serverless-multi-agentic-workflow",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "z3dot/MultiAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "AgentisLabs/multi-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Satyam0077/MultiAgentWorkflowAI",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "IR-IIITH/MultiAgent-OpenDomain-QnA-System",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/multi-agent-business-consultant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "yash9439/MultiAgent-QnA-ChatBot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/multiagent_system_for_medical_text_processing",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DrishtiSharma/multilingual-multiagent-debate",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DrishtiSharma/multiagent-essay-writing-assistant",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DrishtiSharma/swarm-based-multiagent-content-analyzer",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "DrishtiSharma/multi-agent-article-writer",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/multiagent-w-supervisor-node",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "YASH-OG/multi_agentic_system",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "prasad6145/multi_agent_research_assisant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Jianfei217/MultiAgents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "pratikshahp/Customer-Support-Multi-Agent-System",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "saritha/customer_support_multi_agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DrishtiSharma/multiagent-wellbeing-coach",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "CultriX/AutoGen-MultiAgent-Example",
+  "likes": 15,
+  "sdk": "gradio"
+ },
+ {
+  "id": "6Genix/MultiAgent-XAI-Demo",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rmayormartins/ai-multiagents-committee",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "BarathKandappan1/multi-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Niharmahesh/Multi_Agent_Job_search_and_match",
+  "likes": 3,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rahul7star/MultiAgent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yashmangal112/Blog-Writer-Multi-Agent-System",
+  "likes": 11,
+  "sdk": "gradio"
+ },
+ {
+  "id": "CultriX/MultiAgent-CodeTask",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ChadSaglam/MultiAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "AlexFoxalt/Multi-Agent-App",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "emanueledecandia/Multi-Agent-AI-Langgraph-1",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Benjov/Demo_MultiAgents_Trading",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ZDPLI/llama3-med-multi-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "atinsaini/multiagent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Anupam251272/multi-agent-ai-autogen-coding-BY-A.J",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Testdevk-1/Lagent_Multi-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "FMY714/internlm2.5_multiagent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ZDPLI/Bio-Medical-MultiModal-Llama-3-8B-Multiagent-GPs-Assistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ZDPLI/Multimodal-Biomedical-Multiagent-Bio-Medical-MultiModal-Llama-3-8B-V1-i1-GGUF",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ZDPLI/MedAssistant-LL-Multiagent-Hybrid",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "marcoluquer/multi_tool_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tianleiSHI/Multi-Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "d221/Multi_Agent_Playground",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yujierachel/multi-agent-chatbot",
+  "likes": 3,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "VAH6002/agentic-ai-multi-src",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "krishanusinha20/Multi-Agent-SQL-Executer",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "abhishekkatkar04/Multi_Agent_System",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Fahim599/First_Multi_Purpose_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "piyushmadhukar/multi-agent-chatbot",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "wowwang666/test-Multi-Agents1",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Tharindu1527/Stock-Market-Multi-Agent-System",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Ganesh-Kunnamkumarath/AgenticAI__Multi-Agent-Collaboration",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "salehcy/agent-multi-test",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Gonalb/multi_agentic_sql_generator",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "avfranco/ea4all_agentic_companion",
+  "likes": 3,
+  "sdk": "docker"
+ },
+ {
+  "id": "Solshine/LEAP-phi-2-agentic-chatbot",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "eaglelandsonce/AgenticPortfolio",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ruv/agentic-employment",
+  "likes": 20,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Fozan-Talat/agentic-system",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "HEHEBOIOG/AgenticRAG",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "iDrops/AGENTIC_Meal_Planner",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "iDrops/AGENTIC_Meal_Planner_Streamlit",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "AgenticSolutions/character_roleplay_chatbot",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dnnsdunca/agentic-transformer",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "aaromosshf2424/aie4_agentic",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "omkar334/agentic_rag",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "TanDooriCodEs/FAQ-Agentic-RAG-ChatBot",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "pcruz07/local-agentic-rag",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "on1onmangoes/CNIQA_AGENTIC_101824v2",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "K00B404/agentic_chatbot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "agentic-labs/lsproxy-tutorial",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Sky421/AgenticSystem",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "designfailure/AGENTIC_InsurTech",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "arjunanand13/Financial_Agentic_RAG",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "KeTuTu/OV_Agentic_EXP_SambaNova",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "yadidya01/Agentic_Protocol",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "saharshanavani/agentic_os",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "eaglelandsonce/Agentic_Jeopardy",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "ArshadNawaz123/Financial_Analyst_AgenticAI_app",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "mriduleecs/Agentic-RAG-QnA",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "amanjain96/Agentic_RAG",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "nananie143/agentic-system",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nananie143/agenticAi",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AdamyaG/Agentic_GPT",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "AlfonsoKratc/agentic_system_r1",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "vishal1594/Agentic_AI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "vin00d/agentic-researcher",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "NeuSpaarX/financial_agenticai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Shorya22/Streamlit_Agentic_AI_Chatbot",
+  "likes": 2,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sairammaddala/AgenticPurchaseOrders",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mattcracker/agentica-org_DeepScaleR-1.5B-Preview",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "tarak-chandra-sarkar/First_Agentic_AI_Template",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Chamin09/agentic_image_content_filtering_app",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "venkata29/agentic_ai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "verizon-agentic-ai/verizon-agentic-ai",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "khakka123/agentic",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "vin00d/agentic-saul",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "LeoKwo/deepseek-r1-14b-agentic-human",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Bikas0/Agentic-AI",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "paganosamanthamd/agentica-org-DeepScaleR-1.5B-Preview",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pangxiang/agentica-org-DeepScaleR-1.5B-Preview",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ysn-rfd/agentica-org-DeepScaleR-1.5B-Preview_GRADIO_T2T",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "swapy08/E2E-Agentic-AI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "myopera9/agentic",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "arkanivasarkar/Agentic-Plagiarism-Checker",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "RAHULJUNEJA33/AgenticAI_DecisionTree_app",
+  "likes": 3,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "shivsharanrupesh/Modular_coding_Agentic_AI_Project",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "sanket03/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "snayan28/AgenticAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "RizwanRizwan/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rahul6000/agenticai_first",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "prasannasivaneni/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "sunithalv/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "PraveenCMR/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "pknit1988/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "deepanshutyagi1003/AgenticAI",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Nageswararaoch/agenticAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "prakashsharma91/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "VishwanathBalasubramanian/AgenticAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "krish0196/agentic_ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "manish6007/AgenticAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rajujadhav/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "amir78pgd/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "thisisskk/agentic-ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Akshaykumarbm/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rohit077/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "vinojdaniel/agentic",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "umara040/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "parjun/agenticaiproject",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Sheoli/agenticai",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "Thangaraj/Agentic_AI_demo",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "dsaakash/agentic-ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "acnj2006/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "bmadhusudhan/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "KPR3005/Agenticai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "syedsaifi/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "rakeshdell/agentic-ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Flash112/Agentic_Ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Thamilarasan/Agentic_Ai_End_to_End",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "omwankhede/agentic_ai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "hariharanb83/my_agentic_ai",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ArunNeelakandan/agenticai",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Gunderao/AgenticAi",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "MAYDEVAI/AgenticAI",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Enyermedina/Hermes_agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kailashhh/Hermes-Agent",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Mega-Evolutions/Hermes-Agent",
+  "likes": 3,
+  "sdk": "docker"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/hermes",
+  "likes": 18,
+  "sdk": "gradio"
+ },
+ {
+  "id": "dieumercimvemba/hermesagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kazukaraya12/Hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "FINAL-Bench/hermes-agent-data-analysis",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "zzl668/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kyle-ai/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "aksbdh/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "nnxx001/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ryzex2872/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ryzex2872/hermes-agent1",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zzl668/hermesagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "helicn/hermes-agent",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "tinyking86/hermes-agent-demo",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zeroho000/hermes-3-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "johnnyhaoda/hermes-agent-demo",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jtatman/hermes_agent_llama_1b_uncensored_grpo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ahmedsbalfaqih/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abc1181/HermesAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abc1181/Hermes-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "skumar1988/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Tracy146/C-Hermes-Agent",
+  "likes": 8,
+  "sdk": "docker"
+ },
+ {
+  "id": "Xmananav/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dragonxd1/hermes-agent-telethon",
+  "likes": 2,
+  "sdk": "docker"
+ },
+ {
+  "id": "Lolgin/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "termenium/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sebdrd/jarvis-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "milan1905/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dshnxgfl/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "hulac/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "pengjoe12802/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Vishhuuuu/hermes-telegram-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "woyuanyuan/HermesAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "christmarlina/hermes-agent-private",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "RavikGaming/Mortuary-Hermes-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lockai/hermes-voice-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "faza1985/HERMES-AGENT",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Abrahamvil/hermes-agent-server",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "teja008/hermes-agent-v2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ALINEX/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Abrahamvil/hermes-agent-server-v2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "nishantssda/hermes-agent-bot",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "johnpolo/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "heemun/HermesAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "furqanuzzama/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Genesis955/mio-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Genesis955/hermes-web-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "neodevstudio/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Coolkid55/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "D3AMON/hermes-agent",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "temanumkmkita/Hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "loboastral89/hermes-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ashutosh1975270/hermes-agent-terminal",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Razer4598/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "zephyr0/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "akshaj-143cpc/Hermesagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jarvisaiagent/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ishaqme/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sanjyrupaji/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Shaniali786/hermes-agent-deploy",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Eyadddddddd/hermesagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "anatoli72/C-Hermes-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abdurakhmon1221/hermes_agent_telegram",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "leshort/hermes-agent-owl",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tareek/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "tareek/hermes-agent-web-ui",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ray4test/HermesAgentTest",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "HermesAnish/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Troix/Agent-hermes-trx",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "gringo35423/mi-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "vtyhbv/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "BabaDev25/Hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "AADIT-KUMAR/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Rossiny/Hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "jianquanchang/hermes-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "JimmyAgent/telegram-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Oksjjww/Hermes-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Beam091/Hermes-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Alberta124/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Mayukhbd/Max_steel_Hermes_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "linchy47/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "agenthermes01/hermes-agent-v2",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Agentic-fee/hermes-wa-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Botcloud/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "oreeoreo/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "pymite6941/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Stevelee247/HermesAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "DriftsReachSol/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mackoadri/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Banana304343/hermes-agent-brain",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "agasadek/aga-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "lin67chy/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shnicshnak/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Anuj73/Hermes-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gameplay777/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "YusufKar2025/Hermes-Agent-TR",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "l77229/my-hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Ok1235/hermes-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mmcc007/openai_swarm_firecrawl",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AgentsSci/scientific-agent-protocol-traces-site",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/web-scraper",
+  "likes": 120,
+  "sdk": "gradio"
+ },
+ {
+  "id": "aiportco/mcp-agent-demo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "funashi/Agent_with_MCP",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AndreiTorshin/Agentic_AI_MCP_Weather",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/emotionbridge-mcp",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MedinaArmando/agentic-compliance-mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/klaide",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/vibemap",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "PABITRA07/Agent_with_Mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/news_agent",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/universal-file-converter",
+  "likes": 41,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ContentCreationAgent",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp-server-track",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Website_Generator",
+  "likes": 20,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jahhs0n/mcp-agents-basic",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/GabrielSalem-StockAgentAnalysis",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Ai-agents-lifecycle-monitor",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/aware-npc-chat",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/TDAgent",
+  "likes": 8,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/clinical-triage-mcp",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Food_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/f1-mcp-server",
+  "likes": 9,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/veterinary-dicom-mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AgentsGuards/image_utilities_mcp",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Intelligent_Content_Organizer",
+  "likes": 16,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ProjectA",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/InsightSynth",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "aryn25/gevis-agent-mcp",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "Agents-MCP-Hackathon/PII_Compliance_Check_MCP",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ashokdll/MCP_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/TS_Analysis",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Quantaliz-MCP-MicroPayments",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/magical-tales",
+  "likes": 10,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Statistical-Analysis-MCP",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/counting",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp-rag-workflow",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/DSATP_AI_cybersecurity_agent",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/The-Virtual-Stethoscope",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/medication-interaction-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp-indian-railways",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/TDAgentTools",
+  "likes": 15,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/simple-calculator",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/AI-Operating-System",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ToDoAgent",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/consilium_mcp",
+  "likes": 137,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/TinkerIQ-Your_Sidekick_for_Building_Real-World_Stuff_with_AI",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/MCP_Server_Respurce_German_Errors",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/cloudsec-copilot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/yolo-v11-pose-lab",
+  "likes": 21,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/FinancialRatioCalculator",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/board-game-mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/PharmAgent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/TubeGenius",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/HF_RepoSense",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/tirth5828",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/credit-card-database-mcp-server",
+  "likes": 5,
+  "sdk": "docker"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/mcp-legal-copilot",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Laban-Movement-Analysis",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/gradio_screenrecorder",
+  "likes": 9,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ImageAlfred",
+  "likes": 9,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/concept-to-drawing-points",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/academia_mcp_gradio",
+  "likes": 8,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/universal-api-translator",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/DreamsExplorer",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "abhishekudeniyan/Agents-MCP-Hackathon",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/PII-Image-Masking-mpc-server",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/SocialNetwork",
+  "likes": 19,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Founder_Name_Extraction_v2",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ipmentor",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Syntaxual-MCP",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/rss-mcp-server",
+  "likes": 6,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Outfit_Critic_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/owid-catalog-mcp",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/PMCP-AgenticProjectManager",
+  "likes": 32,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Agent-Chatbot-Demo",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/AgentStudio",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/MCP-Server-Demo",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Yash",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "Agents-MCP-Hackathon/deepsearch",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/AI-Stock-Recommendation-Agent",
+  "likes": 13,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/ThinkSquare",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/EU-AI-Act-Compliance-Checker",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/health-ai-hospital-aid",
+  "likes": 4,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/healthify-me-mcp",
+  "likes": 8,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/agentic-coach-advisor-medgemma",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/BuckysAssistant",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/google-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/plantuml-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/transcript-generator",
+  "likes": 7,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/Quizy",
+  "likes": 3,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/PwnGuard",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/food4thought",
+  "likes": 5,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/cram-ai",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/medical_ai",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kartikbali17/a2a-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "impeachment/a2a-contractor-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "shadeer/kaya-a2a-test-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "GoldsWolf/Final_agent_benchmark_project",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "blasisd/GAIA_benchmarked_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "eiingeeel/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "andrea-acampora/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MisterSeajay/gaia_benchmark_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "DakshChaudhary/Agent_GAIA_Benchmark",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Ebedeb/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "panos-span/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "saidkaban/GAIA-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gabzer/GAIA_benchmark_agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "singularity-ai-eugene/GAIA_Benchmark_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Anup7695/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mr-kush/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Palak11245/lifelong-ops-agent-benchmark",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "lakshaykumarr28/GAIA-Benchmark-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kunallsharmaaa/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "nkrishnas/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ianalloway/browser-agent-benchmark",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "ASown/industrial-agent-benchmark",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "chatham-house/bottrade-ai-agent-benchmark",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "AlwinXavier19/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Noihat/repro-appworld-ul-benchmarking-diverse-agent-user-interactions-for-tool-use",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "erobinson/repro-aoeb-benchmarking-agent-oriented-multimodal-embeddings",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Salesteq/sara-agent-benchmark-leaderboard",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "organput/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Siminbrzq/bottrade-ai-agent-benchmark",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "mmnosratii/gaia-agent-benchmarking",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "benchouse/analytics-agent-benchmark",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "AndersenC4/GAIA_Benchmarking_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "vikashhurrey/wiseman-agent-benchmark",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Rogergrosado/GAIA-Benchmark-Agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "harasubhojit/gaia-benchmark-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "TruLumecreator/immaculate-agent-gno-benchmarks",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "ThomasSimonini/Compare-Reinforcement-Learning-Agents",
+  "likes": 15,
+  "sdk": "gradio"
+ },
+ {
+  "id": "EngrAnsar/Reinforcement_Learning_Grid_Control_Agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "jomasego/repro-from-player-to-master-enhancing-test-time-learning-of-llm-agents-via-reinforcement-learnin",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "bsenst/repro-reinforcement-learning-for-tool-calling-agents-in-fast-healthcare-interoperability-resourc",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "RyeCatcher/repro-rationality-measurement-and-theory-for-reinforcement-learning-agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "tomyimkc/repro-multi-agent-reinforcement-learning-with-submodular-reward",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "theorangecat/AutonomousResearch-Agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "derek13/Coding-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "abhinavp23/Coding_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "walidwrk/coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "soureesh1211/gpt-4-turbo-coding-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "fahamin5149/Coding_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "gurol-prog/my-coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Enaku-coding-varadhu/First_agent_template",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Coding-With-Raptor/Likendin-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "abhaychauhan007/codingagent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SakshamSna/Coding-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shrushhtijadhav/codingagent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Anjalik26/coding_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mjmuskan03/coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Cryptodk/AI_Coding_Agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "23f2000732/tds-ga3-codingagent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Ganakv/cli-coding-agent-api",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "KrAdarsh/CLI-Coding-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "mulambo/superezio-agent-ai-coding-companion",
+  "likes": 2,
+  "sdk": "static"
+ },
+ {
+  "id": "chandrasekhar560/coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "KOLE-huang/coding_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "aiuser2337/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "viveknair2992/coding_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "CaptainNimo/nimos-coding-agent_v3",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ROKKIEai/my-bootcamp-coding-agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "mrrobot420/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "LemyLammy/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Fareedmirza/Coding-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rifatSDAS/geoai-coding-agent",
+  "likes": 2,
+  "sdk": "gradio"
+ },
+ {
+  "id": "zinlinn/myanmar-coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "swethaaro/coding_multi_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "VikranthBhat/virtual-coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MKooi/AI_Coding_Agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "MKooi/Coding_Agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "preetimicrobioireland/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "flen-crypto/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "jieweisun/coding-agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "anubhabanjan1/anubhab-coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "anonajay/lint-coding-agent",
+  "likes": 1,
+  "sdk": null
+ },
+ {
+  "id": "Vxnsh/rl-env-for-coding-agents",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "anonajay/lint_coding_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "DJ-Goanna-Coding/citadel-agentic-swarm",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Bahubal/coding-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Tkaegypt/multi-agent-ai-autogen-coding",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "kalmah1990/AI-Coding-Tutor-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "red-hat-emerging-technologies/coding-agent-leaderboard",
+  "likes": 20,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SALEETAI/coding-agent-demo",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SALEETAI/Coding-Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "AlexWortega/qwen35-4b-clawd-rift-coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Kartheek321/Multi-agent-coding-assistant",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "developerjeremylive/qwen35-4b-clawd-rift-coding-agent-etheroi",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Fayzbek/ai-coding-agent-v1",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "kenlolhku/5-day-ai-agents-vibe-coding-guide",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Molaais/ai-coding-agent-web-ui-ulu00",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "iiskarlina/my-coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "zaid646/agentic-coding-sandbox",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sisinio13/pi-coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ZhaoYue800/coding-agent-harness",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JIANG800/coding-agent-harness",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Shonu-dev/Multi-coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "vishwajith365/sl-coding-agent",
+  "likes": 0,
+  "sdk": null
+ },
+ {
+  "id": "Raj000/repro-docksmith-scaling-reliable-coding-environments-via-an-agentic-docker-builder",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "kalikho/repro-docksmith-scaling-reliable-coding-environments-via-an-agentic-docker-builder",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "gonzalolinares/aitarea-hub-coding-agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "kineticdrive/repro-cap-x-a-framework-for-benchmarking-and-improving-coding-agents-for-robot-manipulation",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "RiddhiArora2005/ai-coding-interview-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Fristikon/huihui-qwen3-coding-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "satish-h2n/open-weight-coding-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "kaidjuric/kai-the-universal-brain-for-ai-coding-agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "S-Dreamer/personal-coding-assistant-agent",
+  "likes": 1,
+  "sdk": "static"
+ },
+ {
+  "id": "launch-calcium/SmolVLM2-2.2B-CodingAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "launch-calcium/Heretic-8B-CodingAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "JohnVeds15/c1335-benchmark-coding-agents-head-to-head",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Modelflare/coding-agents",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "aiteamguide/ai-coding-agent-prices",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "contatovitorakin/personal-coding-assistant-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "divergent-tech/nlt-coding-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "janbkrejci/patchwork-coding-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "sadadff/AI_coding_agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "bf16-ai/coding-agent-cost-calculator",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "qdqd/Deep-research-agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rprav007/open_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Ashgen12/deep-research-ai-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "piyushmadhukar/DEEP_RESEARCH_AGENTICAI_SYSTEM",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "shubhamgs/Deep_Research_AI_Agentic_System",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shubhamgs/Deep_Research_AI_Agent",
+  "likes": 1,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "ekanshA/DeepResearchAgent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Lasdw/Deep_Research_Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "algoneuro1/agent_deep_research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Agents-MCP-Hackathon/multi-agent_deep-research",
+  "likes": 43,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Hangle2405/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "thisisdev/ai_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "ericilavia/ai_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "dimpal0804/ai_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "VaibhavWorlikar/DeepResearchAgent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "naga-qalibre/deep-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "gArthur98/ai_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sisirkantidas/ai_deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "MMANGELO/DeepResearch_Agent_Chatbot",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hedinrakot/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "minhhungg/multi-agent_deep-research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "developerjeremylive/multi-agent_deep-research-etheroi",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "vladyslav-fulldev/deep-research-agent-with-evaluator",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shivampatel7/deep-research-agents",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Shreyan7/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shreyan77/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "andy11170/deep_research_agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "andy11170/deep_research_agent_ui",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "Abdul610/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "afyf-badreddine/langgraph-deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AkhilGunda16/Deep_Research_Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bhattacharjeeabhinav/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Shekarss/Deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "rafeyu/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Arjun9036/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "I2A-Research/Deep-AI-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "onrask/Deep-Research-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Youhorng/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bayuramadhans/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "remipendino/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pranjakt/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "chetan87/Deep_Research_AI_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "umair801/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Alon8595/DeepResearchAgent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sameerpathan/Deep_Research_Agent_Tool",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "cs-sohan/Deep_Research_Agent_Team",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Nupurk04/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Pranav4datasc/DeepResearchAgent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "shaheerairaj/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "justhariharan/open-deep-research-agent",
+  "likes": 0,
+  "sdk": "streamlit"
+ },
+ {
+  "id": "Zraza/Deep-Research-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ratkodjurdjevic/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sooraj190/DeepResearchagent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "prakashagenticai/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Augustus003/Deep_Research_Agent_Tool",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "smugcool/Agent_Deep_Research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "athul8/Deep-Research-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "thekaitran/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pythonpyro/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "bmt3755/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "pikamomo/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "sudeep2905/Agentic_Deep_Research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Kanav14/ai-deep-research-agent",
+  "likes": 0,
+  "sdk": "static"
+ },
+ {
+  "id": "himanshu8/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "harvesthealth/multi-agent_deep-research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "GoodLike24/Deep-AI-Research-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AbidDhanani77/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sbran/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Siyu-Duan/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Siyu-Duan/deep_research_expand_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "AnetaSz/deep-research-agents_openaisdk",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Adarsh-29-iiitp/Deep-Research-Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Rutvik2026/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "m-senouci/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "hasibwajid/Deep_Research_Agent",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "BahaarSharma/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "maximeks/Deep-Research-Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Nagaraj91/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "khaliund/Deep_research_AI_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sandylx/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "deejay14/Deep-Research-Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "cauyeu/deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sg2499/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "KSmith1996/Deep_Research_Agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "naresh22255/pydantic-deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "Jakkapat24/deep-research-agent",
+  "likes": 1,
+  "sdk": "docker"
+ },
+ {
+  "id": "Life1Ok/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "sadamvamsi/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "ChandrakanthKarunakaran/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "itsmastercode42/deep-research-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "Zeba4/DeepResearch-Agent",
+  "likes": 1,
+  "sdk": "gradio"
+ },
+ {
+  "id": "shenmali/agentic-deep-research",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "singhAkhil/deep-research-agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "SebastianChM/deepresearch-agent",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "harshbhatnagar-123/Deep_Research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ },
+ {
+  "id": "anita-am4/deep-research-agentic-ai",
+  "likes": 0,
+  "sdk": "docker"
+ },
+ {
+  "id": "samruddhi-alekar/sam_deep_research_agent",
+  "likes": 0,
+  "sdk": "gradio"
+ }
+]

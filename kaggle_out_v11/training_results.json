@@ -1,0 +1,74 @@
+{
+  "results": {
+    "GSM8K": {
+      "status": "ok",
+      "train_loss": 2.0677453350817037,
+      "pre_probe_loss": 10.7599,
+      "post_probe_loss": 6.4353,
+      "probe_losses": [
+        3.5763,
+        10.3703,
+        5.3593
+      ],
+      "samples": 7473,
+      "nonfinite_params": 0,
+      "peft": false
+    },
+    "MMLU": {
+      "status": "ok",
+      "train_loss": 4.739536315917968,
+      "pre_probe_loss": 10.9989,
+      "post_probe_loss": 6.6264,
+      "probe_losses": [
+        5.1803,
+        9.9905,
+        4.7085
+      ],
+      "samples": 12000,
+      "nonfinite_params": 0,
+      "peft": false
+    },
+    "HumanEval": {
+      "status": "ok",
+      "train_loss": 7.845635096232097,
+      "pre_probe_loss": 10.9638,
+      "post_probe_loss": 10.808,
+      "probe_losses": [
+        10.9733,
+        10.5064,
+        10.9442
+      ],
+      "samples": 164,
+      "nonfinite_params": 0,
+      "peft": false
+    },
+    "BBH_bool": {
+      "status": "ok",
+      "train_loss": 5.34637451171875,
+      "pre_probe_loss": 11.0564,
+      "post_probe_loss": 11.3064,
+      "probe_losses": [
+        11.2888,
+        10.7822,
+        11.8481
+      ],
+      "samples": 250,
+      "nonfinite_params": 0,
+      "peft": false
+    },
+    "BBH_causal": {
+      "status": "ok",
+      "train_loss": 8.576788584391275,
+      "pre_probe_loss": 10.9914,
+      "post_probe_loss": 10.7284,
+      "probe_losses": [
+        10.7712,
+        10.5603,
+        10.8536
+      ],
+      "samples": 187,
+      "nonfinite_params": 0,
+      "peft": false
+    }
+  }
+}

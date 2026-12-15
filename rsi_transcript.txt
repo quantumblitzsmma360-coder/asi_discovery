@@ -1,0 +1,1985 @@
+0:00 Anything you can simulate, AI will
+0:01 solve. But before you know it, you're in
+0:03 this recursive self-improvement loop.
+0:05 And we believe that that will be a great
+0:08 unlock. Boy, are we far away from the
+0:11 true upper bounds of any of the spaces
+0:14 of intelligence and there's still so
+0:16 much further that AI [music] can go. Hi,
+0:19 I'm Matt Tur. Welcome back to the Matt
+0:20 podcast. My guest today is Richard
+0:22 Sosher, one of the most cited
+0:24 researchers in AI and [music] now at the
+0:26 center of the term everyone in AI is
+0:28 suddenly talking about, recursive
+0:30 [music] self-improvement, AI that makes
+0:32 better AI. Richard just raised $650
+0:35 million for recursive, a company built
+0:38 to do exactly that. And his new book,
+0:40 The Eureka Machine, is a fascinating
+0:42 blueprint for how AI and RSI are about
+0:45 to revolutionize science. Please enjoy
+0:48 my conversation with the always
+0:49 excellent Richard Social.
+0:52 >> Hey Richard, welcome back.
+0:54 >> Great to be back. Thanks for having me.
+0:56 >> All right, so lots to catch up on. We're
+0:58 going to talk about uh recursive
+1:00 intelligence. We're going to talk about
+1:02 recursive the company but uh first and
+1:04 foremost and most importantly perhaps
+1:06 we're going to talk about your new book
+1:08 entitled the Eura machine which um I
+1:12 read with great interest and would
+1:14 strongly recommend uh coming out in a
+1:17 couple weeks I believe. The book uh
+1:19 opens with a premise that um I think a
+1:23 lot of people find surprising and
+1:25 shocking which is this claim that um
+1:27 scientific progress has slowed down
+1:30 which um feels counterintuitive given
+1:33 the number of researchers we have around
+1:35 the world and the sheer amount of money
+1:36 that goes into the space. So why is
+1:38 that? Yeah, it's a somewhat surprising
+1:41 uh fact and you may argue clearly not
+1:44 like we're making so much little
+1:45 progress on so many different things,
+1:47 but when you think about, you know, how
+1:48 much progress have we made on
+1:50 antibiotics? Like bacterial infections
+1:53 went from like a death sentence and the
+1:55 plague to like a nuisance. Like we now
+1:57 have antibiotics for almost all the
+1:59 different bacteria and we truly solved
+2:00 that. And like we have clearly not
+2:02 solved viruses or cancer the same way we
+2:05 solved uh bacterial infections. uh when
+2:07 you think about foundational novel
+2:10 things like E= MC^² and general
+2:12 relativity, we clearly have not made
+2:15 progress on many theories and physics
+2:17 either. Um when it comes to such
+2:19 foundational things that then literally
+2:22 led to nuclear energy um and fusion and
+2:26 fision and other kinds of research that
+2:28 could be conceptually done. And so a lot
+2:30 of the fields have kind of gone through
+2:33 from we understood some foundational
+2:35 pieces to we can now do a lot of
+2:36 engineering but uh they've also split up
+2:39 into thousands of different sub fields.
+2:41 It is almost impossible nowadays to be
+2:44 the sort of general genius that can
+2:46 dabble in all of these different fields
+2:48 because each field takes years and years
+2:50 and years to get really deep into. And
+2:53 so what we found is that uh as there are
+2:56 more and more sub fields and niches,
+2:58 it's actually hard to have enough people
+3:00 in each of these sub fields. And
+3:01 Stanisav [snorts] and others have talked
+3:03 about that and predicted that that will
+3:05 be a big part of why we're slowing down.
+3:08 >> Yeah, you have a a great expression. You
+3:10 talk about how we evolve from a body of
+3:12 knowledge to a labyrinth of knowledge.
+3:15 Uh 34,000 journals that might as well
+3:18 have no trespassing signs.
+3:21 >> That's right. Yeah. It's so hard to like
+3:23 even understand all the lingo. Uh and
+3:26 I've I'm sort of gone through this
+3:28 myself. First when I started studying
+3:30 linguistics and then computer science,
+3:32 but now that I'm sort of trying to uh
+3:35 study and have studied now over the last
+3:37 few years sort of on the side biology,
+3:39 it's like man, every time you have a
+3:40 conversation with biologists like 10
+3:42 sentences in, they're just telling you
+3:44 so many abbreviations and uh terms that
+3:47 you're not familiar with that most
+3:48 people after a while just space out. And
+3:50 so it's really hard to describe and
+3:53 explain very complex deep fields to
+3:55 someone who hasn't been in
+3:56 >> you also mentioned that there is some
+3:58 level like kind of like social human
+4:00 element to this where uh in academia
+4:03 you're not necessarily encouraged to
+4:05 take risks and that goes to your your
+4:07 own experience as well. Yeah, 100%. Like
+4:10 people often, you know, the way careers
+4:12 work is you want to be kind of novel,
+4:14 but if you're too novel, if you're too
+4:16 far out there, then your papers will get
+4:18 rejected. And that certainly happened to
+4:20 me a lot uh in the early days like 2010
+4:24 uh of neural networks for natural
+4:25 language processing where the majority
+4:27 of my first couple papers got rejected
+4:29 from NLP conferences when they got
+4:32 accepted in like some small subniches
+4:34 and subgroups. I still remember the
+4:36 first sort of deep learning workshops uh
+4:38 workshop at NIPS uh back in the day now
+4:41 uh that uh was basically like 30 40
+4:45 people um all the now super famous folks
+4:48 uh but it's just like a couple of us
+4:50 renegades um who thought that this would
+4:52 clearly be the right way of going about
+4:54 it. Uh and we came from different
+4:56 directions like feature uh engineering
+4:59 seemed like not the right path to doing
+5:01 things. Feature learning was a big part
+5:03 of what got us started. some were
+5:05 neuroscience inspired and it was again
+5:07 that sort of combination of different
+5:08 fields that uh was you know at that
+5:11 intersection where it's interesting but
+5:13 also often hard to publish well in the
+5:15 beginning.
+5:15 >> Okay, great. So uh to play it back is
+5:17 fundamentally that idea that there is
+5:19 too much knowledge everywhere even
+5:21 people within the field encouraged to go
+5:23 super far and and and to come up with
+5:25 crazy ideas and the challenge is to
+5:27 bring everything back together. So the
+5:29 the Renaissance men so to speak had only
+5:31 a small body of knowledge and therefore
+5:33 were able to come up with
+5:35 cross-disciplinary insights but this is
+5:37 no longer possible. Right.
+5:38 >> That's exactly right. Even like a good
+5:40 example again in biology is that you
+5:42 study not all of biology anymore. You
+5:44 study either biology at the cell level
+5:46 or the tissue sort of medical level or
+5:49 the biochemistry level or the protein
+5:51 level. And if you ask a PhD in biology
+5:55 uh about like a deep question in one of
+5:56 the other layers, they often some like
+5:59 don't know either.
+6:00 >> Great. All right. So the premise of the
+6:02 the whole book is that uh AI is about to
+6:05 usher or in the process of ushering a
+6:08 whole new paradigm of scientific
+6:11 progress. So just walk us through the
+6:13 the the high level idea. I love the idea
+6:16 is that when you know a like science has
+6:20 gotten really good at understanding
+6:22 smaller and smaller pieces uh but to
+6:24 bring them back up uh and bring them
+6:26 together uh we actually have to use AI
+6:28 and AI is kind of what uh calculus did
+6:31 for physics AI will do for biology in
+6:34 the sense that it'll help us weave back
+6:36 together lots of very complex uh pieces
+6:39 that build these complex systems that
+6:41 then have uh certain properties. So uh
+6:44 concretely for instance your microbiome
+6:46 or the brain they have so many different
+6:48 pieces and we actually understand many
+6:50 of the individual like neurons okay this
+6:52 neuron is at these synapses and this is
+6:54 how it fires and so on and this is the
+6:56 chemistry which often people still
+6:57 ignore in a lot of neural models um and
+7:00 so on but then as they get as we put
+7:02 more and more of them together we stop
+7:04 understanding why the whole brain can
+7:06 now have a thought or you know do
+7:07 certain things and uh I think AI is the
+7:10 perfect language uh the perfect way of
+7:13 thinking about some of these complex
+7:15 systems and uh has the ability to also
+7:19 uh exhibit uh sometimes patterns that
+7:21 are almost hard for us to then
+7:23 understand. But of course it's always
+7:24 easier to understand and study a neural
+7:27 network than it is to study the original
+7:28 biological system. And so uh I think
+7:31 when you put all these together and I'll
+7:33 talk about sort of the details of the
+7:34 Eureka machine and its four columns and
+7:36 so on um and you look at the data you
+7:39 look at sort of different fields
+7:41 everything from physics chemistry
+7:43 biology neuroscience medicine economics
+7:46 astrophysics and so on. Uh you look at
+7:48 all of these levels and you see so many
+7:51 small improvements in all of them that
+7:54 can help you extrapolate that AI will
+7:56 usher in this new age. There's still a a
+7:58 good number of people out there that
+8:01 think of generative AI as a next token
+8:05 predictor, as a chatbot, as something
+8:07 for language. Here the claim is very
+8:09 different. It's predicting
+8:11 protein structures. Why is the
+8:14 technology that's good at uh being the
+8:17 best chatbot in the world also good at
+8:20 scientific discovery?
+8:21 >> I think it's it's quite
+8:23 counterintuitive. So, I'm glad you asked
+8:25 because uh if you ask uh a biologist, um
+8:29 if we'll have a model that can predict
+8:31 something as complex as aging or like
+8:34 general like different cancers and so
+8:35 on, they'll say no, this is like decades
+8:38 out. And in a similar fashion, 10 20
+8:42 years ago, natural language processing
+8:44 researchers would have told you that it
+8:45 is impossible to build one neural
+8:48 network that could answer any and all
+8:50 kinds of questions. In fact, uh you can
+8:52 find this online on open review my paper
+8:55 where I described uh prompt engineering
+8:58 like one neural network that you can
+9:00 just prompt with any kind of questions
+9:02 called DECA NLP. The paper um that paper
+9:05 was wildly wildly rejected um by the
+9:09 like basically all the reviewers and the
+9:11 the area chair and so on as just like
+9:14 completely useless like too crowded like
+9:17 made no sense. not even humans have one
+9:19 system to answer all these different
+9:21 kinds of questions. And so it was like
+9:23 so like something that's so obvious now
+9:25 that people like you can't even invent
+9:26 prompt engineering because it's so
+9:28 obvious. It was like such a non-obvious
+9:30 thing to the field. And so um we we've
+9:33 seen that uh time and time again uh
+9:35 throughout uh different different
+9:36 fields. But now I think uh when once you
+9:40 showed that we didn't have to actually
+9:43 truly understand and have perfect rules
+9:45 for every single aspect of translation
+9:47 or question answering um we will see
+9:50 similar things in uh and have seen
+9:53 already in for instance the language of
+9:55 proteins. Um so you have just sequences
+9:57 of amino acids. No human has been sort
+9:59 of evolutionarily
+10:01 uh trained and has learned to speak the
+10:03 language of proteins. But just like the
+10:06 language uh of natural language of
+10:08 English and so on, uh AI doesn't really
+10:11 care if it's English or a sequence of
+10:12 amino acids. And so you can now generate
+10:15 completely new kinds of proteins like
+10:16 you can generate new kinds of sentences
+10:18 uh that have never been in that
+10:20 combination in the training data. And I
+10:23 think uh you know when you now apply
+10:25 similar ideas to chemistry and even
+10:27 lower levels such as molecules um you'll
+10:31 see that that idea that you have very
+10:33 complex systems that with a lot of data
+10:36 can then make very useful predictions
+10:38 that explore the overall space better
+10:41 and better than than any human could
+10:43 have uh manually. Um that helps you then
+10:46 say okay like this is much more this
+10:48 next token prediction is such a
+10:50 beautiful yet simple idea that
+10:52 incorporates knowledge about almost any
+10:56 domain
+10:56 >> because there is a concept of world
+11:00 model and I realize that term is has a
+11:02 has a precise meaning that I may not be
+11:05 using precisely here but a concept of
+11:07 world model that's built into uh what
+11:10 enables the system to predict the next
+11:13 token. I think in the book you have a a
+11:14 lovely example about driving south from
+11:17 Dresden. Maybe unpack that.
+11:19 >> Yeah. So, so next token prediction like
+11:21 why is it so powerful? Uh you know
+11:23 imagine you could try to have a model
+11:26 where you understand the world's
+11:28 geography and where every city is. And
+11:30 here we're in New York so maybe I'll use
+11:31 a New York example. Uh
+11:33 >> driving south to New Jersey
+11:34 >> for example. Yeah. To Princeton or
+11:36 somewhere or north to Boston. So like
+11:38 and and so you you basically uh just by
+11:41 trying to predict the next token, you
+11:42 will stumble upon sentences where
+11:44 someone somewhere wrote like, "Oh, I was
+11:46 in New York and I was driving north too,
+11:49 right? And now it might be Yale, but
+11:51 maybe more likely it's Boston, right?
+11:53 And the more likely it is probably the
+11:54 bigger the city is." And so you now
+11:56 [snorts] incorporate by trying to
+11:57 predict the next word in that one
+11:59 sentence. I was in New York driving
+12:01 north too. that next token being Boston.
+12:04 Now you predicted uh something about
+12:06 geography uh and locations of cities. Uh
+12:09 and so by virtue of doing that billions
+12:12 and billions of times in fact trillions
+12:14 of times nowadays like basically as much
+12:16 data as you can um you you actually
+12:19 incorporate knowledge about geography in
+12:21 that and what we're seeing very similar
+12:23 fashions. A lot of people are familiar
+12:25 with protein folding. uh when when
+12:26 proteins fold, some proteins are
+12:28 actually closer to each other in 3D
+12:31 space than they would be in a sequence
+12:33 of these folded proteins. And it turns
+12:35 out that you can analyze uh the neural
+12:38 network that was trained to do next
+12:40 token prediction. And you see that
+12:41 indeed the ones that are closer in
+12:43 physical space after being folded, the
+12:45 neural network just by doing next token
+12:46 prediction is also uh like has those
+12:49 correlations. Um and uh and so we
+12:52 basically know that large neural nets
+12:54 trained on very large specific domains
+12:57 will incorporate the knowledge uh of
+12:59 that domain just by trying to predict
+13:01 the next token quote unquote in a
+13:03 sequence and token for for the
+13:04 nontechnical folks means it can mean an
+13:06 English word can mean a subphrase of an
+13:09 English word just like sequence of
+13:12 characters that together make up a word
+13:14 but a token can also mean a protein it
+13:16 can also mean a piece of few pixels in
+13:18 an image or uh in a video or in a piece
+13:21 of sound. So everything can be kind of
+13:23 tokenized basically discretized uh into
+13:26 a uh set of vocabulary tokens uh that
+13:30 are then able to be predicted.
+13:32 >> By the way, if I may, you know, you're
+13:34 talking to an extraordinary accomplished
+13:36 AI researcher when you sense of east
+13:39 coast geographies at what's south of New
+13:41 York is Princeton and what's north of
+13:43 New York is Yale. [laughter]
+13:45 Is there a part of the analogy that that
+13:48 breaks down uh if you have this implied
+13:52 idea that across physics and bio and
+13:54 what have you this this language does
+13:56 that truly translate as an analogy?
+13:58 >> So there are clearly some places where
+14:01 it feels weird like it feels
+14:03 oversimplified and you could clearly say
+14:05 like all models are wrong but some are
+14:06 useful. Uh and that's also true like we
+14:09 know proteins aren't just sequences they
+14:11 have a 3D structure for example but it's
+14:14 surprising how far this analogy is being
+14:16 able to be pushed like uh even in
+14:18 chemistry you know you have like various
+14:21 uh uh loops within molecules but somehow
+14:24 if there's just like a standard way of
+14:25 describing molecules as a sequence as a
+14:27 string and using that is very helpful
+14:30 for a variety of different uh aspects of
+14:32 chemistry too. So uh yes it's
+14:34 oversimplified yes all models are wrong
+14:36 but this particular set of models is
+14:38 quite useful for all the different
+14:40 sciences and then of course you can go
+14:42 into arguing but how truly novel can
+14:45 ideas be from some of these models and
+14:48 the truth is that like in almost all of
+14:51 science we stand on the shoulders of
+14:52 giants and just [clears throat]
+14:54 exploring the recombination the clever
+14:57 combination of all the different ideas
+14:59 that are already out there will lead to
+15:01 incredible progress like we have a lot
+15:03 of the foundational pieces figured out
+15:06 in small uh pieces um like the smaller
+15:10 sort of subsets uh but to weave them
+15:12 back together will uh lead to incredible
+15:14 progress especially in biology. Um and
+15:16 then you can also explore how well these
+15:21 like these models can create novel
+15:22 ideas. And there we also have uh real
+15:25 examples of researchers having had an AI
+15:29 ideate and then a few months later
+15:31 people publishing this a paper with
+15:33 essentially the same idea. Uh Jeff
+15:35 Cloon, one of our co-founders at
+15:37 recursive has uh tweeted about several
+15:39 such things happening where he had uh
+15:42 novel uh evolutionary uh ideas uh or
+15:46 evolutionary algorithms create ideas
+15:48 that later have then be published by
+15:49 also people. So clearly the novelty
+15:52 threshold has been met uh in several
+15:55 cases. Now will it derive like a
+15:58 completely novel way of looking at the
+16:00 universe? maybe be able to disprove or
+16:02 prove any of the many string theories
+16:04 that are out there and things like that.
+16:06 There's still some research that has to
+16:07 be done. But I'd argue that, you know,
+16:09 we can with existing technology and
+16:12 giving it more data and more compute. We
+16:14 can already cure a lot of diseases. We
+16:17 can already cure many of the aspects of
+16:19 aging. Uh we can already build better
+16:21 fusion uh like reactors uh and systems.
+16:25 Uh we can already create new materials.
+16:27 you can already uh help with economic
+16:31 questions uh of how much to tax or
+16:34 subsidize certain uh populations if you
+16:37 have a certain objective or reward that
+16:39 you're looking for uh to achieve inside
+16:41 your economy. All of these things are
+16:43 already within our grasp.
+16:44 >> I was going to visit that idea later but
+16:46 like since we're on it and it's such a
+16:48 fascinating um concept and so central to
+16:51 the whole discussion let's double click
+16:52 on it. So indeed as we talked about uh
+16:56 recursive self-improvement RSI
+17:00 the one of the big questions has been
+17:02 creativity and the ability to sort of
+17:04 think out of the box um and um you know
+17:07 you also hear people talk about moves 37
+17:10 which was the move in in in go nobody
+17:13 expected and that enabled the the demand
+17:16 model to to beat the leel. What is the
+17:19 mechanism [clears throat] uh by which
+17:22 this can or cannot happen? Do we
+17:24 understand that or or is precisely the
+17:26 fact that we do not understand it? The
+17:28 reason why uh we we don't think I can be
+17:31 as creative as it could be.
+17:32 >> I think we can basically predict uh
+17:35 where AI will certainly have superhuman
+17:40 capabilities. Uh and those are all
+17:43 scenarios and all domains where we can
+17:45 either have a simulation and or a
+17:47 verification tool. Um any kind of uh
+17:52 domain that we can simulate uh will
+17:55 basically result in a world uh where the
+17:58 eye can essentially
+18:00 uh infinitely many times experiment
+18:03 inside that simulation. Um and assuming
+18:06 the simulation doesn't take you know
+18:08 years to run every time you want
+18:10 something useful from it uh you then
+18:12 know that you can solve the problems in
+18:15 that domain. And so all the games I was
+18:18 never that surprised that AI will
+18:19 eventually fairly soon be better uh than
+18:22 us in games that are especially the
+18:24 games that are perfectly visible. They
+18:27 don't have hidden variables like you
+18:28 don't know other people's cards like in
+18:30 chess and and go you see everything and
+18:32 it's all on the board. Now there were
+18:34 too many combinations in the board to
+18:36 just do brute force kind of winning of
+18:38 of those games. But if you have enough
+18:41 training data, the eye can learn the
+18:42 intuitions also behind it by playing
+18:45 many many games. And in this case in
+18:47 particular, it's even easier because the
+18:49 eye can play against itself. uh and that
+18:52 idea to play against yourself is also a
+18:54 big part of open-endedness and recursive
+18:57 self-improvement uh that we've applied
+18:59 and I can talk about rainbow teaming and
+19:01 and security and safety research for
+19:04 example with LMS uh also but yeah just
+19:06 to go back uh simulations anything you
+19:09 can simulate AI will solve now what else
+19:11 can be simulated that's interesting and
+19:13 can be verified that's useful math math
+19:16 is like going to change massively within
+19:19 the next few
+19:20 at Tao and the most famous and most sort
+19:22 of frontier mathematicians already fully
+19:24 aware of it. [clears throat] The whole
+19:26 field will change just like the field of
+19:27 AI has changed and a lot of sort of
+19:29 skills that used to be useful where you
+19:32 manually feature engineer and then you
+19:33 manually architecture engineer and you
+19:35 manually do these things like are not
+19:37 that useful anymore. That will be true
+19:39 for a lot of mathematics also. And so I
+19:42 think uh that's a great uh sort of
+19:46 situation if you cared about solving as
+19:48 many things, proving as many theorems as
+19:50 possible in math. It's not a great thing
+19:52 if you're uh just love the sort of
+19:56 pursuit of math for intellectual sake
+19:58 and for fun. Uh and we'll actually see
+20:01 that play out in many different ways.
+20:03 You know, chess is now more popular. Um
+20:05 despite being dominated by AI if you
+20:07 wanted to. Um, I think most sports, uh,
+20:10 intellectual and and physical in the
+20:12 future, um, will probably benefit. I
+20:15 don't know if you saw the robot running
+20:17 really funny in the Chinese Olympics
+20:19 recently. My hunch is humans will try to
+20:21 see if they can emulate that funky run
+20:24 uh to then run faster too because AI in
+20:26 simulations in the like robotic
+20:28 simulations tried many different ways of
+20:30 running uh and found this weird new way
+20:33 that somehow humans despite having run
+20:35 all our existence haven't thought of yet
+20:38 right and so there will be just like the
+20:40 best chess players and best go players
+20:41 are better now because they can compete
+20:44 against an almost perfect AI. I think
+20:46 even that will be true for athletes in
+20:47 the future. So I think it will push the
+20:49 field forward and uh what's the most
+20:52 powerful thing we can simulate and
+20:53 verify and build verifiers for is
+20:55 programming. Software is eating the
+20:57 world uh famously said uh I think Mark
+20:59 Andreen and so AI is eating software. So
+21:02 now you can basically and one example a
+21:04 simple example is you can show the
+21:06 picture of a website and you say make it
+21:09 program such that it looks exactly like
+21:10 that right and then you can create
+21:12 infinitely many examples like that and
+21:15 then have a perfectly uh capable AI
+21:18 building frontends for websites and the
+21:21 truth is you can create all kinds of
+21:23 verifiers like that and so all of
+21:24 programming will change and that will be
+21:26 a major impact on the entire digital
+21:28 economy which is the knowledge economy
+21:30 and so on and then The question is where
+21:32 does it stop? Well, what things are hard
+21:34 to simulate right now? And that's where
+21:35 it becomes interesting to look at the
+21:37 natural sciences um where we cannot yet
+21:39 perfectly simulate a complex cell let
+21:42 alone tissues or organs and and full
+21:44 humans and we do need to collect a lot
+21:47 more data uh in various robotic forms
+21:50 and those are essentially the four
+21:52 columns that I talk about in the Eureka
+21:54 machine 2. Start with human knowledge
+21:55 and LMS you then the second pillar are
+21:58 all the measurements we can take and
+21:59 more and more of those the uh that we
+22:02 already have and we should incorporate
+22:03 that into the model. The third thing is
+22:05 a simulation and the fourth thing fourth
+22:07 pillar uh is uh essentially robotic
+22:10 process automation to collect even more
+22:12 data and verify whether uh the
+22:13 inventions really made sense. And on top
+22:15 of those four you have an agent swarm
+22:17 and a community of scientists.
+22:18 >> So we'll definitely unpack that part in
+22:20 a minute. just um going back to u so
+22:24 there's the question of the uh intuition
+22:28 and creativity which is one of the um
+22:30 unexplored frontier and then um related
+22:33 to what you just said there's also the
+22:35 big question of generalization so
+22:38 starting with um coding and math that
+22:41 seem to be increasingly conquered
+22:44 domains by AI you seem to be saying that
+22:46 then there's like the the life sciences
+22:48 that that could be next um what is your
+22:50 sense sense for how far we can go in
+22:54 making AI truly general and what is the
+22:57 process to get there. Is that like brute
+22:59 force RL for this domain and then that
+23:01 domain and that domain or or is there a
+23:03 more sort of sweeping generalization
+23:06 effort that could be um produced? So at
+23:09 recursive we are fairly sure that we
+23:13 have to start with AI for AI um and then
+23:17 make it really really good at doing
+23:20 research on creating better AI so that
+23:22 it has the equivalent of 50,000 PhDs in
+23:24 terms of knowledge and its own
+23:26 capabilities and only then go after the
+23:29 physical uh natural sciences uh like
+23:31 physics, chemistry and biology
+23:33 especially biology I think will be most
+23:34 interesting. Um I do believe uh that uh
+23:38 in the next two or three years while
+23:39 we're focused on uh recursive
+23:41 self-improvement also we will have more
+23:44 and more data collection. Um Tahoe
+23:46 Therapeutics is a great example.
+23:48 Parallel bio is another one. I think I
+23:49 mentioned both of them in the book. um
+23:51 that uh basically uh help uh create much
+23:55 much more training data. And then when
+23:57 you have uh in case of biology for
+23:59 instance you can do these perturbation
+24:01 studies like you take a cell you try to
+24:03 knock out one gene and you see what
+24:04 happens when I knock out this one gene
+24:07 or I add this one molecule to it and I
+24:09 see what happens. So you do if if you do
+24:12 many many perturbation studies
+24:13 eventually maybe the AI will learn the
+24:16 underlying patterns behind it just like
+24:18 it learned the underlying patterns of
+24:19 like oh I'm in New York and I'm driving
+24:21 north too and then predicting Boston and
+24:24 might be like oh I add this molecule to
+24:26 this kind of cell and then I get the
+24:28 output of you know and then it's just
+24:30 like it can start to eventually
+24:31 generalize if but we're just nowhere
+24:34 near having enough training data for
+24:36 biology and so we need organoids we need
+24:39 eventually
+24:39 all these perturbation studies to come
+24:41 together so that we can then try to
+24:43 build a virtual cell uh and then in that
+24:45 virtual cell the eye can then go and
+24:48 experiment uh many times.
+24:50 >> There is another counterintuitive idea
+24:52 in the book that uh I thought was
+24:54 fascinating uh which is that um when it
+24:57 comes to AI
+25:00 based science hallucination
+25:03 might be a feature rather than a bug.
+25:06 Can you explain?
+25:07 >> Yeah. So a lot of folks struggle with
+25:09 hallucinations and models uh for a long
+25:11 time especially in the earlier versions
+25:14 of these models. The book you know I
+25:16 started thinking and writing the first
+25:17 sort of ideas down like three years ago
+25:19 and had to change a lot of chapters to
+25:21 someone should do to someone has done
+25:23 and let me like talk to them and talk
+25:25 about their startups and whatnot. Um uh
+25:28 but I do think uh hallucinations can be
+25:31 uh also very helpful uh for AI when you
+25:34 want it to explore novel kinds of
+25:35 proteins like yes it can like every AI
+25:38 can memorize things every computer can
+25:40 easily memorize things right but where
+25:42 it's interesting is like how well can
+25:43 you hallucinate how reasonable or just
+25:47 outside of the distribution in some
+25:49 interesting way are your predictions
+25:52 right and we also know that we can just
+25:54 like with humans right you give them
+25:56 like a certain kind molecule and and
+25:57 their visual cortex goes off into a
+25:59 really different world like you can also
+26:02 increase the temperature is what we call
+26:04 it and sort of a term uh like [snorts] a
+26:07 technical term um that the the AI at the
+26:10 large language model will then uh
+26:12 generate tokens that are uh more and
+26:14 more different to things it has seen uh
+26:16 before and so I think hallucinations are
+26:19 in some cases a feature and not a bug of
+26:22 course when you ask a factual question
+26:23 online to a search engine or an LM
+26:26 uh then you want to have it like be
+26:28 correct. And when we know that that's
+26:31 the kind of question you're asking, it's
+26:32 easy to prime the model and say, well,
+26:34 here are search results. That's what
+26:35 you.com does, of course, to like
+26:38 basically take the facts from a real
+26:39 search engine built for agents, plug
+26:42 them into the prompt, and then the eye
+26:43 will kind of summarize that. And so I
+26:45 think the initially people thought, oh,
+26:47 we need symbolic reasoning blah blah to
+26:50 do all this. We just needed more
+26:52 examples of don't hallucinate now like
+26:56 take real facts from uh a search engine
+26:59 and then mostly summarize those and then
+27:01 those like hallucination problems were
+27:03 to a large degree resolved uh and then
+27:06 if you want to write a poem for your
+27:07 wife you don't want it to just look
+27:09 sound like the other poems that were out
+27:10 there you want to create a new one uh
+27:12 you can also do that
+27:13 >> and as a funny moment in the book you
+27:15 mentioned that actually a lot of
+27:17 scientific discoveries were made uh by
+27:20 scientists in uh semi-state of
+27:22 hallucination through diseases or
+27:24 otherwise.
+27:24 >> That's right. Yeah. Like I mean uh
+27:26 Heisenberg and and like other physicists
+27:29 and there's all kinds of interesting
+27:30 stories about apps and in some cases
+27:32 also just like actual like mental states
+27:35 that were like eventually quite
+27:36 unhealthy um and just psychosis and so
+27:39 on uh have in some cases push the field
+27:41 forward.
+27:42 >> All right. So you alluded to some of
+27:44 this, but let's take some of the life
+27:47 sciences as examples just to unpack some
+27:50 of the thinking there. So starting with
+27:52 um medicine, the deeper shift that you
+27:55 described is going from from reading
+27:56 biology to writing it. Uh and your own
+27:59 team did that was one of the first teams
+28:02 to do it. So do you want to sort of tell
+28:05 us what you guys did and what that means
+28:07 in terms of where science is going?
+28:09 Yeah, I think when I started studying
+28:11 the first time I studied psych uh
+28:13 biology was in in high school and I
+28:15 never to be honest loved it back in high
+28:17 school because it's just like memorize
+28:19 these like processes with all of these
+28:21 different pieces. You write them out,
+28:23 you get an A and then like 6 months
+28:25 later you mostly forgot about that
+28:26 process. And so that wasn't that
+28:28 interesting to me. U but what's changed
+28:30 in the last few years is that uh biology
+28:32 is becoming a programmable science. It's
+28:34 becoming an engineering science. And
+28:36 that's often the case I think in sort of
+28:38 the the transition of different
+28:40 sciences. Once you've understood most of
+28:42 the basic pieces, you now want to learn
+28:43 how to put them together in novel ways
+28:45 such that they are useful for you and
+28:47 there's like lowhanging fruit when a
+28:49 field transitions into that becoming
+28:50 sort of an engineering science. And I
+28:52 think biology is in that state right now
+28:54 where we we know okay this protein does
+28:57 this but if we change that protein a
+28:59 little bit maybe it can do something
+29:00 else. And you can package you know
+29:02 sometimes uh uh you can connect
+29:05 different things that you know one piece
+29:07 uh for instance attaches to um a cell uh
+29:10 but then you can have uh different loads
+29:13 like connectors to it. So once it's
+29:14 attached to the cell, you can actually
+29:15 inject something into the cell and now
+29:17 you can recombine uh these these uh
+29:20 molecules. And so I think that uh like
+29:23 engineering aspect of it I think is
+29:25 truly exciting. And the first uh sort of
+29:27 aha moments for us was I think in 2018
+29:30 when we trained the largest language
+29:31 models for proteins. It's called Progen.
+29:33 Ali Madani is the first author of of
+29:36 that paper. Um that was back in the day
+29:38 when I was the chief scientist at
+29:39 Salesforce still. Um and he's since
+29:42 started ProFluent. They've uh now closed
+29:44 like multi-billion dollar um contracts
+29:47 with Eli Liy uh at Profil and his
+29:49 company uh because uh they've created
+29:52 new kinds of proteins that are for
+29:53 instance even better than crisper cast 9
+29:56 and at gene editing um and being even
+29:58 more uh specific and targeted uh for
+30:01 changing certain genes uh inside living
+30:04 people potentially and uh creating new
+30:07 kinds of therapies from that. And so uh
+30:09 proteins being such an important piece
+30:11 of all the uh like building blocks of of
+30:14 uh life and disease and and and and
+30:17 health uh making them programmable uh
+30:20 will unlock uh very very obviously many
+30:23 many exciting use cases. And I think
+30:25 you're starting to see this uh sort of
+30:27 in in this uh recent um trial that is
+30:30 making a lot of progress uh where they
+30:32 basically created a different drug for
+30:34 every different patient in the trial.
+30:36 And this is a first uh for the FDA too.
+30:39 Um and and more will happen there. It's
+30:41 actually unfortunate how hard it is has
+30:43 become in the US and and certainly in in
+30:46 Europe to run clinical trials. Uh and so
+30:48 a lot of folks are now moving uh to
+30:50 either China or Australia for their
+30:52 clinical trials. Interesting enough, uh,
+30:54 in China it's cheaper, it's faster, but
+30:57 you also have to worry a little bit
+30:58 whether your IP gets sort of sucked into
+31:00 the ether and is gone. And in Australia,
+31:02 they had a clever move where they
+31:04 actually decentralized clinical trials
+31:05 and every hospital can run its own
+31:07 clinical trials. So all of a sudden, you
+31:08 get competition instead of having one
+31:10 centralized um uh sort of decider on on
+31:14 which clinical trials to run and how to
+31:15 sort them and uh and all of that. And so
+31:18 yeah anyway there's a lot not not enough
+31:19 people in Australia. So it would be
+31:21 great to get that kind of system uh
+31:22 happening in the US too but yeah
+31:24 clinical trials will uh be more and more
+31:26 efficient over time. We'll collect more
+31:28 data and then the will be able to
+31:30 automate more and more of that.
+31:31 >> And when you think about the drug
+31:34 discovery and creation life cycle from
+31:37 initial intuition to being available
+31:41 that take what 10 or 15 years. what we
+31:44 talking about here in terms of
+31:46 accelerating discovery. What
+31:48 realistically what portion of the
+31:51 process does it shave off?
+31:53 >> It's a good question and sort of touches
+31:54 upon uh what some people call the hard
+31:58 takeoff to where some people think once
+32:00 we have RSI and and generally with AI
+32:02 there will be this really hard takeoff
+32:03 and then everything will just happen
+32:05 very quickly. And as bullish and excited
+32:08 as I am about AI, I'm not a believer in
+32:10 this crazy hard takeoff. I think yes
+32:12 things will accelerate but there are
+32:13 certain things that will just require
+32:15 time because of physics and constraints
+32:17 in the real world such as like long-term
+32:20 trials that you want to know whether
+32:22 people have some issue like 3 years
+32:24 after the you know they stop taking the
+32:26 drug and things like that and so uh
+32:28 there will be some delays but the
+32:31 biggest difference is that the whole bio
+32:33 market and somewhat contrarian uh take
+32:34 that we have at AX ventures too um a lot
+32:38 of folks think the like bio is just a
+32:40 terrible space to invest in because in
+32:42 the past a lot of drug companies kind of
+32:44 spend 8 10 years they finally get you
+32:47 know they have to be public because
+32:48 there's not enough latestage bio
+32:50 investors. Um so they go public um with
+32:53 a a one drug or maybe two drugs uh in
+32:57 late stage trials like stage three and
+32:59 then the stage three trial fails and
+33:01 then the [snorts] whole company is dead.
+33:03 Now what we're seeing the difference is
+33:04 like we now have companies that uh
+33:06 instead of having one uh molecular drug
+33:09 uh after eight years in late stage
+33:11 trials they actually within six to 18
+33:14 months have multiple uh different drugs
+33:18 in like late stage two trials already.
+33:20 Uh and by the time they'll go public
+33:23 it'll be with like eight plus uh
+33:25 different uh drugs uh that are then also
+33:28 much more likely to succeed because we
+33:30 have better predictive models. So
+33:31 clearly we are living in a moment when
+33:35 um AI has become quite controversial. Uh
+33:38 whether that's the job question or the
+33:41 data center question. The number one
+33:43 thing the industry keeps saying as a way
+33:46 to justify why AI is a great thing is AI
+33:50 is going to cure cancer.
+33:53 >> Uh what is your sense of the reality of
+33:56 that claim and what it's going to take
+33:58 to get there? There's a lot to unpack
+34:00 there. Maybe at a very high level, I
+34:03 think if you care about the outputs of
+34:05 an industry or a company, then you love
+34:08 AI. If you get paid hourly,
+34:12 uh you probably hate AI. Uh and so AI in
+34:15 the positive uh instantiation of this
+34:18 future is a huge uh force towards more
+34:22 entrepreneurial thinking. If you're an
+34:25 entrepreneur, generally you kind of love
+34:27 AI because it's making your things more
+34:28 efficient. you just get more done. You
+34:30 have to like you have an unlimited list
+34:32 of things to do if you're a startup
+34:33 founder or just running a company and to
+34:36 [snorts] have any I do many of those
+34:37 things for you just means you can do a
+34:39 lot more. Um but if you're like
+34:42 basically being told you're training
+34:43 your replacement and you're like all
+34:45 your data is being collected hourly then
+34:48 you know at some point those hours will
+34:49 end and then the eye will just do the
+34:51 thing you just taught it how to do. And
+34:53 so it's understandable that people like
+34:55 if they have this like very
+34:56 uninpreneurial mindset of just getting
+34:58 paid by the hour and they don't own any
+35:00 equity in like creating that uh IP then
+35:04 they they're understandably unhappy. Um
+35:08 and then uh you can go one level deeper
+35:12 and think about well what is the impact
+35:13 on jobs and my my theory here uh after
+35:17 thinking about this for quite some time
+35:18 is largely dependent on the elasticity
+35:21 of the demand of the product uh when its
+35:24 prices go down. Uh and so concretely for
+35:27 instance uh illustrators illustrators
+35:29 hate AI. Um the the world needs a
+35:33 certain amount of illustrations because
+35:35 of AI. Uh you cannot charge 200 bucks
+35:38 anymore for one illustrations. So now
+35:40 any little blog post has illustrations.
+35:42 If your goal was just to see more
+35:43 illustrations in the world that are
+35:45 specific to a text, you love AI. If you
+35:48 got paid 200 bucks for one illustration
+35:50 and now it's worth 2 cents, maybe you
+35:52 hate it, right? Um and so the the
+35:55 problem was that the demand for
+35:57 illustrations didn't go a 1000x. uh when
+36:00 the price went down by a thousandx uh it
+36:02 didn't grow because you just don't need
+36:05 that many illustrations in the world.
+36:06 Now in coding it was a very different
+36:08 world actually as coding got cheaper and
+36:10 cheaper you had uh this this famous
+36:13 Jevans paradox that everyone's talking
+36:14 about now I think I was the first uh at
+36:16 least I didn't see it online for a while
+36:18 it's like an interesting uh fact from
+36:19 history uh and you actually like the
+36:22 thing got cheaper and cheaper but we
+36:23 actually used more and more of it and
+36:24 for coding that will definitely be the
+36:26 case and so we're seeing actually more
+36:28 demand for programmers now because
+36:29 they're so much more productive when
+36:30 they use AI and anyone ultimately could
+36:33 have like dozens of apps on their phone
+36:35 that
+36:36 unique to that person that are modified
+36:38 in some way um uh and and very special
+36:41 and there's so many other ideas that
+36:43 people didn't explore because it was
+36:44 like maybe the market wasn't that big
+36:46 but now that you can just create an app
+36:48 really quickly why not and so I think uh
+36:51 that is another aspect of of jobs and so
+36:54 go back to to cancer yes I do believe
+36:56 actually AI will play a big role in uh
+36:59 curing multiple cancers we're seeing
+37:01 trials now where AI is being used to
+37:04 make a specific specific cocktail of
+37:07 drugs uh create specific RNA sequences
+37:10 and so on for the types of cancer and
+37:13 you know each cancer often is also not
+37:14 one like homogeneous thing. it has
+37:16 different types of subcancers in it and
+37:19 so on and you need to specialize
+37:20 treatments uh for each person and for
+37:23 the various different forms of the
+37:25 different cancers that you can have and
+37:27 so uh all of that is much much more
+37:29 feasible to be done with AI uh and we're
+37:32 seeing it
+37:32 >> is that precisely the point that cancer
+37:35 is just extremely complex and ultimately
+37:38 a system problem
+37:40 >> exactly that that AI is uniquely
+37:42 equipped to solve
+37:43 >> exactly exactly so yeah it will take it
+37:45 will take some time and obviously like
+37:47 even if AI let's say had the perfect
+37:49 molecule and like okay for this type of
+37:51 cancer this is the molecule came up like
+37:53 and I came up with it you'd have to
+37:55 still run it through many clinical
+37:56 trials it will still take years to to
+37:58 come out so uh everything in biology
+38:00 just just takes longer than it does in
+38:02 software what else are you optimistic
+38:04 about in that in that field your
+38:06 predictions for the next decade rare
+38:09 disease cures
+38:11 uh organs design for individual patients
+38:14 pollution eating synthetic cells else.
+38:16 You covered some of this in the book.
+38:17 Like what what are you most excited
+38:18 about in terms of u what may come first?
+38:21 >> Yeah, I'm excited about all of these
+38:22 things. I think we can like design
+38:24 bacteria that eat microplastics and once
+38:27 there's no more plastics, they just die.
+38:29 Uh I think that would be extremely
+38:30 helpful for the oceans um and so on.
+38:33 Obviously have to be very very careful
+38:34 that they don't somehow mutate into
+38:36 eating other things and so on. So when
+38:38 you mess with the environment at large
+38:40 scales, uh it's important that humans
+38:42 have done that many times and sometimes
+38:44 it worked out pretty well. Many other
+38:46 cases maybe not so much like forests are
+38:48 a good example. People deal with forests
+38:50 too much. They don't let small forest
+38:52 fires happen and then they get even
+38:53 bigger because the small ones didn't
+38:55 clear out the under uh brush and so on.
+38:57 >> Everything is a system.
+38:58 >> Everything is a complex system. Uh and
+39:00 we need AI more and more to do uh some
+39:02 of that uh engineering better than we've
+39:05 done in the past. And so uh I'm excited
+39:07 for at at all the different levels. You
+39:09 know when you look at like how to
+39:10 balance a plasma and tokomax for for
+39:13 nuclear fusion that's already a machine
+39:15 learning control problem. I think we'll
+39:16 we'll have a better handle on that. Uh
+39:19 so sort of at the lowest level of
+39:20 physics clearly there are more and more
+39:22 materials more uh efficient uh solar
+39:25 cells uh and solar panels that we can uh
+39:28 design with AI. There's companies I've
+39:30 invested in that do that. um uh better
+39:33 batteries uh better materials so we
+39:35 don't need only lithium. We can try to
+39:37 build batteries with more abundant uh
+39:39 molecules that that are easier to get uh
+39:42 and mine of less less pollution. Um we
+39:46 uh especially again in biology seeing a
+39:49 lot of things. I think it sounds like
+39:51 science fiction and I understand uh sort
+39:53 of the famous saying of like if you want
+39:54 to know why something doesn't work ask
+39:56 the experts. I think that that was true
+39:58 in natural language processing uh and
+40:00 neural nets and I think it is currently
+40:02 also true for longevity and cancer and
+40:04 other kinds of research uh for neural
+40:06 nets uh applied to to biology and
+40:08 medicine. I do think we will see we'll
+40:10 make more progress than the the most
+40:12 skeptical people think but we also want
+40:14 to have a hard takeoff again because
+40:15 things do require careful
+40:17 experimentation in medicine. Um and I'm
+40:20 I'm personally excited for all of these
+40:21 things. But I think if you're uh mostly
+40:24 interested in like making uh humanity
+40:27 more productive and more efficient and
+40:29 create more outputs and grow um then
+40:32 you're going to love AI. But I also in
+40:35 some ways it becomes a philosophical
+40:37 question and I think um you've already
+40:39 we already observe many uh
+40:42 subivilizations or like you know
+40:44 subgroups of people I mean um uh and and
+40:47 cultures that have essentially offramped
+40:49 from progress. Like if you're living on
+40:51 some beautiful island in Greece, you
+40:54 don't really think about AI. You don't
+40:55 have to think about AI and you just
+40:57 enjoy life. You go fishing and you know
+40:59 sometimes there's a storm and things are
+41:01 bad, but most of the time like the
+41:02 weather is good, the fish are abundant
+41:05 and you just kind of live your life. And
+41:07 so I think uh there will be different uh
+41:12 like groups of people who will want to
+41:14 offramp from civilization progress,
+41:16 right? there's already, you know, people
+41:18 who prefer to live way deep in the
+41:20 countryside and never go into the big
+41:21 city and so on. And I think we'll have
+41:23 more of that. And in some ways, I
+41:25 personally love progress. I think uh
+41:27 scientific progress especially, uh is
+41:29 what helped humans solve most of the
+41:32 hard problems that were in our
+41:34 biosphere. David Deutsch has a a whole
+41:36 section in his book, The Beginning of
+41:37 Infinity, which I I I highly recommend
+41:39 people read too, uh where he talks
+41:41 about, you know, how there all these
+41:42 different material problems and we came
+41:44 up with solutions thanks to science and
+41:47 better explanations and and better
+41:48 research. Um, and I'm personally all for
+41:51 that, but you know, some people uh will
+41:54 not want to participate in that world
+41:55 anymore. And I think AI is such an
+41:57 accelerant that it makes that question
+42:00 even more pertinent for people.
+42:01 >> That's fascinating. I mean just to keep
+42:03 going down that that path before we go
+42:05 back to our little tour of Frontier
+42:08 Science. Um how would that manifest? I
+42:10 mean so we would end up with like groups
+42:13 of people that would uh deliberately opt
+42:17 to just not participate in progress. I
+42:20 guess progress has been sort of jagged
+42:22 throughout humanity in different regions
+42:24 obviously. Um but as it spreads and as
+42:27 the world keeps uh going more global
+42:30 those people make a political decision
+42:31 to organize around a principle of
+42:34 nonparticipation in AI.
+42:36 >> Yeah. I mean like is that city states
+42:38 that kind of stuff?
+42:39 >> Yeah. I mean like uh a a sort of example
+42:42 that I'd love to visit actually is
+42:44 Bhutan. Bhutan decided we will not
+42:46 measure our gross domestic product based
+42:48 on money but based on happiness. and
+42:52 happiness mostly for people who want to
+42:54 keep it simple and and have a simple
+42:56 life, not want to build, you know,
+42:57 startups and so on. I'm pretty sure
+42:59 those folks aren't quite as happy in
+43:00 Bhutan, but like overall Bhutan is just
+43:02 very green and like it cares about the
+43:04 environment and cares about uh like a a
+43:07 specific uh subset of religions and like
+43:11 um and and people uh are more often
+43:14 content in keeping things the way they
+43:16 are rather than trying to like progress
+43:18 in various different ways. This is why
+43:20 this book and this conversation today
+43:22 from my perspective is so important,
+43:24 right? I think the AI industry has done
+43:26 a terrible PR job in general. Uh so um
+43:31 if you and you know others can clearly
+43:34 articulate why AI is good, uh that may
+43:37 um hopefully unlock some of this debate.
+43:40 >> Yeah, it's really interesting because
+43:41 clearly people use the technology. It's
+43:43 like if no one used chatvt or cloud code
+43:45 like there wouldn't be a problem. People
+43:47 clearly like it. It's just that the
+43:49 people get a lot of use out of it are
+43:50 not quite as vocal and you are there are
+43:53 negative things. There's also some
+43:54 amount of moral panic um about chatbot
+43:58 friends similar fashion to how novels
+44:00 used to be a really bad thing. Like
+44:02 there's all kinds of stories of older
+44:05 people saying oh these novels are
+44:06 ruining the youth. They're now living in
+44:08 these dream worlds and are distracting
+44:10 themselves from the real world. And like
+44:13 uh you know like the the the lightness
+44:16 is a very famous book in Germany
+44:17 actually led to some suicides is really
+44:19 sad and like now it's like the book
+44:21 every German kid has to read in high
+44:23 school and it's just like a high form of
+44:25 literature in Germany and then comic
+44:27 books were really bad and computer games
+44:28 are really bad and like you know there
+44:30 are various sort of levels of that and
+44:32 currently the chatbots are really bad
+44:33 but there also clearly a lot of people
+44:35 get a ton of value out of these chat
+44:37 bots and now all of a sudden you make
+44:39 access to like medical uh advice case
+44:42 cheaper, legal advice cheaper, and
+44:44 sometimes also emotional advice cheaper.
+44:46 But you don't hear many people like or
+44:49 the the many people that clearly exist
+44:51 uh who are like hundreds of millions of
+44:52 users of these technologies talk about
+44:55 how much this helped them not commit
+44:57 suicide or something or not be uh very
+44:59 sad and dysfunctional and so on. So I do
+45:02 think you're right like in some ways not
+45:03 just AI but feel like the future as a
+45:05 whole needs better marketing. All right,
+45:07 going back to our tour because I want to
+45:09 make sure we we cover some of the
+45:11 fascinating parts of the book. Uh, so we
+45:14 talked about drug discovery. We talked
+45:16 about computational biology. Another fun
+45:19 example or domain that you mentioned is
+45:21 economics with a fun stat where you said
+45:24 um economists failed to predict 148 of
+45:28 the last 150 recessions. And uh so your
+45:32 team while you were at Salesforce uh
+45:34 built an AI economist uh that basically
+45:37 operated on a simulated society and you
+45:40 came up with policy recommendations that
+45:43 uh were better than the state-of-the-art
+45:46 coordinate of quote. Walk us through
+45:48 that. Yeah, economics is a really
+45:50 interesting field that unfortunately
+45:54 doesn't have obvious benchmarks the way
+45:57 computer science and many other uh
+45:59 sciences have where you just say if you
+46:01 do better in this benchmark you clearly
+46:02 have the better ideas the better
+46:04 algorithms and we should all learn and
+46:06 study those. when we submitted uh these
+46:09 papers on two-level reinforcement
+46:10 learning uh systems uh to uh nature and
+46:14 science, they just deskrejected them. In
+46:16 one case, some random like ethicist who
+46:18 had no idea about AI, it was just like
+46:21 desk reject. I'm not even going to read
+46:23 the full paper because AI for economics
+46:26 uh with reinforcement learning is just a
+46:28 weird thing. And so it was just like
+46:29 gone. Um and so because of that,
+46:33 economics often becomes just a political
+46:35 field. And if you're in one economics
+46:37 department that has a political certain
+46:39 slant and and direction they want to see
+46:41 the world move into. You just have to
+46:43 write papers that make sense for that uh
+46:45 political ideology. And so that
+46:48 unfortunately makes it very hard to do
+46:50 more objective research. And so we tried
+46:51 to create the simulations very simple
+46:54 simulation where you have uh a bunch of
+46:56 agents you know like uh this is from
+46:59 2018. The agents were much much simpler
+47:01 back then. They just had a certain
+47:03 utility function. They had certain hours
+47:05 of days, hours in the day that they
+47:06 would be willing to work. Uh they were
+47:08 sampled from, you know, certain priors
+47:10 that you may make assumptions about. You
+47:12 know, not everyone wants to work 14-hour
+47:14 days. Um but some people, you know, you
+47:16 basically make all these assumptions.
+47:18 And then you let these agents collect
+47:20 resources, build houses, they can block
+47:22 other agents from those resources to try
+47:23 to build monopolies and become even
+47:25 wealthier. And then you had a sort of
+47:27 meta agent uh that looked at all of
+47:29 these uh other agents and uh basically
+47:32 chose how to tax and subsidize different
+47:35 groups of of agents. Uh and in that uh
+47:38 fairly simple simulation, you could
+47:40 essentially give it an overall reward.
+47:42 Like in our case, we said let's maybe
+47:44 start with equality times productivity.
+47:46 You want the you know economy to grow,
+47:48 but you also don't want like one uh
+47:50 agent to have access to everything uh
+47:52 and everyone else is really poor. And so
+47:54 you obviously you don't want just
+47:56 equality and you want [clears throat]
+47:58 don't just want productivity. Uh so you
+48:00 have a combination of these two uh
+48:02 multiplicatively. Uh and now uh if you
+48:05 agree that that's a good reward, you
+48:07 could have politicians say well I'm
+48:09 going to do this and that to help for
+48:10 instance the middle class or like to do
+48:12 this and that. But if we had a much a
+48:15 larger scale up simulation, you could
+48:17 then run their one proposal through
+48:19 billions and billions of years uh of
+48:22 simulations and of taxation and
+48:23 subsidization to say well will that
+48:26 proposal really result in that outcome
+48:28 that you say you you have the goal that
+48:30 you have. Or maybe probably if you
+48:34 simulate billions and billions of years
+48:36 of of different tax uh you know tax
+48:38 years maybe there are better ways. And
+48:40 and what we found is that the agents
+48:42 will try to avoid taxes uh by like
+48:45 dumping a bunch of stuff uh before or
+48:47 making like a bunch of gains just after
+48:50 the tax year and so on. Um and the funny
+48:53 thing is that paper basically the the
+48:56 baselines that the field uses one very
+48:58 famous formula is called the SAS formula
+48:59 in economics and basically it's
+49:02 beautiful math and it shows that
+49:04 provably it's the optimal taxation
+49:06 scheme but it's the optimal taxation
+49:08 scheme in a one-step economy where you
+49:10 make one economic decision and then no
+49:12 other decision again. And so we showed
+49:14 that this very complex RL system
+49:16 basically recovers that thing and does
+49:18 come up with the same solution. But now
+49:20 you can actually deal with the fact that
+49:22 uh economics is a temporal uh sequence
+49:25 of many different decisions and you can
+49:27 learn and adapt and there are counter
+49:28 adaptations from the agents to certain
+49:31 taxes and subsidy schemes. They're
+49:32 trying to play things and then you can
+49:34 still simulate it. And so my hope is
+49:36 eventually that that paper will have
+49:38 kind of a GPD3 moment where someone
+49:39 actually scales it up, builds a really
+49:42 realistic simulation, and then we could
+49:44 have AI give us feedback. Obviously, we
+49:45 don't want to let the eye like make
+49:47 those decisions without any human
+49:48 oversight, but at least have some
+49:50 economic policy suggestions uh on how to
+49:54 most objectively try to achieve the
+49:57 goals we want to set. And of course,
+49:58 humans then have to really formalize
+50:00 kind of what is the goal of our society.
+50:02 And in many ways [snorts] this these are
+50:04 uh very like deep questions that uh
+50:07 philosophy uh and political philosophy
+50:09 have asked many times. Socialism,
+50:11 capitalism like maybe social market
+50:14 economies where some regulation in like
+50:17 healthcare but maybe not in other areas
+50:19 and you want competition you can
+50:20 actually define once like what your real
+50:22 goals are. So I think hopefully over the
+50:25 years uh this kind of system will help
+50:28 us run uh economics much better and make
+50:30 it a much more objective science. Do you
+50:33 think that's realistic that we could
+50:35 model all of the economy uh you know
+50:38 with all its nuances? There is a an
+50:42 emerging space around simulation of of
+50:44 of worlds and you know a couple of
+50:46 exciting companies in the in the space
+50:48 but um at the same time the economy is a
+50:52 lot of rational decision but a lot of
+50:54 irrational stuff. It's very human.
+50:56 There's fears there's greed. Uh, can all
+50:59 of this be modeled by AI?
+51:02 >> All models are wrong. Some are useful. I
+51:04 think we can make those models more and
+51:06 more useful. Uh, and they'll be less and
+51:08 less wrong. Uh, I think um, we've seen
+51:11 surprising results where you can prompt
+51:14 an LM and say you are now, you know, a
+51:16 43y old like from this region blah blah
+51:20 blah blah blah. Give them all kinds of
+51:21 uh, sort of prompts on what they're
+51:24 supposed to act like. And then after
+51:27 having trained on tens of trillions of
+51:29 tokens on the internet, you can say
+51:31 similar things to what people might say
+51:33 uh from uh that setting. And so I do
+51:36 think these models will get better and
+51:37 better. The fidelity of the simulations
+51:39 will get higher and once they cross a
+51:41 certain threshold then uh the
+51:43 recommendations from such a simulation
+51:46 with an AI uh could become more useful.
+51:48 I don't think this is very feasible in
+51:51 the United States for a very very long
+51:52 time. is just so much identity politics
+51:54 and special interest groups and how you
+51:56 know super PACs and and so on like get
+51:59 funded that it's very very unlikely to
+52:01 be used. My hunch is like Singapore,
+52:02 China will probably be more likely to
+52:05 try to use those ideas say hey we all
+52:07 agree or we at least make it very clear
+52:09 that this is our objective function and
+52:12 then you know we're going to really try
+52:14 our best uh to uh set uh the various uh
+52:18 taxes and subsidies and so on in a way
+52:20 that really achieves that objective
+52:21 function. Okay. Uh great. All right. So
+52:24 that we talked about um again drug
+52:26 discovery computational biology that was
+52:28 the economics aspect. You talk about
+52:30 astronomy. You talk about neuroscience.
+52:33 Uh so would again strongly encourage
+52:35 people to read the book and hear all the
+52:37 stories and all the nuances. uh let's
+52:39 talk about the York machine uh itself
+52:42 like you alluded to to four stages and
+52:44 and and maybe as as as we get into uh
+52:48 that question there is um also the
+52:50 question of the the quality of the data
+52:53 that is fed in all those machines
+52:54 because if you train AI on a lot of AI
+52:58 data you don't you inherit like all the
+53:00 the biases and the assumptions and all
+53:02 the stuff that is just wrong that is
+53:05 spread out through all of human history
+53:07 >> yes uh I I think AI often is only as
+53:10 good as the people, the data, the
+53:13 systems, the infrastructure, the rewards
+53:16 that we give it. Um, and we have to be
+53:18 very careful about how we design and
+53:22 filter out um, all of those things. Um,
+53:25 I think, uh, we have more and more
+53:28 control over it. Um, but it is still
+53:31 surprising how poorly engineered uh,
+53:34 some of the environments are and some of
+53:36 the sandboxes are. um that that uh
+53:39 Frontier Lab use for AI.
+53:41 >> So let let's get into the machine
+53:43 itself. So you got uh four core pillars.
+53:46 Walk us through uh the first one.
+53:49 >> So uh yeah, the four pillars I briefly
+53:51 alluded to them earlier um where like
+53:54 the first one is just large language
+53:56 models essentially to try to ingest the
+53:59 world's knowledge uh into uh the Eureka
+54:02 machine. And uh I think the uh
+54:04 interesting bit here actually is that in
+54:06 some ways uh there's this weird cycle
+54:09 that happened uh that I don't talk about
+54:11 in the book as much uh but it sort of
+54:14 lived uh through this uh now which is
+54:17 the the few large closed labs anthropic
+54:21 and open AI took almost uh everything
+54:24 they could from the open internet uh
+54:27 trained a model but then the Chinese uh
+54:31 open-source uh companies basically
+54:34 siphoned uh a lot of that knowledge out
+54:36 of those closed source models by
+54:37 distilling it. Um but then they open
+54:40 sourced the model back into the open
+54:42 domain. So now the knowledge is back in
+54:44 the open internet where it started. And
+54:46 so uh I think it's very clear that that
+54:50 first pillar of just like having access
+54:52 to all the world's information being
+54:54 able to reason through all these
+54:55 different concepts and the crazy large
+54:58 commentorial space of existing knowledge
+55:00 is uh the first pillar.
+55:01 >> So pillar two is a model of uh reality
+55:05 itself. So what does that mean? If you
+55:08 think about uh how limited uh human
+55:11 perception and the current set of human
+55:13 knowledge is uh [snorts] and how we
+55:15 could actually expand that um you have
+55:19 to look at scientific measurements right
+55:22 we cannot observe gravitational waves we
+55:24 cannot observe uh sort of gamma rays uh
+55:28 but we can build tools and scientific
+55:31 machines that measure these things for
+55:33 us and so that is a clear second pillar
+55:36 that is different into human knowledge
+55:38 that in some cases hasn't been fully
+55:40 sort of described in human language and
+55:43 in some cases might be very complicated
+55:44 to describe in human language. Like we
+55:46 can already say, oh like a neural
+55:49 network predicted this word because of
+55:52 these five million parameters, but it's
+55:54 like okay well you just list them all
+55:56 out but you don't gain an intuition
+55:57 because the system is so complex. Um
+56:00 similar to how no one can really say why
+56:02 did you move this muscle fiber in your
+56:04 pinky when you try to move the steering
+56:06 wheel. no one has access to that in
+56:07 their brain. And um even if they did, it
+56:10 would just be like because of this very
+56:11 complex system. Uh and so that is
+56:14 basically the ability of an AI to take
+56:17 in all of these measurements and try to
+56:19 start actually like digesting it and uh
+56:22 and and taking real knowledge uh
+56:24 extracting it from scientific
+56:26 measurements.
+56:26 >> And pillow one sounds like it already
+56:28 exists. Does pillow 2 exist?
+56:32 How do you teach a machine the rules of
+56:34 the universe?
+56:36 >> So one uh you'd have to really
+56:39 collaborate with a lot of different
+56:41 sciences to put together this kind of
+56:43 foundational model of physics,
+56:45 chemistry, biology and and larger and
+56:47 larger systems and then have many
+56:51 universities and labs work together to
+56:53 bring all of that into one model. Uh so
+56:56 I think you know we've we've had sort of
+56:58 the projection of the humanity's
+57:01 knowledge onto the internet but there
+57:02 are just lots of things that just don't
+57:04 make sense to put up on the internet and
+57:06 so those things are still hidden. uh and
+57:07 no one people have many many companies
+57:10 are now working on quote unquote
+57:11 foundational models. Some of them now
+57:13 rebranded them as world models when
+57:14 there similar technology below um where
+57:17 they basically try to ingest as much uh
+57:20 information about one domain and then
+57:22 they build like a first example of a
+57:24 virtual cell that is like particularly
+57:26 good at estimating like particular gene
+57:29 variance or something but not lots of
+57:30 other aspects of a virtual cell. A
+57:32 virtual cell is a good example of like a
+57:34 goalpost where many different teams
+57:36 would have to come together and bring
+57:38 all of that data into one unified model.
+57:41 No one in the in its full glory that
+57:43 doesn't exist yet.
+57:44 >> Okay. And then pillar three uh again
+57:48 we're describing the the the four
+57:50 pillars of the Europe machine, what you
+57:52 call the Euro machine, which is this
+57:54 superpowered AI scientific discovery um
+57:57 machine. So pillar three is simulation.
+58:00 So that that goes a little bit to what
+58:01 we were discussing about economics. So
+58:04 would you create different simulations
+58:06 for different domains or one simulation
+58:07 for everything? In a perfect world, we'd
+58:10 create one crazy simulation for
+58:11 everything, but it there obviously sort
+58:13 of different levels of abstraction. And
+58:16 sometimes for most aspects, you actually
+58:19 get away with not having to simulate all
+58:22 the quantum details of a very complex
+58:26 like subatomic particle. um you can just
+58:29 say all right these are the molecules
+58:30 and then uh you you know how in
+58:33 chemistry those molecules will work
+58:35 together based on a veilance shells blah
+58:36 blah and then in biology you sometimes
+58:38 just can abstract from like oh I don't
+58:39 even care about that molecule I'll just
+58:41 say this is overall this protein and
+58:43 that protein has like connects to a cell
+58:45 at that level so in as you you try to
+58:48 build it all together but then you have
+58:50 to have sort of computational
+58:51 efficiencies and abstractions that
+58:53 humanity has been good at building and
+58:54 computer science is particularly good as
+58:56 a field in building like no one has to
+58:59 program in zeros and ones anymore. They
+59:01 can now program in English and a lot of
+59:02 the abstractions can be ignored. I think
+59:05 similarly in these physical simulations
+59:06 we can ignore more and more levels um
+59:09 down but sometimes like there is sort of
+59:11 quantum biology and there are maybe some
+59:13 effects that we didn't realize and we're
+59:15 oversimplified and those might come out
+59:17 from a model where you like from one
+59:19 large simulation in which the eye can
+59:22 then try to experiment
+59:23 >> and that level three or pillar three
+59:25 exists in bits and pieces
+59:27 >> in many small bits and pieces right the
+59:29 simplest example is like a simulation of
+59:30 go or chess right that's like okay we we
+59:33 have it it's easy Um, an interesting new
+59:35 one that many people are working towards
+59:37 now is a virtual cell. If we had that, I
+59:40 mean, a virtual cell is so complex, like
+59:41 a real human cell is so complex. We're
+59:44 very far away from that. But I can see
+59:45 how with enough people coming together
+59:48 with enough funding, we can eventually
+59:50 get to a a fairly useful model of a
+59:53 virtual cell.
+59:54 >> Okay, great. And then I 4 is the real
+59:58 world.
+59:59 >> That's right. At some point like uh
+1:00:01 especially in biology but in all other
+1:00:02 fields you have to engineer a system.
+1:00:04 You have to really put it together to
+1:00:06 see if you missed any thing in your
+1:00:08 simulation any uh confounding variables
+1:00:10 and so on. You have to really run
+1:00:12 experiments in the real world. And
+1:00:13 obviously in the smaller case of
+1:00:15 physics, chemistry and biology you can
+1:00:17 do that in a lab. At some point you have
+1:00:18 to you know build real machines and
+1:00:20 really get out there build satellites
+1:00:22 and whatnot and take measurements of you
+1:00:24 know the universe uh and and all kinds
+1:00:26 of scales. And so uh you know there I
+1:00:30 think we like it makes sense for us to
+1:00:33 put more and more resources behind that
+1:00:35 as AI has gotten really really good in
+1:00:37 the first three pillars. So there's some
+1:00:38 sequence uh to it
+1:00:40 >> and is the future a concept of
+1:00:43 self-driving robotic labs and if so how
+1:00:46 far away are we?
+1:00:48 >> You know I love that there are like
+1:00:49 first efforts in this like periodic labs
+1:00:51 is a great example of that. Um I I love
+1:00:53 that we're starting to think about this.
+1:00:55 Um, personally from investing
+1:00:57 perspective, I feel like it's a little
+1:00:59 bit early, but in like two to three
+1:01:01 years, I think it'll be right on time.
+1:01:03 We'll have figured out a lot of the
+1:01:04 software. will have gotten will be
+1:01:07 really good um at at you know the LMS
+1:01:11 the scientific sort of uh data and like
+1:01:14 connecting that also potentially to LMS
+1:01:16 like building even more highfidelity
+1:01:18 simulations and then we can ask the eye
+1:01:21 to ask like to come up with really good
+1:01:24 expensive experiments that can take
+1:01:26 sometimes hours or days or weeks uh to
+1:01:29 really run through. will have better
+1:01:31 organoids or like tiny uh cell systems
+1:01:34 where you can you know based human
+1:01:36 derived stem cells parallel bio uh
+1:01:38 disease for instance for human uh lymph
+1:01:40 nodes like immune cells um and then you
+1:01:43 can experiment with those cells more
+1:01:44 quickly uh and that that is done with
+1:01:47 robotics already so few uh real examples
+1:01:51 of that exist um I think there's a chem
+1:01:53 computer too in chemistry that can put
+1:01:56 together a small set of of molecules Um
+1:02:00 there are first examples of this with
+1:02:01 parallel bio with like organoids and
+1:02:03 doing uh clinical trials with that. By
+1:02:05 the way that alone that company alone
+1:02:07 has already gotten FDA approval to skip
+1:02:10 uh certain animal trials. So you save
+1:02:14 many many millions over the next few
+1:02:15 years and lives of animals that are just
+1:02:18 bred to then be tested upon and then
+1:02:21 dissected and evaluated. And this like
+1:02:23 if you love animals, you can also love
+1:02:25 AI because AI is now already, not just
+1:02:28 will eventually, but through this one
+1:02:30 company, Peril Bio, it's already saving
+1:02:32 animal lives uh that are just again bred
+1:02:34 for being uh like tested upon. And so I
+1:02:37 think there's like tons of really uh
+1:02:39 amazing um work that is very targeted to
+1:02:44 build these out in more and more
+1:02:45 generality is kind of what is required
+1:02:47 to then allow the AI and the agent
+1:02:49 swarms to sit on all of these four
+1:02:50 pillars more efficiently.
+1:02:51 >> Yeah. And uh to finish the tour, so
+1:02:54 there is like this agent swarm. So what
+1:02:56 what do the agents do? Do they decide
+1:02:59 which experiment to run or is a human
+1:03:02 still deciding what the machine runs and
+1:03:05 do the agents measure what's coming out
+1:03:07 or is it a human measuring it? How does
+1:03:09 that work?
+1:03:09 >> The agents will ideally uh work on as
+1:03:14 much of the scientific process as
+1:03:17 possible. um similar to how scientific
+1:03:19 communities do it. And in many cases uh
+1:03:22 the evolution of science and culture and
+1:03:25 even biology has uh aspects of
+1:03:27 open-endedness which is very inspiring
+1:03:29 for us uh at recursive also um and uh
+1:03:33 are actually uh basically exploring uh
+1:03:37 interestingly different ideas um highly
+1:03:40 in parallel that then can then be
+1:03:42 recombined. Uh and so these open-ended
+1:03:44 processes have led in biology to
+1:03:47 everything from you know our fingers,
+1:03:48 eyes and brains uh in in technology. Uh
+1:03:51 there are lots of examples where and and
+1:03:53 Jeff Cloon, one of our co-founders at
+1:03:55 Recursive talks about this a lot how you
+1:03:58 can't get a microwave if you just say
+1:03:59 make this pot faster in heating up my
+1:04:02 food, right? and you just like you add
+1:04:04 all kinds of pressure and so on, but you
+1:04:06 had to work on radar technology and
+1:04:08 realize like some like chocolate bar in
+1:04:10 in your pocket was melting as you work
+1:04:12 in radar to then eventually get to a
+1:04:14 microwave to then like like warm up your
+1:04:17 food faster. And so there are like these
+1:04:19 different paths and and recombinations
+1:04:21 of different research ideas that can be
+1:04:24 coming together and we can uh model that
+1:04:27 uh better and better with uh with agents
+1:04:30 worms. It sounds like an incredibly
+1:04:32 [clears throat]
+1:04:34 compute hungry and data hungry machine
+1:04:38 given the complexity of what it is that
+1:04:40 we're trying to model especially as we
+1:04:41 think about cross domain uh pollination.
+1:04:44 Do do we have enough compute? Do we have
+1:04:47 enough data? I mean Ilia said we've
+1:04:49 reached big data. Does the machine need
+1:04:52 to create its own data? What are the
+1:04:54 constraints?
+1:04:55 >> Indeed. Um compute is the biggest
+1:04:57 constraint. Um I think in the future
+1:05:00 more and more humanity and already we
+1:05:02 see this uh inside different companies
+1:05:04 will have to decide like what problem is
+1:05:07 worth solving how much compute do we
+1:05:08 give to solving that problem and then
+1:05:10 there will be new kinds of uh scaling
+1:05:13 laws where we give enough compute uh to
+1:05:16 really solve uh different kinds of
+1:05:17 problems uh and yes I think there's like
+1:05:21 the majority of the public internet has
+1:05:24 been uh digested by a lot of these labs
+1:05:26 um but there's always new data there's
+1:05:28 always new things that happen in the
+1:05:29 news. That's why u you know.com we work
+1:05:32 with a lot of uh like Neolabs and other
+1:05:35 labs also to just give them constantly
+1:05:37 new search results when they ask about
+1:05:39 something that just happened last week
+1:05:41 and wasn't uh yet part of any training
+1:05:43 data set.
+1:05:44 >> All right, thanks for that. So a lot of
+1:05:46 those ideas uh are embedded in uh your
+1:05:50 new startup called Recursive. Tell us
+1:05:54 about the company. Yeah. So, recursive
+1:05:57 started with the goal of building
+1:05:58 recursive self-improving super
+1:06:00 intelligence to automate knowledge
+1:06:01 discovery and scientific discovery. And
+1:06:04 uh it came actually the the eight
+1:06:06 co-founders came together uh and we all
+1:06:09 in one form or another came to the same
+1:06:11 realization but actually from very
+1:06:12 different directions. Uh Tim Rocktachel
+1:06:15 uh and Jeff Cloon for instance came very
+1:06:16 much from this open-endedness uh
+1:06:18 research direction of evolutionary
+1:06:20 algorithms and so on. Um I came very
+1:06:22 much from this idea of well we automated
+1:06:25 feature engineering to have word vectors
+1:06:27 we have neural nets then we automated
+1:06:28 architecture engineering by just having
+1:06:30 one unified architecture what's the next
+1:06:32 level of automation is like the actual
+1:06:34 ideation uh and implementation
+1:06:36 validation of general ideas in all of AI
+1:06:39 research and that's like clearly and
+1:06:41 obviously the next level to unlock a new
+1:06:43 set of capabilities and when you think
+1:06:45 about the automation of science and then
+1:06:47 you apply the automation of AI research
+1:06:50 to you AI like itself, before you know
+1:06:53 it, you're in this recursive
+1:06:54 self-improvement loop. Um, and we
+1:06:57 believe that that will be a great unlock
+1:06:59 to then apply uh that kind of
+1:07:01 intelligence to all kinds of other
+1:07:02 scientific discoveries.
+1:07:04 >> And you guys raised a massive round of
+1:07:06 650 million and interestingly to the
+1:07:10 comput discussion that we were just
+1:07:11 having uh I read that you committed 410
+1:07:14 million basically most of what you've
+1:07:15 raised to a single compute deal with
+1:07:17 Amazon. So that uh goes to show uh the
+1:07:22 uh fundamental importance of compute.
+1:07:23 >> Yeah, we raised yeah in the end like 670
+1:07:26 uhish um and uh yeah that will probably
+1:07:28 be one of the smallest comput deals that
+1:07:30 will happen uh in in our future.
+1:07:33 >> And um so what what can we expect from
+1:07:35 the company? What is it uh that uh you
+1:07:38 guys are going to release first? Uh by
+1:07:40 when?
+1:07:40 >> There will be a couple of interesting
+1:07:42 things coming up. Uh I can guarantee you
+1:07:44 they will happen this year. uh we are
+1:07:46 and I struggle with this sometimes the
+1:07:47 neolab category I don't love it because
+1:07:49 I think a lot of them will not succeed
+1:07:51 um uh we are a real company not uh an
+1:07:54 academic lab um we are building real
+1:07:58 products we're talking to real customers
+1:07:59 um and we're very excited of taking this
+1:08:01 technology and making it uh useful uh
+1:08:04 for for real companies uh I can't share
+1:08:06 the details yet of what we're going to
+1:08:08 release uh but I think it'll be exciting
+1:08:09 and we already know from some first
+1:08:11 conversations that it is exciting
+1:08:13 >> but is it going to be horizontal or or
+1:08:16 focus on a specific vertical along the
+1:08:18 lines of what we discuss.
+1:08:19 >> I would like there will be different
+1:08:20 there's a sequence to it and some things
+1:08:22 will be general but then obviously at
+1:08:24 some point it'll be more and more
+1:08:25 specific. I think we we did publish a
+1:08:26 blog post that gives you a little bit of
+1:08:28 a glimpse of things we're we're thinking
+1:08:29 about that are essentially milestones uh
+1:08:32 towards full recursive self-improvement
+1:08:35 uh that show that for instance uh when a
+1:08:37 lot of people uh use AI or do some auto
+1:08:40 research on small models uh our system
+1:08:42 the sort of first instantiation of this
+1:08:44 Eureka machine in a very narrow domain
+1:08:46 can already uh outperform months and
+1:08:49 sometimes years of human endeavor uh on
+1:08:52 particular problems. Um we also showed
+1:08:54 that they can build new CUDA kernels
+1:08:56 which is very useful for faster
+1:08:58 inference. Um uh which is very useful
+1:09:00 for all like large uh hyperscalers and
+1:09:04 people who provide tokens uh and run
+1:09:06 models. Uh and we're very excited to
+1:09:09 keep pushing those and we've heard very
+1:09:11 positive uh feedback from from folks who
+1:09:14 are using these kernels now um and have
+1:09:16 like at NVIDIA folks that created these
+1:09:18 benchmarks. the sole exact bench as a
+1:09:20 particular example there. Uh so yeah,
+1:09:22 those are all um just simple examples of
+1:09:25 artifacts that this Eureka machine can
+1:09:27 produce when it comes to AI research um
+1:09:29 on the path to full RSI.
+1:09:31 >> And as an aside, I cannot resist asking
+1:09:33 the question, why are most Neolabs not
+1:09:37 real companies?
+1:09:38 >> I mean they're just like ideas of like
+1:09:40 we want to explore you know this
+1:09:42 particular idea. Um, and that particular
+1:09:45 idea is like, you know, it's one, it's
+1:09:46 one of the many useful artifacts our
+1:09:48 Euro machine could also produce. Um, but
+1:09:50 it's not really a product like, you
+1:09:52 know, if you just want to try to think
+1:09:55 about how humans interact with, uh, AI
+1:09:58 in the future, that's not quite like
+1:10:00 anything very concrete. Um, and so you
+1:10:03 have to be very careful about, you know,
+1:10:05 what are, you know, founding teams and
+1:10:07 so on that have not just done amazing
+1:10:09 research, but also shipped real
+1:10:10 products.
+1:10:10 >> All right. To end, I want to talk about
+1:10:13 uh intelligence and super intelligence
+1:10:15 and where all of this is leading. So the
+1:10:18 book ends by asking a huge question. How
+1:10:21 far can intelligence go? Uh and you
+1:10:23 propose your own definition. So maybe
+1:10:25 talk to this.
+1:10:26 >> Yeah, that one will take us more than
+1:10:27 more than the time we have left. Uh I
+1:10:29 feel like it's almost like a new book.
+1:10:30 Um I had to wrap it up at that point. um
+1:10:34 uh the book and so one I'm surprised no
+1:10:37 one has really defined intelligence in
+1:10:39 all of its uh complexity really well um
+1:10:43 neither in terms of the very
+1:10:44 foundational building blocks which I
+1:10:46 currently think are prediction action
+1:10:49 and goals uh and a combination of those
+1:10:52 three um those are sort of the three
+1:10:53 principal components um uh just like
+1:10:56 sort of energy has uh one unit we don't
+1:10:59 yet know what this is a unit of
+1:11:00 intelligence something I'm thinking
+1:11:01 about a lot right Now um we don't yet
+1:11:04 then have a proper definition sort of
+1:11:07 physics inspired you know in physics we
+1:11:08 have kinetic and potential energy but
+1:11:10 then it also makes sense to study
+1:11:12 chemical energy and mechanical energy
+1:11:14 and electrical energy and different
+1:11:16 forms and and some are uh like still
+1:11:19 pure science fields and others are very
+1:11:21 much engineering fields and so I think a
+1:11:23 similar thing has happened in AI where
+1:11:25 we have visual intelligence uh language
+1:11:28 intelligence uh physical intelligence
+1:11:31 and robotics takes and and uh I define
+1:11:33 these 10 different spaces of
+1:11:35 intelligence and each space basically
+1:11:37 has many different dimensions and I'll
+1:11:40 just give you this one example on visual
+1:11:42 intelligence right we have uh AI can
+1:11:45 only uh sorry humans can only see in a
+1:11:48 specific part of the electromagnetic
+1:11:50 frequency spectrum but you can go much
+1:11:52 beyond humans when you think about what
+1:11:54 are what are the bounds of visual
+1:11:55 intelligence how far could an AI or any
+1:11:58 kind of intelligent life form or entity
+1:12:00 in the universe
+1:12:02 push visual intelligence and then you
+1:12:04 get into very interesting sort of often
+1:12:07 physics inspired uh kind of uh like
+1:12:10 thoughts and and loops. For example,
+1:12:12 like you can see everything from gamma
+1:12:14 rays to uh um gravitational waves. Uh so
+1:12:18 very different, you know, like the whole
+1:12:20 spectrum of electromagnetic frequencies.
+1:12:22 You can try to have not just two eyes,
+1:12:24 but you can have millions and billions
+1:12:26 of different sensors uh all throughout.
+1:12:29 And but then how far could they go? Oh,
+1:12:30 well, at some point you have
+1:12:31 communication uh bounds of like the
+1:12:34 speed of light and you have like each
+1:12:36 sensor has sort of a speed of light cone
+1:12:37 around what it can see and like you
+1:12:39 quickly get into uh these these uh
+1:12:42 thoughts around uh bounds. And what you
+1:12:45 then realize is that boy are we far away
+1:12:49 from the true upper bounds of any of the
+1:12:52 spaces of intelligence. And there's
+1:12:55 still so much further that AI can go um
+1:12:58 in in research. And so when people think
+1:13:01 oh you know this set of algorithms or
+1:13:03 the field of AI is sort of like a bubble
+1:13:06 is going to burst like I mean maybe like
+1:13:08 energy right the cost the unit cost of
+1:13:09 intelligence may fluctuate uh depending
+1:13:11 on a bunch of factors but we can still
+1:13:13 go so much further as a field and as a
+1:13:16 civilization and pushing that field
+1:13:17 forward. All right, Richard, this has
+1:13:19 been another fascinating conversation
+1:13:22 and um I could uh keep you for another
+1:13:25 couple of hours. Uh but I know you have
+1:13:27 a actually a couple of companies to run.
+1:13:30 So, thank you for um spending time with
+1:13:34 us. The book again is called The Eura
+1:13:35 Machine. It comes out on September 22nd.
+1:13:39 >> That's right.
+1:13:40 >> And uh where else can people follow your
+1:13:42 work
+1:13:43 >> on Twitter? uh x uh Richard
+1:13:46 >> and recursive.com.
+1:13:48 >> That's right, recursive.com.
+1:13:49 >> Wonderful. Thank you so much. We
+1:13:51 appreciate it.
+1:13:51 >> Thanks for having me and wonderful
+1:13:53 questions. Great chatting with you
+1:13:54 always.
+1:13:55 >> Hi, it's Matt Turk again. Thanks for
+1:13:57 listening to this episode of the Mad
+1:13:59 Podcast. If you enjoyed it, we'd be very
+1:14:01 grateful if you would consider
+1:14:02 subscribing if you haven't already or
+1:14:04 leaving a positive review or comment on
+1:14:06 whichever platform you're watching this
+1:14:08 or listening to this episode from. This
+1:14:10 really helps us build a podcast and get
+1:14:12 great guests. Thanks and see you on the
+1:14:14 next episode.

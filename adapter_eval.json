@@ -1,0 +1,62 @@
+{
+  "out-BBH_bool": {
+    "status": "ok",
+    "params": 124046592,
+    "mean_loss": 10.9503,
+    "losses": {
+      "math": 11.0502,
+      "code": 10.6963,
+      "qa": 11.019,
+      "logic": 10.7036
+    },
+    "sample_gen": ""
+  },
+  "out-BBH_causal": {
+    "status": "ok",
+    "params": 124046592,
+    "mean_loss": 10.8858,
+    "losses": {
+      "math": 11.0285,
+      "code": 10.6739,
+      "qa": 10.8859,
+      "logic": 10.6361
+    },
+    "sample_gen": ""
+  },
+  "out-GSM8K": {
+    "status": "ok",
+    "params": 124046592,
+    "mean_loss": 7.1337,
+    "losses": {
+      "math": 5.3804,
+      "code": 10.0291,
+      "qa": 6.6543,
+      "logic": 6.8955
+    },
+    "sample_gen": " The=<<2=<<>>>>"
+  },
+  "out-HumanEval": {
+    "status": "ok",
+    "params": 124046592,
+    "mean_loss": 10.8884,
+    "losses": {
+      "math": 11.0303,
+      "code": 10.6177,
+      "qa": 10.8882,
+      "logic": 10.6794
+    },
+    "sample_gen": ""
+  },
+  "out-MMLU": {
+    "status": "ok",
+    "params": 124046592,
+    "mean_loss": 7.008,
+    "losses": {
+      "math": 6.0173,
+      "code": 9.404,
+      "qa": 7.0399,
+      "logic": 5.7266
+    },
+    "sample_gen": " ['"
+  }
+}

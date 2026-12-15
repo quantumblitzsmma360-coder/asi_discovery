@@ -1,0 +1,13 @@
+[
+ "nvidia/nemotron-3-ultra-550b-a55b",
+ "stepfun-ai/step-5-preview",
+ "z-ai/glm-5.3-flash",
+ "mistralai/mistral-large-4-1t-a52b",
+ "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+ "thinkingmachines/inkling-2-small",
+ "minimaxai/minimax-m3.1-flash",
+ "nvidia/riva-translate-4b-instruct-v2",
+ "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "poolside/laguna-xs-2.1"
+]

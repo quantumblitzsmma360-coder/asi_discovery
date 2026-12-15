@@ -1,0 +1,19 @@
+name = "asi-swarm-hub"
+main = "cloudflare_coordinator.js"
+compatibility_date = "2024-11-27"
+workers_dev = true
+
+[[d1_databases]]
+binding = "asi_swarm_db"
+database_name = "asi-swarm-db"
+database_id = "00de42b4-e29a-4e12-89d8-47f9f3fce28b"
+
+# The hot task queue. The d1 free tier's daily row read quota is
+# exhausted, and the kv has its own quota, a hundred thousand reads a
+# day, so the queue runs on the kv and the d1 stays the archive.
+[[kv_namespaces]]
+binding = "ASI_QUEUE"
+id = "ddfc1aebfd25440e9e87fab090f3f04c"
+
+[triggers]
+crons = ["*/5 * * * *"]
