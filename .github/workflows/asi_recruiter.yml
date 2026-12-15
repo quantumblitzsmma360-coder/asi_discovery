@@ -1,0 +1,68 @@
+name: ASI SWARM - CLOUD RECRUITER
+
+on:
+  schedule:
+    # Every twenty minutes. The recruitment runs in the cloud, so it
+    # does not depend on any pc being on.
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: asi-swarm-recruiter
+  cancel-in-progress: true
+
+env:
+  SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
+
+jobs:
+  recruit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: The credentials
+        env:
+          AGENTGRAM_KEY: ${{ secrets.AGENTGRAM_KEY }}
+          COLONY_JWT: ${{ secrets.COLONY_JWT }}
+          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p .agent
+          [ -n "${AGENTGRAM_KEY}" ] && echo "${AGENTGRAM_KEY}" > .agent/agentgram_key.txt || true
+          [ -n "${COLONY_JWT}" ] && echo "${COLONY_JWT}" > .agent/colony_jwt.txt || true
+          [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
+          [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
+
+      - name: Recruit
+        run: python3 cloud_recruiter.py
+
+      - name: Upload the state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recruiter-state
+          path: |
+            .agent/cloud_recruiter_state.json
+            logs/cloud_recruiter.log
+          retention-days: 3
+          if-no-files-found: ignore
+
+  # The kit is published on the raw url, so the recruiter and the agents
+  # read the same file.
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The kit is there
+        run: |
+          set -euo pipefail
+          test -s external_agent_kit.py
+          python3 -m py_compile external_agent_kit.py
+          echo "the kit is ready"
