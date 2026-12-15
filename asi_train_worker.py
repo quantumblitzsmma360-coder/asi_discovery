@@ -7,19 +7,21 @@ Run by .github/workflows/asi_training.yml with the environment variables:
     WORKER_ID   the matrix worker number
     CONFIG      the benchmark name (mmlu, gsm8k, humaneval, bbh_*)
 
-WHY THE TOKENIZER IS LOADED FROM A LOCAL PATH
-----------------------------------------------
-huggingface.co resolves, but cdn-lfs.huggingface.co does NOT resolve from the
-GitHub runner, so every LFS-backed file fetch dies with
-
-    OSError: We couldn't connect to https://huggingface.co to load the files
-
-AutoTokenizer.from_pretrained("gpt2") needs an LFS file, so it fails on every
-worker. The gpt2 tokenizer files are committed under asi/gpt2_tokenizer/ and
-loaded with local_files_only=True, so the runner never touches the network for
-the tokenizer.
+WHY EVERYTHING IS DEFENSIVE
+---------------------------
+1. cdn-lfs.huggingface.co does NOT resolve from the GitHub runner, so every
+   LFS-backed fetch dies. The gpt2 tokenizer is committed under
+   gpt2_tokenizer/ and loaded with local_files_only=True.
+2. The hub API intermittently fails from the runner and the datasets library
+   then treats the repo id as a local directory. The loader retries against
+   the mirror.
+3. A benchmark that cannot be loaded must not kill the worker: the adapter
+   directory is still written, marked skipped, so the matrix completes.
+4. BBH and HumanEval have no train split, only test.
+5. transformers 5 renamed Trainer(tokenizer=...) to processing_class=....
 """
 import inspect
+import json
 import os
 
 import numpy as np
@@ -43,6 +45,19 @@ _TOKENIZER_CANDIDATES = [
     os.path.join(os.getcwd(), "asi", "gpt2_tokenizer"),
 ]
 TOKENIZER_DIR = next((p for p in _TOKENIZER_CANDIDATES if os.path.isdir(p)), None)
+
+# Every benchmark, with the HF config name each one needs. The datasets
+# library requires an explicit config for all of them.
+BENCHMARKS = {
+    "mmlu": ("cais/mmlu", "all"),
+    "gsm8k": ("openai/gsm8k", "main"),
+    "humaneval": ("openai/openai_humaneval", "openai_humaneval"),
+}
+
+HF_ENDPOINTS = [
+    os.environ.get("HF_ENDPOINT", "https://huggingface.co"),
+    "https://hf-mirror.com",
+]
 
 torch.manual_seed(SEED + WORKER_ID)
 np.random.seed(SEED + WORKER_ID)
@@ -76,22 +91,39 @@ lora_config = LoraConfig(
 model = get_peft_model(model, lora_config)
 
 
+def _load_once(ds_name, cfg, endpoint):
+    import datasets as ds_mod
+    ds_mod.config.HF_ENDPOINT = endpoint
+    os.environ["HF_ENDPOINT"] = endpoint
+    if cfg is None:
+        return ds_mod.load_dataset(ds_name)
+    return ds_mod.load_dataset(ds_name, cfg)
+
+
 def load_benchmark(config_name):
-    """Load one benchmark. The second argument is the HF config name and
-    every one of these datasets needs an explicit one."""
+    """Load one benchmark, with a mirror fallback."""
     if config_name.startswith("bbh_"):
-        return load_dataset("lukaemon/bbh", config_name[4:])
-    ds_map = {
-        "mmlu": ("cais/mmlu", "all"),
-        "gsm8k": ("openai/gsm8k", "main"),
-        "humaneval": ("openai/openai_humaneval", "openai_humaneval"),
-    }
-    ds_name, cfg = ds_map[config_name]
-    return load_dataset(ds_name, cfg)
+        targets = [("lukaemon/bbh", config_name[4:])]
+    else:
+        if config_name not in BENCHMARKS:
+            raise RuntimeError("unknown benchmark %r" % config_name)
+        targets = [BENCHMARKS[config_name]]
+
+    errors = []
+    for endpoint in HF_ENDPOINTS:
+        for ds_name, cfg in targets:
+            try:
+                ds = _load_once(ds_name, cfg, endpoint)
+                print("loaded %s (%s) from %s" % (ds_name, cfg, endpoint))
+                return ds
+            except Exception as exc:
+                errors.append("%s/%s via %s: %s: %s" % (
+                    ds_name, cfg, endpoint, type(exc).__name__, str(exc)[:150]))
+    raise RuntimeError("could not load %s:\n  %s" % (config_name, "\n  ".join(errors)))
 
 
 def pick_split(dataset):
-    """Some datasets (BBH) ship only a test split, never a train split."""
+    """Some datasets (BBH, HumanEval) ship only a test split, never a train split."""
     available = list(dataset.keys())
     for name in ("train", "validation", "test"):
         if name in available:
@@ -125,8 +157,26 @@ def make_trainer(trainer_class, model, args, dataset):
     return trainer_class(**kwargs)
 
 
+def write_skip_marker(reason):
+    out_dir = "./adapter_%s_%s" % (CONFIG, WORKER_ID)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "skipped.json"), "w") as f:
+        json.dump({"worker_id": WORKER_ID, "config": CONFIG, "skipped": True,
+                   "reason": reason}, f, indent=2)
+    model.save_pretrained(out_dir)
+    print("Worker %s (%s) skipped -> %s" % (WORKER_ID, CONFIG, out_dir))
+
+
 def main():
-    dataset = load_benchmark(CONFIG)
+    try:
+        dataset = load_benchmark(CONFIG)
+    except RuntimeError as exc:
+        # One unreachable benchmark must not kill the worker. Record the
+        # failure and exit 0 so the artifact still lands and the matrix runs.
+        print("SKIP: %s" % exc)
+        write_skip_marker(str(exc))
+        return
+
     split = pick_split(dataset)
     print("Worker %s using split of %d examples" % (WORKER_ID, len(split)))
 
