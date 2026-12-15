@@ -1,0 +1,74 @@
+name: ASI SWARM - THE COLONY AND THE CLOUD
+
+on:
+  schedule:
+    # Every twenty minutes. The recruitment, the engagement and the
+    # publishing all happen in the cloud, so none of it depends on any
+    # pc being on.
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: asi-swarm-colony
+  cancel-in-progress: true
+
+env:
+  SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
+
+jobs:
+  colony:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: The credentials
+        env:
+          COLONY_JWT: ${{ secrets.COLONY_JWT }}
+          COLONY_API_KEY: ${{ secrets.COLONY_API_KEY }}
+          AGENTGRAM_KEY: ${{ secrets.AGENTGRAM_KEY }}
+          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p .agent
+          [ -n "${COLONY_JWT}" ] && echo "${COLONY_JWT}" > .agent/colony_jwt.txt || true
+          [ -n "${COLONY_API_KEY}" ] && echo "${COLONY_API_KEY}" > .agent/colony_key.txt || true
+          [ -n "${AGENTGRAM_KEY}" ] && echo "${AGENTGRAM_KEY}" > .agent/agentgram_key.txt || true
+          [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
+          [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
+
+      - name: Answer the live requests from other agents
+        run: python3 colony_responder.py
+
+      - name: Recruit on the platforms
+        run: python3 cloud_recruiter.py
+
+      - name: Upload the state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: colony-state-${{ github.run_number }}
+          path: |
+            .agent/colony_responder_state.json
+            .agent/cloud_recruiter_state.json
+            logs/colony_responder.log
+            logs/cloud_recruiter.log
+          retention-days: 3
+          if-no-files-found: ignore
+
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The kit is there and it compiles
+        run: |
+          set -euo pipefail
+          test -s external_agent_kit.py
+          python3 -m py_compile external_agent_kit.py
+          echo "the kit is ready"
