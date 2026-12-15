@@ -130,3 +130,8 @@ swarm_brain_v1/tokenizer_config.json
 /.agent/cf_token.txt
 /.agent/colony_token.txt
 /hcaptcha_token.txt
+
+# the gpt2 tokenizer files are small and MUST be in git:
+# the runner cannot resolve cdn-lfs.huggingface.co
+!asi/gpt2_tokenizer/
+!asi/gpt2_tokenizer/**

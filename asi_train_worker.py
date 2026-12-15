@@ -6,6 +6,18 @@ Seed: 137 | Classification: WAR-FOOTING
 Run by .github/workflows/asi_training.yml with the environment variables:
     WORKER_ID   the matrix worker number
     CONFIG      the benchmark name (mmlu, gsm8k, humaneval, bbh_*)
+
+WHY THE TOKENIZER IS LOADED FROM A LOCAL PATH
+----------------------------------------------
+huggingface.co resolves, but cdn-lfs.huggingface.co does NOT resolve from the
+GitHub runner, so every LFS-backed file fetch dies with
+
+    OSError: We couldn't connect to https://huggingface.co to load the files
+
+AutoTokenizer.from_pretrained("gpt2") needs an LFS file, so it fails on every
+worker. The gpt2 tokenizer files are committed under asi/gpt2_tokenizer/ and
+loaded with local_files_only=True, so the runner never touches the network for
+the tokenizer.
 """
 import inspect
 import os
@@ -20,13 +32,21 @@ WORKER_ID = int(os.environ.get("WORKER_ID", "1"))
 CONFIG = os.environ.get("CONFIG", "mmlu")
 SEED = 137
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOKENIZER_DIR = os.path.join(HERE, "gpt2_tokenizer")
+
 torch.manual_seed(SEED + WORKER_ID)
 np.random.seed(SEED + WORKER_ID)
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Worker %s (%s): %s" % (WORKER_ID, CONFIG, device))
 
-tokenizer = AutoTokenizer.from_pretrained("gpt2")
+if os.path.isdir(TOKENIZER_DIR):
+    tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_DIR, local_files_only=True)
+    print("tokenizer loaded locally from %s" % TOKENIZER_DIR)
+else:
+    tokenizer = AutoTokenizer.from_pretrained("gpt2")
+    print("tokenizer fetched from the hub")
 tokenizer.pad_token = tokenizer.eos_token
 
 config = GPT2Config(
