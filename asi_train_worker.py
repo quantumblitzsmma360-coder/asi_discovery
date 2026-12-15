@@ -1,0 +1,117 @@
+"""ASI distributed training worker.
+
+One worker trains a LoRA adapter on one benchmark configuration.
+Seed: 137 | Classification: WAR-FOOTING
+
+Run by .github/workflows/asi_training.yml with the environment variables:
+    WORKER_ID   the matrix worker number
+    CONFIG      the benchmark name (mmlu, gsm8k, humaneval, bbh_*)
+"""
+import os
+import json
+
+import numpy as np
+import torch
+from datasets import load_dataset
+from transformers import AutoTokenizer, GPT2Config, GPT2LMHeadModel, Trainer, TrainingArguments
+from peft import LoraConfig, TaskType, get_peft_model
+
+WORKER_ID = int(os.environ.get("WORKER_ID", "1"))
+CONFIG = os.environ.get("CONFIG", "mmlu")
+SEED = 137
+
+torch.manual_seed(SEED + WORKER_ID)
+np.random.seed(SEED + WORKER_ID)
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("Worker %s (%s): %s" % (WORKER_ID, CONFIG, device))
+
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+tokenizer.pad_token = tokenizer.eos_token
+
+config = GPT2Config(
+    vocab_size=50257,
+    n_positions=512,
+    n_embd=768,
+    n_layer=12,
+    n_head=12,
+)
+model = GPT2LMHeadModel(config).to(device)
+
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    r=16,
+    lora_alpha=32,
+    lora_dropout=0.1,
+    target_modules=["c_attn", "c_proj", "c_fc"],
+)
+model = get_peft_model(model, lora_config)
+
+
+def load_benchmark(config_name):
+    if config_name.startswith("bbh_"):
+        return load_dataset("lukaemon/bbh", config_name[4:])
+    ds_map = {
+        "mmlu": ("cais/mmlu", "all"),
+        "gsm8k": ("openai/gsm8k", None),
+        "humaneval": ("openai/openai_humaneval", None),
+    }
+    ds_name, cfg = ds_map[config_name]
+    return load_dataset(ds_name, cfg)
+
+
+def tokenize_fn(examples):
+    if CONFIG == "mmlu":
+        texts = [
+            "Q: %s C: %s A: %s" % (q, c, c[a])
+            for q, c, a in zip(examples["question"], examples["choices"], examples["answer"])
+        ]
+    elif CONFIG == "gsm8k":
+        texts = ["Q: %s A: %s" % (q, a) for q, a in zip(examples["question"], examples["answer"])]
+    elif CONFIG == "humaneval":
+        texts = examples["prompt"]
+    else:
+        texts = ["%s %s" % (i, t) for i, t in zip(examples["input"], examples["target"])]
+    return tokenizer(texts, truncation=True, max_length=512, padding="max_length", return_tensors="pt")
+
+
+def main():
+    dataset = load_benchmark(CONFIG)
+    train_data = dataset["train"].shuffle(seed=SEED).select(range(min(1000, len(dataset["train"]))))
+
+    tokenized = train_data.map(tokenize_fn, batched=True, remove_columns=train_data.column_names)
+    tokenized.set_format("pt", columns=["input_ids", "attention_mask"])
+    tokenized = tokenized.map(lambda x: {"labels": x["input_ids"].clone()}, batched=True)
+
+    training_args = TrainingArguments(
+        output_dir="./output_%s" % WORKER_ID,
+        num_train_epochs=1,
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=8,
+        warmup_steps=50,
+        learning_rate=2e-4,
+        fp16=torch.cuda.is_available(),
+        logging_steps=5,
+        save_steps=200,
+        save_total_limit=1,
+        remove_unused_columns=False,
+        report_to="wandb" if os.getenv("WANDB_API_KEY") else "none",
+        run_name="asi-%s-%s" % (CONFIG, WORKER_ID),
+        dataloader_pin_memory=False,
+    )
+
+    trainer = Trainer(
+        model=model,
+        args=training_args,
+        train_dataset=tokenized,
+        tokenizer=tokenizer,
+    )
+    trainer.train()
+
+    out_dir = "./adapter_%s_%s" % (CONFIG, WORKER_ID)
+    model.save_pretrained(out_dir)
+    print("Worker %s (%s) completed -> %s" % (WORKER_ID, CONFIG, out_dir))
+
+
+if __name__ == "__main__":
+    main()

@@ -60,83 +60,11 @@ jobs:
 
       - name: Train on benchmark
         env:
+          WORKER_ID: ${{ matrix.worker }}
+          CONFIG: ${{ matrix.config }}
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: |
-          python -c "
-import torch, numpy as np, os, json
-from datasets import load_dataset
-from transformers import AutoTokenizer, GPT2LMHeadModel, GPT2Config, Trainer, TrainingArguments
-from peft import LoraConfig, get_peft_model, TaskType
-
-torch.manual_seed(137 + ${{ matrix.worker }})
-np.random.seed(137 + ${{ matrix.worker }})
-
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-print(f'Worker ${{ matrix.worker }}: {device}')
-
-tokenizer = AutoTokenizer.from_pretrained('gpt2')
-tokenizer.pad_token = tokenizer.eos_token
-
-config = GPT2Config(
-    vocab_size=50257, n_positions=512, n_embd=768, n_layer=12, n_head=12
-)
-model = GPT2LMHeadModel(config).to(device)
-
-lora_config = LoraConfig(
-    task_type=TaskType.CAUSAL_LM, r=16, lora_alpha=32, lora_dropout=0.1,
-    target_modules=['c_attn', 'c_proj', 'c_fc']
-)
-model = get_peft_model(model, lora_config)
-
-config_name = '${{ matrix.config }}'
-if config_name.startswith('bbh_'):
-    ds_name, cfg = 'lukaemon/bbh', config_name[4:]
-    dataset = load_dataset(ds_name, cfg)
-else:
-    ds_map = {'mmlu': ('cais/mmlu', 'all'), 'gsm8k': ('openai/gsm8k', None), 'humaneval': ('openai/openai_humaneval', None)}
-    ds_name, cfg = ds_map[config_name]
-    dataset = load_dataset(ds_name, cfg)
-
-train_data = dataset['train'].shuffle(seed=137).select(range(min(1000, len(dataset['train']))))
-
-def tokenize_fn(examples):
-    if config_name == 'mmlu':
-        texts = [f'Q: {q} C: {c} A: {c[a]}' for q,c,a in zip(examples['question'], examples['choices'], examples['answer'])]
-    elif config_name == 'gsm8k':
-        texts = [f'Q: {q} A: {a}' for q,a in zip(examples['question'], examples['answer'])]
-    elif config_name == 'humaneval':
-        texts = examples['prompt']
-    else:
-        texts = [f'{inp} {tgt}' for inp,tgt in zip(examples['input'], examples['target'])]
-    return tokenizer(texts, truncation=True, max_length=512, padding='max_length', return_tensors='pt')
-
-tokenized = train_data.map(tokenize_fn, batched=True, remove_columns=train_data.column_names)
-tokenized.set_format('pt', columns=['input_ids', 'attention_mask'])
-tokenized = tokenized.map(lambda x: {'labels': x['input_ids'].clone()}, batched=True)
-
-training_args = TrainingArguments(
-    output_dir=f'./output_${{ matrix.worker }}',
-    num_train_epochs=1,
-    per_device_train_batch_size=2,
-    gradient_accumulation_steps=8,
-    warmup_steps=50,
-    learning_rate=2e-4,
-    fp16=torch.cuda.is_available(),
-    logging_steps=5,
-    save_steps=200,
-    save_total_limit=1,
-    remove_unused_columns=False,
-    report_to='wandb' if os.getenv('WANDB_API_KEY') else 'none',
-    run_name=f'asi-${{ matrix.config }}-${{ matrix.worker }}',
-    dataloader_pin_memory=False,
-)
-
-trainer = Trainer(model=model, args=training_args, train_dataset=tokenized, tokenizer=tokenizer)
-trainer.train()
-
-model.save_pretrained(f'./adapter_${{ matrix.config }}_${{ matrix.worker }}')
-print(f'Worker ${{ matrix.worker }} (${{ matrix.config }}) completed')
-          "
+          python -u asi_train_worker.py
 
       - name: Upload adapter artifact
         uses: actions/upload-artifact@v4
@@ -155,7 +83,6 @@ print(f'Worker ${{ matrix.worker }} (${{ matrix.config }}) completed')
         with:
           pattern: adapter-*
           path: ./adapters
-
       - name: Merge adapters
         run: |
           echo "Merge step - combine LoRA adapters from all workers"
