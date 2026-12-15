@@ -65,6 +65,7 @@ jobs:
           WORKER_ID: ${{ matrix.worker }}
           CONFIG: ${{ matrix.config }}
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python -u asi_train_worker.py
 

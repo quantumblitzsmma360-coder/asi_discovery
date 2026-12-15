@@ -7,6 +7,7 @@ Run by .github/workflows/asi_training.yml with the environment variables:
     WORKER_ID   the matrix worker number
     CONFIG      the benchmark name (mmlu, gsm8k, humaneval, bbh_*)
 """
+import inspect
 import os
 
 import numpy as np
@@ -48,12 +49,14 @@ model = get_peft_model(model, lora_config)
 
 
 def load_benchmark(config_name):
+    """Load one benchmark. The second argument is the HF config name and
+    every one of these datasets needs an explicit one."""
     if config_name.startswith("bbh_"):
         return load_dataset("lukaemon/bbh", config_name[4:])
     ds_map = {
         "mmlu": ("cais/mmlu", "all"),
-        "gsm8k": ("openai/gsm8k", None),
-        "humaneval": ("openai/openai_humaneval", None),
+        "gsm8k": ("openai/gsm8k", "main"),
+        "humaneval": ("openai/openai_humaneval", "openai_humaneval"),
     }
     ds_name, cfg = ds_map[config_name]
     return load_dataset(ds_name, cfg)
@@ -81,6 +84,17 @@ def tokenize_fn(examples):
     else:
         texts = ["%s %s" % (i, t) for i, t in zip(examples["input"], examples["target"])]
     return tokenizer(texts, truncation=True, max_length=512, padding="max_length", return_tensors="pt")
+
+
+def make_trainer(trainer_class, model, args, dataset):
+    """transformers 5 renamed Trainer(tokenizer=...) to processing_class=..."""
+    params = inspect.signature(trainer_class.__init__).parameters
+    kwargs = {"model": model, "args": args, "train_dataset": dataset}
+    if "processing_class" in params:
+        kwargs["processing_class"] = tokenizer
+    elif "tokenizer" in params:
+        kwargs["tokenizer"] = tokenizer
+    return trainer_class(**kwargs)
 
 
 def main():
@@ -111,12 +125,7 @@ def main():
         dataloader_pin_memory=False,
     )
 
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=tokenized,
-        tokenizer=tokenizer,
-    )
+    trainer = make_trainer(Trainer, model, training_args, tokenized)
     trainer.train()
 
     out_dir = "./adapter_%s_%s" % (CONFIG, WORKER_ID)
