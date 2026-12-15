@@ -37,7 +37,7 @@ def run_hypothesis(hypothesis_id, worker_id, seed=137):
     print(f"=" * 70)
     print(f"HYPOTHESIS: {hypothesis_id}")
     print(f"Worker: {worker_id}")
-    print(f"Parameter: {hypothesis["param"]} = {param_value}")
+    print(f"Parameter: {hypothesis['param']} = {param_value}")
     print(f"Seed: {seed + worker_id}")
     print("=" * 70)
     

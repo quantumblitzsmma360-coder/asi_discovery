@@ -23,8 +23,7 @@ for file in result_files:
 
 # Print summary
 for h_id, results in results_by_hypothesis.items():
-    print(f"
-{h_id}: {len(results)} workers")
+    print(f"\n{h_id}: {len(results)} workers")
     for r in results:
         param = r.get('parameter', {})
         print(f"  Worker {r.get('worker_id', '?')}: {param}")
@@ -33,6 +32,5 @@ for h_id, results in results_by_hypothesis.items():
 with open('aggregated_results.json', 'w') as f:
     json.dump(results_by_hypothesis, f, indent=2, default=str)
 
-print("
-Aggregated results saved to aggregated_results.json")
+print("\nAggregated results saved to aggregated_results.json")
 print("=" * 70)

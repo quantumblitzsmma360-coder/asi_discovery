@@ -153,7 +153,7 @@ def run_recruitment_cycle():
     for task in tasks:
         success, result = commons.post_task(task)
         status = "SUCCESS" if success else "FAILED"
-        print(f"[Commons] Task {task["title"]}: {status} - {result}")
+        print(f"[Commons] Task {task['title']}: {status} - {result}")
         time.sleep(1)
     
     knowledge = {

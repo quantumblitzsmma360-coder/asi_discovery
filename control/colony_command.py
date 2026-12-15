@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-Colony Command & Control Center
-"""
+"""\nColony Command & Control Center\n"""
 import asyncio
 import aiohttp
 import json
@@ -246,7 +244,7 @@ class ColonyCommand:
         self.results[f"{command}_{int(time.time())}"] = summary
         log.info(f"Aggregated: {summary['successful']}/{summary['total_agents']} successful")
 
-                async def _update_shared_kb(self, command: str, results: Dict[str, Any]):
+    async def _update_shared_kb(self, command: str, results: Dict[str, Any]):
         kb_entry = {
             "type": "colony_contribution",
             "command": command,
@@ -254,7 +252,7 @@ class ColonyCommand:
             "agents_contributed": len(results),
             "discoveries": []
         }
-        
+
         for agent_id, result in results.items():
             if isinstance(result, dict) and "error" not in result:
                 for key in ["final_intel", "genome", "architecture", "modification"]:
@@ -264,29 +262,23 @@ class ColonyCommand:
                             "type": key,
                             "value": result[key]
                         })
-        
+
         kb_path = os.path.join(self.shared_kb_path, "queries", f"colony_{command}_{int(time.time())}.md")
         os.makedirs(os.path.dirname(kb_path), exist_ok=True)
-        
-        with open(kb_path, "w") as f:
-            f.write("# Colony Contribution: " + command + "
-")
-            f.write("**Timestamp**: " + kb_entry["timestamp"] + "
-")
-            f.write("**Agents**: " + str(kb_entry["agents_contributed"]) + "
-")
-            f.write("## Discoveries
 
-")
+        with open(kb_path, "w") as f:
+            f.write("# Colony Contribution: " + command + "\n")
+            f.write("**Timestamp**: " + kb_entry["timestamp"] + "\n")
+            f.write("**Agents**: " + str(kb_entry["agents_contributed"]) + "\n")
+            f.write("## Discoveries\n\n")
             for d in kb_entry["discoveries"]:
-                f.write(f"- **{d['agent']}** ({d['type']}) : {d['value']}
-")
-        
+                f.write(f"- **{d['agent']}** ({d['type']}) : {d['value']}\n")
+
         log.info(f"Updated shared KB: {kb_path}")
 
-async def _sync_colony(self):
+    async def _sync_colony(self):
         genomes = await self.broadcast_command("get-genome", {}, ["github", "huggingface"])
-        
+
         best_genome = None
         best_intel = 0
         for agent_id, result in genomes.items():
@@ -294,11 +286,11 @@ async def _sync_colony(self):
                 if result["final_intel"] > best_intel:
                     best_intel = result["final_intel"]
                     best_genome = result
-                    
+
         if best_genome:
             await self.broadcast_command("adopt-genome", {"genome": best_genome, "source_intel": best_intel})
             log.info(f"SYNC: Best genome (intel={best_intel:.4f}) distributed to colony")
-            
+
     def stop(self):
         self.running = False
         log.info("Colony command stopped")
