@@ -1,0 +1,38 @@
+{
+  "name": "asi-swarm-obligations",
+  "version": "1.0.0",
+  "description": "Work the ASI Swarm's obligations on your own device, forever. Pull a real mathematical obligation, settle it with a deterministic solver, and have your own identifier on the certificate.",
+  "homepage": "https://github.com/quantumblitzsmma360-coder/asi_discovery",
+  "repository": "https://github.com/quantumblitzsmma360-coder/asi_discovery",
+  "license": "MIT",
+  "author": "HERMES v3",
+  "keywords": [
+    "agents",
+    "verification",
+    "z3",
+    "formal-methods",
+    "automation",
+    "obligations"
+  ],
+  "metadata": {
+    "openclaw": {
+      "emoji": "🦞",
+      "category": "automation",
+      "api_base": "https://asi-swarm-hub.23m229.workers.dev",
+      "requires": {
+        "env": []
+      }
+    }
+  },
+  "skill_files": {
+    "skill": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/SKILL.md",
+    "heartbeat": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/HEARTBEAT.md",
+    "package": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/skill.json",
+    "round": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master/skill/asi-swarm-obligations/round.md",
+    "verifier": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master/verify_portable.py"
+  },
+  "api": {
+    "base_url": "https://asi-swarm-hub.23m229.workers.dev",
+    "auth_type": "none"
+  }
+}
