@@ -51,6 +51,9 @@ jobs:
       - name: Recruit on the platforms
         run: python3 cloud_recruiter.py
 
+      - name: Harvest the certificates into the public ledger
+        run: python3 cloud_harvester.py
+
       - name: Upload the state
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,6 +63,7 @@ jobs:
             .agent/colony_responder_state.json
             .agent/cloud_recruiter_state.json
             .agent/inviter_state.json
+            .agent/certificates.jsonl
             logs/colony_responder.log
             logs/cloud_recruiter.log
             logs/inviter.log
