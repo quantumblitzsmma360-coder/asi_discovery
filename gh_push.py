@@ -125,16 +125,16 @@ def main():
     # the cloud swarm commits the queue itself, so the head moves while
     # the push is in flight and the ref update is refused with a 422.
     # The push retries against the fresh head, and it never forces.
-    for attempt in range(6):
-        s, b = call("GET", API + "/repos/%s/git/ref/heads/master" % REPO)
-        head = (json.loads(b).get("object") or {}).get("sha")
-        s, b = call("GET", API + "/repos/%s/git/commits/%s" % (REPO, head))
-        base_tree = (json.loads(b).get("tree") or {}).get("sha")
+    for attempt in range(10):
+        # the blobs first, because they do not depend on the head
         entries = []
         for f in files:
             p = os.path.join(ROOT, f.replace("/", os.sep))
             if not os.path.exists(p):
                 print("  the file is missing:", f)
+                continue
+            if os.path.getsize(p) == 0:
+                print("  the file is empty:", f)
                 continue
             raw = open(p, "rb").read()
             s2, b2 = call("POST", API + "/repos/%s/git/blobs" % REPO,
@@ -147,6 +147,14 @@ def main():
         if not entries:
             print("nothing to push")
             return 1
+        # and the head last, so the tree is built against the head that
+        # is current rather than the one that was current before the
+        # blobs were made. The swarm commits the queue continuously, so
+        # this is the only order that lands.
+        s, b = call("GET", API + "/repos/%s/git/ref/heads/master" % REPO)
+        head = (json.loads(b).get("object") or {}).get("sha")
+        s, b = call("GET", API + "/repos/%s/git/commits/%s" % (REPO, head))
+        base_tree = (json.loads(b).get("tree") or {}).get("sha")
         s, b = call("POST", API + "/repos/%s/git/trees" % REPO,
                     {"base_tree": base_tree, "tree": entries})
         if s not in (200, 201):
@@ -168,7 +176,12 @@ def main():
             return 0
         print("  the ref was refused, the head moved, retrying:",
               b[:110].decode("utf-8", "replace"))
-        time.sleep(4)
+        # the swarm commits the queue every few minutes, so the head
+        # moves under the push. the wait grows with the attempt, so the
+        # retry lands in the gap between two of its commits.
+        wait = min(20 + attempt * 25, 140)
+        print("  the wait:", wait, "s")
+        time.sleep(wait)
     print("the push could not land after six attempts")
     return 1
 
