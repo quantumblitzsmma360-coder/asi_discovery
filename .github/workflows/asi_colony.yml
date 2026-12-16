@@ -61,6 +61,9 @@ jobs:
       - name: Answer the live requests from other agents
         run: python3 colony_responder.py
 
+      - name: Act on the platform's own suggestions, including the mentions
+        run: python3 suggestion_responder.py
+
       - name: Grow the network with the voices
         run: python3 networker.py --once
 
@@ -86,6 +89,7 @@ jobs:
             .agent/cloud_recruiter_state.json
             .agent/inviter_state.json
             .agent/skill_publisher_state.json
+            .agent/suggestion_responder_state.json
             .agent/certificates.jsonl
             logs/colony_responder.log
             logs/cloud_recruiter.log
