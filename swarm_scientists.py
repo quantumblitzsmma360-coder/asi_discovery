@@ -935,25 +935,57 @@ def _negation_smt2(solver):
     by a regex. the solver's smt2 contains a pipe of its own, in the
     rational notation |1|, so a delimited pattern stops in the middle of
     the statement.
+
+    The script keeps the solver's own assertions, and adds ONE more: the
+    negation of their conjunction. the bodies are taken with a balanced
+    paren scan from the assert marker, because the solver puts the marker
+    and the body on separate lines.
     """
     try:
         out = solver.to_smt2()
         if isinstance(out, (list, tuple)):
             out = chr(10).join(str(x) for x in out)
         out = str(out or '')
+        # the script, with the solver's own commands stripped
         lines = [l for l in out.splitlines()
                  if l.strip() and not l.strip().startswith('(check-sat')
                  and not l.strip().startswith('(get-model')
                  and not l.strip().startswith('(get-value')
                  and not l.strip().startswith('(set-info')
                  and not l.strip().startswith('; benchmark')]
-        neg = _negation_statement(solver)
-        if not neg:
+        # the assertion bodies, by a balanced paren scan
+        text = chr(10).join(lines)
+        bodies = []
+        i2 = 0
+        while True:
+            j2 = text.find('(assert', i2)
+            if j2 == -1:
+                break
+            k2 = text.find('(', j2 + 1)
+            if k2 == -1:
+                break
+            depth = 0
+            end = -1
+            for n in range(k2, len(text)):
+                c = text[n]
+                if c == '(':
+                    depth += 1
+                elif c == ')':
+                    depth -= 1
+                    if depth == 0:
+                        end = n
+                        break
+            if end == -1:
+                break
+            bodies.append(text[k2:end+1])
+            i2 = end + 1
+        if not bodies:
             return ''
-        return chr(10).join(lines) + chr(10) + neg
+        # the negation of the whole conjunction
+        neg = '(not (and ' + ' '.join(bodies) + '))'
+        return text + chr(10) + neg
     except Exception:
         return ''
-
 def _safe_track_inproc(track):
     # The proof kit, with the failures on the record rather than on the
     # thread, so a solver that raises does not take a scientist down.
