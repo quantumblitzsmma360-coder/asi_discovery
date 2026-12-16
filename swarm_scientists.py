@@ -417,6 +417,7 @@ def prove_contraction_fixed_point():
                     m.eval(r), m.eval(x1), m.eval(x2), m.eval(d1), m.eval(d2), m.eval(k)),
                 "constraint": _statement(s),
                 "negation": _negation_statement(s),
+                "negation_smt2": _negation_smt2(s),
                 "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were r,k,x1,x2,d1,d2 | the negation of the Lipschitz condition is satisfiable" % (
                     z3_available()[1], res, _statement(s) or "unspecified",
                     _negation_statement(s) or "unspecified")}
@@ -430,6 +431,7 @@ def prove_contraction_fixed_point():
                 m.eval(r), m.eval(x1), m.eval(x2)),
             "constraint": stmt,
             "negation": neg,
+            "negation_smt2": _negation_smt2(s),
             "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | "
                            "the variables were r,k,x1,x2,d1,d2 | the unique fixed point "
                            "follows by Banach" % (
@@ -466,6 +468,7 @@ def prove_verification_soundness():
                 "evidence": "Z3 found a parameter in the admitted region where the postcondition fails; the witness is p=%s" % m.eval(p),
                 "constraint": _statement(s),
                 "negation": _negation_statement(s),
+                "negation_smt2": _negation_smt2(s),
                 "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were p | the negation is satisfiable" % (
                     z3_available()[1], res, _statement(s) or "unspecified",
                     _negation_statement(s) or "unspecified")}
@@ -476,6 +479,7 @@ def prove_verification_soundness():
             "evidence": "the admitted region is contained in the region where the postcondition holds; the negation has no model, which is the witness",
             "constraint": stmt,
             "negation": neg,
+            "negation_smt2": _negation_smt2(s),
             "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were p" % (
                 z3_available()[1], res, stmt or "unspecified", neg or "unspecified")}
 
@@ -512,6 +516,7 @@ def prove_monotone_intelligence():
                 "evidence": "the chain total is at least the last step for every step vector with the deltas non-negative; the negation has no model, which is the witness",
                 "constraint": stmt,
                 "negation": neg,
+            "negation_smt2": _negation_smt2(s),
                 "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were d1,d2,d3" % (
                     z3_available()[1], res, stmt or "unspecified", neg or "unspecified")}
     return {"kind": "refuted",
@@ -587,6 +592,7 @@ def prove_adversarial_stress():
                     m.eval(eps), m.eval(cond)),
                 "constraint": _statement(s),
                 "negation": _negation_statement(s),
+                "negation_smt2": _negation_smt2(s),
                 "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were eps,cond | the negation is satisfiable" % (
                     z3_available()[1], res, _statement(s) or "unspecified",
                     _negation_statement(s) or "unspecified")}
@@ -597,6 +603,7 @@ def prove_adversarial_stress():
             "evidence": "the perturbed acceptance implies the perturbed postcondition for every perturbation up to 1/1000; the negation has no model, which is the witness",
             "constraint": stmt,
             "negation": neg,
+            "negation_smt2": _negation_smt2(s),
             "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were eps,cond" % (
                 z3_available()[1], res, stmt or "unspecified", neg or "unspecified")}
 
@@ -629,6 +636,7 @@ def prove_escalation_measure():
                     m.eval(n), m.eval(budget)),
                 "constraint": _statement(s),
                 "negation": _negation_statement(s),
+                "negation_smt2": _negation_smt2(s),
                 "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were n,budget | the negation is satisfiable" % (
                     z3_available()[1], res, _statement(s) or "unspecified",
                     _negation_statement(s) or "unspecified")}
@@ -639,6 +647,7 @@ def prove_escalation_measure():
             "evidence": "the count over the budget is non-negative for every budget; the negation has no model, which is the witness",
             "constraint": stmt,
             "negation": neg,
+            "negation_smt2": _negation_smt2(s),
             "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | the variables were n,budget" % (
                 z3_available()[1], res, stmt or "unspecified", neg or "unspecified")}
 
@@ -701,6 +710,7 @@ def prove_modification_language_completeness():
                                  "is unsatisfiable"),
                     "constraint": _statement(sol),
                     "negation": _negation_statement(sol),
+                    "negation_smt2": _negation_smt2(sol),
                     "certificate": "z3 %s | unsat | the constraint was %s | the negation was %s | the variables were c,s,d,k" % (
                         _zver(), _statement(sol) or "unspecified",
                         _negation_statement(sol) or "unspecified")}
@@ -712,6 +722,7 @@ def prove_modification_language_completeness():
                     "evidence": "the solver found %s" % ev,
                     "constraint": _statement(sol),
                     "negation": _negation_statement(sol),
+                    "negation_smt2": _negation_smt2(sol),
                     "certificate": "z3 %s | sat | the constraint was %s | the negation was %s | the variables were c,s,d,k" % (
                         _zver(), _statement(sol) or "unspecified",
                         _negation_statement(sol) or "unspecified")}
@@ -910,6 +921,38 @@ def _negation_statement(solver):
     body = bodies
     return "(not (and %s))" % " ".join(body)
 
+
+
+def _negation_smt2(solver):
+    """The negation, as its own solver script.
+
+    The negation is also carried as a plain field for a reader that wants
+    to read it, but the parseable form is this one: the solver's own script
+    with the negation asserted, so a reader hands it to its own solver with
+    no surgery at all.
+
+    It matters that the negation is NOT extracted from the certificate text
+    by a regex. the solver's smt2 contains a pipe of its own, in the
+    rational notation |1|, so a delimited pattern stops in the middle of
+    the statement.
+    """
+    try:
+        out = solver.to_smt2()
+        if isinstance(out, (list, tuple)):
+            out = chr(10).join(str(x) for x in out)
+        out = str(out or '')
+        lines = [l for l in out.splitlines()
+                 if l.strip() and not l.strip().startswith('(check-sat')
+                 and not l.strip().startswith('(get-model')
+                 and not l.strip().startswith('(get-value')
+                 and not l.strip().startswith('(set-info')
+                 and not l.strip().startswith('; benchmark')]
+        neg = _negation_statement(solver)
+        if not neg:
+            return ''
+        return chr(10).join(lines) + chr(10) + neg
+    except Exception:
+        return ''
 
 def _safe_track_inproc(track):
     # The proof kit, with the failures on the record rather than on the

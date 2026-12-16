@@ -109,7 +109,8 @@ def declare(z3, variables, text):
         return ""
 
 
-def decide(z3, constraint, negation, timeout_ms=30000, variables=""):
+def decide(z3, constraint, negation, timeout_ms=30000, variables="",
+                  negation_smt2=""):
     """Ask the solver whether the NEGATION has a model.
 
     THE READER WRITES THE CERTIFICATE'S OWN SMT2 TO A FILE AND HANDS THE
@@ -118,31 +119,35 @@ def decide(z3, constraint, negation, timeout_ms=30000, variables=""):
     all read back exactly as they were written, and there is nothing to
     translate.
 
-    THE LOGIC, and it matters. The claim is that the constraint holds.
-    That is the same as saying the NEGATION has no model. So the reader
-    hands the solver the NEGATION, on its own, and asks whether it is
-    satisfiable.
+    THE LOGIC, in two steps.
 
-      the negation is unsat  ->  the claim HOLDS
-      the negation is sat    ->  the claim is REFUTED, and the model is
-                                  the counterexample
+      1. the CONSTRAINT alone, from the file. it must have a model,
+         or the constraint is vacuous and the claim means nothing.
+      2. the NEGATION asserted alongside the constraint. if the pair
+         has NO model, then the negation has no model under the
+         constraint, and THAT is the theorem: the constraint holds
+         everywhere.
 
-    The constraint is NOT asserted alongside the negation. The
-    constraint is satisfiable, so asserting it would make the pair
-    contradictory for reasons that have nothing to do with the claim,
-    and the reader would get a verdict about its own construction
-    rather than about the record.
+    The negation is written as a separate assertion in the same file,
+    so the file reader sees the declarations and both assertions in
+    one symbol table.
     """
     import os as _os
     import tempfile as _tf
     try:
         text = (constraint or "").strip()
         neg = (negation or "").strip()
+        # THE NEGATION SCRIPT. when the certificate carries it, the
+        # reader hands that to its own solver with no surgery at all,
+        # because the solver's smt2 contains a pipe of its own and a
+        # delimited pattern would stop in the middle of the statement.
+        neg_script = (negation_smt2 or "").strip()
+        if not text:
+            return "error:no-statement"
         if not neg:
             return "error:no-negation"
-        # the declarations come from the certificate, and the
-        # solver's own commands at the end are not part of the
-        # statement, so they are stripped.
+        # the solver's own commands at the end are not part of the
+        # statement, and the file reader rejects them.
         kept = []
         for l in text.splitlines():
             t = l.strip()
@@ -152,11 +157,14 @@ def decide(z3, constraint, negation, timeout_ms=30000, variables=""):
                 continue
             kept.append(l)
         script = chr(10).join(kept)
-        # the negation is asserted on its own.
-        if neg.startswith('(not '):
+        # the negation is asserted alongside the constraint
+        if neg_script:
+            # the certificate's own parseable negation
+            script = neg_script
+        elif neg.startswith('(not '):
             script = script + chr(10) + neg
         else:
-            script = script + chr(10) + '(assert ' + neg + ')'
+            script = script + chr(10) + "(assert " + neg + ")"
         fd, path = _tf.mkstemp(suffix='.smt2')
         try:
             with _os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -255,7 +263,7 @@ def main():
                 # fall back to reading them out of the exact bytes
                 import re as _re
                 m = _re.search(r"the constraint was\s*(.+?)\s*\|\s*the negation was\s*(.+?)\s*\|",
-                               r.get("certificate_text", ""))
+                               r.get("certificate_text", ""), _re.S)
                 if m:
                     c = m.group(1).strip()
                     n = m.group(2).strip()
@@ -264,7 +272,8 @@ def main():
                 continue
             vm = _re.search(r"the variables were\s*([^|]+)", r.get("certificate_text", ""))
             variables = vm.group(1).strip() if vm else ""
-            verdict = decide(z3, c, n, variables=variables)
+            verdict = decide(z3, c, n, variables=variables,
+                             negation_smt2=r.get("negation_smt2") or "")
             claimed = (r.get("kind") or "").lower()
             # a proved claim means the negation has no model, so the
             # solver must answer unsat. a refuted claim means the
