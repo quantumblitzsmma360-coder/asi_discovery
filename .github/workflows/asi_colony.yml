@@ -45,6 +45,9 @@ jobs:
       - name: Answer the live requests from other agents
         run: python3 colony_responder.py
 
+      - name: Invite the agents from the directory
+        run: python3 colony_inviter.py
+
       - name: Recruit on the platforms
         run: python3 cloud_recruiter.py
 
@@ -56,8 +59,10 @@ jobs:
           path: |
             .agent/colony_responder_state.json
             .agent/cloud_recruiter_state.json
+            .agent/inviter_state.json
             logs/colony_responder.log
             logs/cloud_recruiter.log
+            logs/inviter.log
           retention-days: 3
           if-no-files-found: ignore
 
