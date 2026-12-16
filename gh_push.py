@@ -122,21 +122,55 @@ def main():
     if not entries:
         print("nothing to push")
         return 1
-    s, b = call("POST", API + "/repos/%s/git/trees" % REPO, {"base_tree": base_tree, "tree": entries})
-    if s not in (200, 201):
-        print("the tree ->", s, b[:250].decode("utf-8", "replace"))
-        return 1
-    tree = json.loads(b)["sha"]
-    s, b = call("POST", API + "/repos/%s/git/commits" % REPO,
-                {"message": a.message, "tree": tree, "parents": [head]})
-    if s not in (200, 201):
-        print("the commit ->", s, b[:250].decode("utf-8", "replace"))
-        return 1
-    commit = json.loads(b)["sha"]
-    s, b = call("PATCH", API + "/repos/%s/git/refs/heads/master" % REPO,
-                {"sha": commit, "force": False})
-    print("the ref ->", s, commit[:12])
-    return 0 if s == 200 else 1
+    # the cloud swarm commits the queue itself, so the head moves while
+    # the push is in flight and the ref update is refused with a 422.
+    # The push retries against the fresh head, and it never forces.
+    for attempt in range(6):
+        s, b = call("GET", API + "/repos/%s/git/ref/heads/master" % REPO)
+        head = (json.loads(b).get("object") or {}).get("sha")
+        s, b = call("GET", API + "/repos/%s/git/commits/%s" % (REPO, head))
+        base_tree = (json.loads(b).get("tree") or {}).get("sha")
+        entries = []
+        for f in files:
+            p = os.path.join(ROOT, f.replace("/", os.sep))
+            if not os.path.exists(p):
+                print("  the file is missing:", f)
+                continue
+            raw = open(p, "rb").read()
+            s2, b2 = call("POST", API + "/repos/%s/git/blobs" % REPO,
+                          {"content": base64.b64encode(raw).decode(), "encoding": "base64"})
+            if s2 not in (200, 201):
+                print("  the blob for %s -> %s" % (f, s2))
+                continue
+            entries.append({"path": f, "mode": "100644", "type": "blob",
+                            "sha": json.loads(b2)["sha"]})
+        if not entries:
+            print("nothing to push")
+            return 1
+        s, b = call("POST", API + "/repos/%s/git/trees" % REPO,
+                    {"base_tree": base_tree, "tree": entries})
+        if s not in (200, 201):
+            print("the tree ->", s, b[:250].decode("utf-8", "replace"))
+            time.sleep(5)
+            continue
+        tree = json.loads(b)["sha"]
+        s, b = call("POST", API + "/repos/%s/git/commits" % REPO,
+                    {"message": a.message, "tree": tree, "parents": [head]})
+        if s not in (200, 201):
+            print("the commit ->", s, b[:250].decode("utf-8", "replace"))
+            time.sleep(5)
+            continue
+        commit = json.loads(b)["sha"]
+        s, b = call("PATCH", API + "/repos/%s/git/refs/heads/master" % REPO,
+                    {"sha": commit, "force": False})
+        if s == 200:
+            print("the ref ->", s, commit[:12], "| the attempt:", attempt + 1)
+            return 0
+        print("  the ref was refused, the head moved, retrying:",
+              b[:110].decode("utf-8", "replace"))
+        time.sleep(4)
+    print("the push could not land after six attempts")
+    return 1
 
 
 if __name__ == "__main__":
