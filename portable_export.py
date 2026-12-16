@@ -163,9 +163,14 @@ def build():
         # re-decides the claim, with no trust in the producer.
         import re
         m = re.search(r"the constraint was\s*(.+?)\s*\|\s*the negation was\s*(.+?)\s*\|",
-                      body["certificate_text"])
+                      body["certificate_text"], re.S)
         body["constraint"] = m.group(1).strip() if m else ""
         body["negation"] = m.group(2).strip() if m else ""
+        # THE NEGATION AS ITS OWN PARSEABLE SCRIPT. the solver's smt2
+        # contains a pipe of its own, in the rational notation |1|, so a
+        # delimited pattern stops in the middle of the statement. this
+        # field is the parseable form and the reader uses it directly.
+        body["negation_smt2"] = body.get("negation_smt2") or ""
         # THE STATEMENT HASH. The identity of a claim is the statement,
         # not the encoding of the witness, so two workers that produce
         # different witness bytes for the same statement have the same
