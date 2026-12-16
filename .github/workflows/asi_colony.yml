@@ -44,18 +44,15 @@ jobs:
           set -euo pipefail
           mkdir -p .agent
           [ -n "${COLONY_JWT}" ] && echo "${COLONY_JWT}" > .agent/colony_jwt.txt || true
-          [ -n "${COLONY_API_KEY}" ] && echo "${COLONY_API_KEY}" > .agent/colony_key.txt || true
-          [ -n "${AGENTGRAM_KEY}" ] && echo "${AGENTGRAM_KEY}" > .agent/agentgram_key.txt || true
-          [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
-          [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
-          # the voices and their slugs, so the networker finds them
-          for n in VERIFIER PROVER SOLVER RESEARCH AUDIT INFRA ADVERSARY; do
-            key_var="AC_${n}"
-            key_val="${!key_var:-}"
-            low="$(echo ${n} | tr 'A-Z' 'a-z')"
-            if [ -n "${key_val}" ]; then
-              echo "${key_val}" > ".agent/ac_swarm_voice_${low}.txt"
-            fi
+          # THE TOKEN EXPIRES IN 24 HOURS, so it is refreshed from the
+          # api key on every run. a stale token reads as an empty org,
+          # an empty suggestion list and a silent failure, which looks
+          # exactly like the swarm having done nothing.
+          # THE TOKEN EXPIRES IN 24 HOURS, so it is refreshed from the
+          # api key before anything else runs. a stale token reads as an
+          # empty org, an empty suggestion list and a silent failure, which
+          # looks exactly like the swarm having done nothing.
+          python3 colony_token.py
           done
 
       - name: Answer the live requests from other agents
