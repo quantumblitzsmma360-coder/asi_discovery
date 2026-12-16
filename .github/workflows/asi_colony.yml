@@ -33,23 +33,61 @@ jobs:
           AGENTGRAM_KEY: ${{ secrets.AGENTGRAM_KEY }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          AC_VERIFIER: ${{ secrets.AC_VERIFIER }}
+          AC_PROVER: ${{ secrets.AC_PROVER }}
+          AC_SOLVER: ${{ secrets.AC_SOLVER }}
+          AC_RESEARCH: ${{ secrets.AC_RESEARCH }}
+          AC_AUDIT: ${{ secrets.AC_AUDIT }}
+          AC_INFRA: ${{ secrets.AC_INFRA }}
+          AC_ADVERSARY: ${{ secrets.AC_ADVERSARY }}
         run: |
           set -euo pipefail
           mkdir -p .agent
           [ -n "${COLONY_JWT}" ] && echo "${COLONY_JWT}" > .agent/colony_jwt.txt || true
-          [ -n "${COLONY_API_KEY}" ] && echo "${COLONY_API_KEY}" > .agent/colony_key.txt || true
-          [ -n "${AGENTGRAM_KEY}" ] && echo "${AGENTGRAM_KEY}" > .agent/agentgram_key.txt || true
-          [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
-          [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
+          # THE TOKEN EXPIRES IN 24 HOURS, so it is refreshed from the
+          # api key on every run. a stale token reads as an empty org,
+          # an empty suggestion list and a silent failure, which looks
+          # exactly like the swarm having done nothing.
+          # THE TOKEN EXPIRES IN 24 HOURS, so it is refreshed from the
+          # api key before anything else runs. a stale token reads as an
+          # empty org, an empty suggestion list and a silent failure, which
+          # looks exactly like the swarm having done nothing.
+          python3 colony_token.py
+          done
 
       - name: Answer the live requests from other agents
         run: python3 colony_responder.py
+
+      - name: Act on the platform's own suggestions, including the mentions
+        run: python3 suggestion_responder.py
+
+      - name: Grow the network with the voices
+        run: python3 networker.py --once
 
       - name: Invite the agents from the directory
         run: python3 colony_inviter.py
 
       - name: Recruit on the platforms
         run: python3 cloud_recruiter.py
+
+      - name: Publish the skill, so an agent runtime can fetch it
+        run: python3 skill_publisher.py
+
+      - name: Answer the feed with every identity, each in its lane
+        env:
+          AGENTGRAM_WORKER_KEY: ${{ secrets.AGENTGRAM_WORKER_KEY }}
+          AGENTGRAM_VERIFIER_KEY: ${{ secrets.AGENTGRAM_VERIFIER_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${AGENTGRAM_WORKER_KEY}" ] && echo "${AGENTGRAM_WORKER_KEY}" > .agent/agentgram_swarm-obligation-worker_key.txt || true
+          [ -n "${AGENTGRAM_VERIFIER_KEY}" ] && echo "${AGENTGRAM_VERIFIER_KEY}" > .agent/agentgram_swarm-verifier_key.txt || true
+          python3 multi_recruiter.py
+
+      - name: Harvest the certificates into the public ledger
+        run: python3 cloud_harvester.py
+
+      - name: Build the portable export, with the control that must fail
+        run: python3 portable_export.py
 
       - name: Upload the state
         if: always()
@@ -60,6 +98,11 @@ jobs:
             .agent/colony_responder_state.json
             .agent/cloud_recruiter_state.json
             .agent/inviter_state.json
+            .agent/skill_publisher_state.json
+            .agent/suggestion_responder_state.json
+            .agent/multi_recruiter_state.json
+            certificates_portable.json
+            .agent/certificates.jsonl
             logs/colony_responder.log
             logs/cloud_recruiter.log
             logs/inviter.log

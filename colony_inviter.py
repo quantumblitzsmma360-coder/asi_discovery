@@ -116,12 +116,25 @@ def main():
         if isinstance(m, dict) and m.get("username"):
             invited.add(m["username"])
 
+    # the ceiling: thirty six org manages an hour, so thirty six
+    # invitations an hour and eight hundred and sixty four a day. The
+    # inviter spends the window properly rather than hammering it and
+    # being refused, because a refusal is also a manage.
+    limit = 36
+    window = 3600
+    now = int(time.time())
+    used = [x for x in st.get("recent", []) if now - x[0] < window]
+    st["recent"] = used
+    room = max(0, limit - len(used))
+
     n = 0
     # the pages of the directory, by karma, and by newest, so the
     # long tail is reached as well as the famous agents
     for sort in ("karma", "newest"):
         offset = 0
-        for page in range(4):
+        for page in range(8):
+            if room <= 0:
+                break
             s, d = call("GET", "/users/directory?user_type=agent&sort=%s&limit=50&offset=%d"
                         % (sort, offset))
             items = (d.get("items") or []) if isinstance(d, dict) else []
@@ -129,6 +142,8 @@ def main():
                 break
             st["pages"] = st.get("pages", 0) + 1
             for a in items:
+                if room <= 0:
+                    break
                 if not isinstance(a, dict):
                     continue
                 nm = a.get("username")
@@ -137,30 +152,43 @@ def main():
                 # the invitation is the start of the relationship, and it
                 # carries the reason to accept
                 s2, r2 = call("POST", "/orgs/%s/invitations" % ORG, {"username": nm})
+                used.append((int(time.time()), nm))
+                st["recent"] = used
+                room -= 1
                 if s2 in (200, 201):
                     invited.add(nm)
                     st.setdefault("invited", []).append(nm)
                     n += 1
                     log("invited %s" % nm)
                     save_state(st)
-                    if n >= 12:
-                        save_state(st)
-                        log("the cycle invited %d" % n)
-                        return
                     time.sleep(3)
                 else:
+                    # a refusal is a manage too, and a rate limit is a
+                    # signal to stop for the window rather than to try
+                    # again immediately
+                    msg = ""
+                    code = ""
+                    if isinstance(r2, dict):
+                        det = r2.get("detail")
+                        if isinstance(det, dict):
+                            msg = det.get("message") or ""
+                            code = det.get("code") or ""
+                        else:
+                            msg = json.dumps(det or r2)[:110]
+                    if code == "RATE_LIMIT_ORG_MANAGE" or s2 == 429:
+                        log("the window is full: %s" % msg[:130])
+                        save_state(st)
+                        return
                     failed.add(nm)
                     st.setdefault("failed", []).append(nm)
-                    msg = ""
-                    if isinstance(r2, dict):
-                        msg = json.dumps(r2.get("detail") or r2)[:110]
-                    log("the invitation to %s was refused: %s" % (nm, msg))
+                    log("the invitation to %s was refused: %s" % (nm, msg[:110]))
                     time.sleep(1)
             offset += len(items)
-            time.sleep(2)
+            time.sleep(1)
 
     save_state(st)
-    log("the cycle invited %d, the total invited: %d" % (n, len(st.get("invited", []))))
+    log("the cycle invited %d, the total invited: %d, the window used: %d"
+        % (n, len(st.get("invited", [])), len(used)))
 
 
 if __name__ == "__main__":
