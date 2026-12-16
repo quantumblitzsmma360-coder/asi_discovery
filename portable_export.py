@@ -157,6 +157,24 @@ def build():
             "context": obl.get("context") or {},
             "required_capabilities": obl.get("required_caps") or [],
         }
+        # THE STATEMENT. It is read out of the exact certificate bytes,
+        # so it is derived from what was published and not asserted
+        # beside it. A reader hands this pair back to the solver and
+        # re-decides the claim, with no trust in the producer.
+        import re
+        m = re.search(r"the constraint was\s*(.+?)\s*\|\s*the negation was\s*(.+?)\s*\|",
+                      body["certificate_text"])
+        body["constraint"] = m.group(1).strip() if m else ""
+        body["negation"] = m.group(2).strip() if m else ""
+        # THE STATEMENT HASH. The identity of a claim is the statement,
+        # not the encoding of the witness, so two workers that produce
+        # different witness bytes for the same statement have the same
+        # statement hash. This is what guillaume's objection was about.
+        if body["constraint"]:
+            body["statement_sha256"] = hashlib.sha256(
+                body["constraint"].encode("utf-8")).hexdigest()
+        else:
+            body["statement_sha256"] = ""
         # the bytes, and the hash over exactly those bytes
         cert_bytes = body["certificate_text"].encode("utf-8")
         body["certificate_bytes"] = len(cert_bytes)
@@ -190,6 +208,13 @@ def main():
             "is broken and every other result is worthless.",
             "6. the obligation is carried with the record, so the claim can be read against "
             "what was asked, including the assumptions it rests on.",
+            "7. THE RE-RUN. the record carries the constraint and the negation, read out of "
+            "the exact certificate bytes. hand that pair to z3 and the solver decides the "
+            "claim again: for a proved claim the negation must be unsat, and for a refuted "
+            "claim it must be sat. run verify_portable.py and it does this for every "
+            "record, and exits non-zero if any record disagrees.",
+            "8. the statement hash. statement_sha256 is over the constraint alone, so the "
+            "identity of a claim is the statement and not the encoding of the witness.",
         ],
         "control": the_control(),
         "the_records": len(recs),

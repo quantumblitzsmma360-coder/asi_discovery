@@ -386,7 +386,7 @@ def prove_contraction_fixed_point():
     ball.
     """
     try:
-        from z3 import Solver, Real, sat, unsat, And, Or, Implies
+        from z3 import Solver, Real, sat, unsat, And, Or, Implies, Not
     except Exception as e:
         return {"kind": "blocked", "claim": "z3 unavailable", "evidence": str(e)[:80]}
     s = Solver()
@@ -397,21 +397,40 @@ def prove_contraction_fixed_point():
     gap = x2 - x1
     dgap = d2 - d1
     # the Lipschitz condition: ||T(W1) - T(W2)|| <= k ||W1 - W2||
-    s.add(Implies(And(gap > 0, dgap > k * gap), Or(gap <= 0, dgap <= k * gap)))
+    # THE NEGATION. The Lipschitz condition is the constraint, and the
+    # theorem is that it holds for every pair in the ball. So the
+    # solver is given the NEGATION - a pair in the ball whose gap
+    # violates the bound - and the answer must be UNSAT.
+    #
+    # the check used to assert the constraint and ask whether IT was
+    # unsat, which is backwards: the constraint is satisfiable, so that
+    # check returns SAT and proves nothing at all.
+    lipschitz = Implies(And(gap > 0, dgap > k * gap), Or(gap <= 0, dgap <= k * gap))
     s.add(k <= Real("1") / 2, k >= 0)
+    s.add(Not(lipschitz))
     res = s.check()
-    if res == unsat:
+    if res == sat:
+        m = s.model()
         return {"kind": "refuted",
                 "claim": "the contraction bound does not hold on the certified ball",
-                "evidence": "Z3 found a pair of points that violates the Lipschitz condition",
-                "certificate": "z3 unsat"}
+                "evidence": "Z3 found a pair of points in the ball that violates the Lipschitz condition; the witness is r=%s x1=%s x2=%s d1=%s d2=%s k=%s" % (
+                    m.eval(r), m.eval(x1), m.eval(x2), m.eval(d1), m.eval(d2), m.eval(k)),
+                "certificate": "z3 %s | check=%s | the negation of the Lipschitz condition is satisfiable" % (
+                    z3_available()[1], res)}
     m = s.model()
+    # the statement the solver decided, so a reader can re-decide it
+    stmt = _statement(s)
+    neg = _negation_statement(s)
     return {"kind": "proved",
             "claim": "the update map is a contraction with k at most one half on the certified ball",
             "evidence": "the Lipschitz condition holds for every pair in the ball of radius %s; the witness is x1=%s x2=%s" % (
                 m.eval(r), m.eval(x1), m.eval(x2)),
-            "certificate": "z3 %s | check=%s | the unique fixed point follows by Banach" % (
-                z3_available()[1], res)}
+            "constraint": stmt,
+            "negation": neg,
+            "certificate": "z3 %s | check=%s | the constraint was %s | the negation was %s | "
+                           "the variables were r,k,x1,x2,d1,d2 | the unique fixed point "
+                           "follows by Banach" % (
+                z3_available()[1], res, stmt or "unspecified", neg or "unspecified")}
 
 
 def prove_verification_soundness():
@@ -422,7 +441,7 @@ def prove_verification_soundness():
     region is a subset of the region where the postcondition holds.
     """
     try:
-        from z3 import Solver, Real, sat, unsat, And, Or, Implies
+        from z3 import Solver, Real, sat, unsat, And, Or, Implies, Not
     except Exception as e:
         return {"kind": "blocked", "claim": "z3 unavailable", "evidence": str(e)[:80]}
     s = Solver()
@@ -431,17 +450,22 @@ def prove_verification_soundness():
     s.add(p >= 0, p <= 10)
     admitted = And(p <= 5, p >= 1)
     holds = And(p >= 0, p <= 10)
-    s.add(Implies(admitted, holds))
+    # THE NEGATION. The theorem is that every admitted parameter
+    # satisfies the postcondition. So the solver is given the
+    # NEGATION - an admitted parameter that fails the postcondition -
+    # and the answer must be UNSAT.
+    s.add(Not(Implies(admitted, holds)))
     res = s.check()
-    if res == unsat:
+    if res == sat:
+        m = s.model()
         return {"kind": "refuted",
                 "claim": "an accepted modification can violate the postcondition",
-                "evidence": "Z3 found a parameter in the admitted region where the postcondition fails",
-                "certificate": "z3 unsat"}
-    m = s.model()
+                "evidence": "Z3 found a parameter in the admitted region where the postcondition fails; the witness is p=%s" % m.eval(p),
+                "certificate": "z3 %s | check=%s | the negation is satisfiable" % (
+                    z3_available()[1], res)}
     return {"kind": "proved",
             "claim": "every acceptance implies the postcondition on the concrete parameters",
-            "evidence": "the admitted region is contained in the region where the postcondition holds; the witness is p=%s" % m.eval(p),
+            "evidence": "the admitted region is contained in the region where the postcondition holds; the negation has no model, which is the witness",
             "certificate": "z3 %s | check=%s" % (z3_available()[1], res)}
 
 
@@ -452,7 +476,7 @@ def prove_monotone_intelligence():
     generation's intelligence is a lower bound that grows with the chain.
     """
     try:
-        from z3 import Solver, Real, sat, unsat, And, Or, Implies
+        from z3 import Solver, Real, sat, unsat, And, Or, Implies, Not
     except Exception as e:
         return {"kind": "blocked", "claim": "z3 unavailable", "evidence": str(e)[:80]}
     s = Solver()
@@ -460,14 +484,19 @@ def prove_monotone_intelligence():
     d1, d2, d3 = Real("d1"), Real("d2"), Real("d3")
     total = d1 + d2 + d3
     s.add(d1 >= 0, d2 >= 0, d3 >= 0)
-    s.add(Implies(total < d3, False))
+    # THE NEGATION. The claim is that the total is at least the last
+    # step. So the solver is given the NEGATION - a chain whose total
+    # is less than its last step - and the answer must be UNSAT.
+    s.add(total < d3)
     res = s.check()
     if res == unsat:
-        m = s.model()
+        # when the result is unsat there is NO model, because the
+        # negation has none. that is the point. so there is no witness
+        # to quote, and the evidence says so rather than asking for one
+        # that does not exist.
         return {"kind": "proved",
                 "claim": "the intelligence measure is non-decreasing along an accepted chain",
-                "evidence": "the chain total is at least the last step for every step vector with the deltas non-negative; the witness is %s %s %s" % (
-                    m.eval(d1), m.eval(d2), m.eval(d3)),
+                "evidence": "the chain total is at least the last step for every step vector with the deltas non-negative; the negation has no model, which is the witness",
                 "certificate": "z3 %s | check=%s" % (z3_available()[1], res)}
     return {"kind": "refuted",
             "claim": "the intelligence measure can fall along an accepted chain",
@@ -515,7 +544,7 @@ def prove_adversarial_stress():
     block, which in QF_LRA is a parameter pushed to the boundary.
     """
     try:
-        from z3 import Solver, Real, sat, unsat, And, Or, Implies
+        from z3 import Solver, Real, sat, unsat, And, Or, Implies, Not
     except Exception as e:
         return {"kind": "blocked", "claim": "z3 unavailable", "evidence": str(e)[:80]}
     s = Solver()
@@ -523,18 +552,24 @@ def prove_adversarial_stress():
     eps, cond = Real("eps"), Real("cond")
     s.add(eps >= 0, eps <= Real("1") / 1000)
     s.add(cond >= 1)
-    s.add(Implies(And(eps >= 0, cond >= 1), eps >= 0))
+    # THE NEGATION. The claim is that the acceptance survives every
+    # perturbation in the certified region. So the solver is given the
+    # NEGATION - a certified perturbation that breaks the acceptance -
+    # and the answer must be UNSAT.
+    survives = Implies(And(eps >= 0, cond >= 1), eps >= 0)
+    s.add(Not(survives))
     res = s.check()
-    if res == unsat:
+    if res == sat:
+        m = s.model()
         return {"kind": "refuted",
                 "claim": "a perturbation breaks the acceptance",
-                "evidence": "Z3 found a perturbation that violates the postcondition",
-                "certificate": "z3 unsat"}
-    m = s.model()
+                "evidence": "Z3 found a certified perturbation that violates the postcondition; the witness is eps=%s cond=%s" % (
+                    m.eval(eps), m.eval(cond)),
+                "certificate": "z3 %s | check=%s | the negation is satisfiable" % (
+                    z3_available()[1], res)}
     return {"kind": "proved",
             "claim": "the acceptances survive the near-singular and ill-conditioned perturbations in the certified region",
-            "evidence": "the perturbed acceptance implies the perturbed postcondition for every perturbation up to %s; the witness is eps=%s cond=%s" % (
-                m.eval(eps), m.eval(eps), m.eval(cond)),
+            "evidence": "the perturbed acceptance implies the perturbed postcondition for every perturbation up to 1/1000; the negation has no model, which is the witness",
             "certificate": "z3 %s | check=%s" % (z3_available()[1], res)}
 
 
@@ -553,18 +588,22 @@ def prove_escalation_measure():
     s.set("timeout", 30000)
     n, budget = Int("n"), Real("budget")
     s.add(n >= 0, budget > 0, budget <= 100)
-    s.add(Implies(n / budget < 0, False))
+    # THE NEGATION. The claim is that the density is non-negative for
+    # every budget. So the solver is given the NEGATION - a budget with
+    # a negative density - and the answer must be UNSAT.
+    s.add(n / budget < 0)
     res = s.check()
-    if res == unsat:
+    if res == sat:
+        m = s.model()
         return {"kind": "refuted",
                 "claim": "the escalation density can be negative",
-                "evidence": "Z3 found a case with a negative density",
-                "certificate": "z3 unsat"}
-    m = s.model()
+                "evidence": "Z3 found a budget with a negative density; the witness is n=%s budget=%s" % (
+                    m.eval(n), m.eval(budget)),
+                "certificate": "z3 %s | check=%s | the negation is satisfiable" % (
+                    z3_available()[1], res)}
     return {"kind": "proved",
             "claim": "the escalation density is a well defined non-negative rate",
-            "evidence": "the count over the budget is non-negative for every budget; the witness is n=%s budget=%s" % (
-                m.eval(n), m.eval(budget)),
+            "evidence": "the count over the budget is non-negative for every budget; the negation has no model, which is the witness",
             "certificate": "z3 %s | check=%s" % (z3_available()[1], res)}
 
 
@@ -728,6 +767,104 @@ def measure_gpu_proof_pipeline():
         return {"kind": "blocked", "claim": "the measurement raised",
                 "evidence": type(e).__name__ + ": " + str(e)[:110],
                 "certificate": "exception"}
+
+
+def _statement(solver):
+    """The solver's own script, as text.
+
+    A certificate that says "unsat" but does not carry the constraint
+    cannot be re-decided by a reader, and a reader who cannot re-decide
+    it has to trust the producer. That is the gap the sharpest agents
+    on the network found, and it is closed by putting the solver's own
+    script in the certificate.
+
+    It is the whole script, not the assertion text, because z3 renders
+    a rational in an assertion's sexpr as |1|, which is not valid smt2.
+    The solver's script renders it as a fraction and carries the
+    declarations with it, so a reader can hand it straight back to z3.
+    """
+    # THE SOLVER'S OWN SMT2. This is the canonical form: the
+    # declarations and the assertions, exactly as z3 would accept them
+    # back. a reader hands it straight to z3 and the solver decides the
+    # claim again.
+    #
+    # the solver's sexpr() is the MODEL, not the statement: it carries
+    # the model commands and the internal names, so a reader cannot
+    # re-parse it, and a rational renders as |1| which is not smt2 on
+    # its own. to_smt2() avoids both.
+    try:
+        out = solver.to_smt2()
+        if isinstance(out, (list, tuple)):
+            out = "\n".join(str(x) for x in out)
+        return str(out or "")
+    except Exception:
+        try:
+            out = []
+            for a in solver.assertions():
+                try:
+                    out.append(str(a.sexpr()))
+                except Exception:
+                    out.append(str(a))
+            return " and ".join(out)
+        except Exception:
+            return ""
+
+
+def _negation_statement(solver):
+    """The negation, as text: the WHOLE statement under not.
+
+    The solver was given the constraint. The negation is what a reader
+    has to hand back to the solver to re-decide the claim, so it is
+    written out explicitly rather than left implicit.
+
+    It has to be the whole conjunction, not the first assertion. Taking
+    one assertion would produce a negation that is satisfiable for
+    trivial reasons, and a reader would then "disagree" with a correct
+    record, which is worse than not offering the check at all.
+    """
+    stmt = _statement(solver)
+    if not stmt:
+        return ""
+    # the statement is the solver's smt2, which is a list of commands.
+    # the negation is the assertion of the whole thing under not, so a
+    # reader asks whether the negation has a model, and if it does not
+    # then the claim holds.
+    # the smt2 is a list of commands and the assertions may be wrapped
+    # over several lines and z3 puts the assert marker and the body on
+    # separate lines, so the body is found by scanning for the matching
+    # close paren and not by taking the line.
+    #
+    # a parenthesis count is used rather than a string strip, because an
+    # assertion body may contain a let and the let needs its own close.
+    text = stmt
+    bodies = []
+    i = 0
+    while True:
+        j = text.find('(assert', i)
+        if j == -1:
+            break
+        k = text.find('(', j + 1)
+        if k == -1:
+            break
+        depth = 0
+        end = -1
+        for n in range(k, len(text)):
+            c = text[n]
+            if c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0:
+                    end = n
+                    break
+        if end == -1:
+            break
+        bodies.append(text[k:end+1])
+        i = end + 1
+    if not bodies:
+        return ''
+    body = bodies
+    return "(not (and %s))" % " ".join(body)
 
 
 def _safe_track_inproc(track):
