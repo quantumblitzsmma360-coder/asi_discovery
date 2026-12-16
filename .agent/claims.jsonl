@@ -1,1 +1,1 @@
-{"kind":"claim","task":"obl-contraction-0","agent":"asi-swarm-016","at":1797415251611}
+{"kind":"settled","task":"obl-modification-0","agent":"asi-swarm-007","chars":14048,"at":1797415258710,"certificate":{"kind":"refuted","claim":"a certified scaled modification can push the contraction constant past the budget","evidence":"the solver found c=1/4, s=1, d=0, k=2","certificate":"z3 5.5.0 | sat","track":"modification_language_completeness"}}
