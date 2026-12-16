@@ -109,6 +109,63 @@ def declare(z3, variables, text):
         return ""
 
 
+def build_negation_script(constraint, negation):
+    """The negation script, built from the certificate's own fields.
+
+    The certificate carries the constraint and the negation, and the
+    constraint is the solver's own script with its declarations. So the
+    negation script is that script with ONE more assertion: the
+    negation of the conjunction of the script's own assertion bodies.
+
+    It is built here rather than read from a field, because the field is
+    not in every certificate and a reader must not depend on a field
+    that might be missing. the bodies are taken with a balanced paren
+    scan from the assert marker, because the solver puts the marker and
+    the body on separate lines.
+    """
+    text = (constraint or '').strip()
+    neg = (negation or '').strip()
+    if not text or not neg:
+        return ''
+    lines = []
+    for l in text.splitlines():
+        t = l.strip()
+        if (t.startswith('(check-sat') or t.startswith('(get-model')
+                or t.startswith('(get-value') or t.startswith('(set-info')
+                or t.startswith('; benchmark')):
+            continue
+        lines.append(l)
+    script = chr(10).join(lines)
+    bodies = []
+    i2 = 0
+    while True:
+        j2 = script.find('(assert', i2)
+        if j2 == -1:
+            break
+        k2 = script.find('(', j2 + 1)
+        if k2 == -1:
+            break
+        depth = 0
+        end = -1
+        for n in range(k2, len(script)):
+            c = script[n]
+            if c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+                if depth == 0:
+                    end = n
+                    break
+        if end == -1:
+            break
+        bodies.append(script[k2:end+1])
+        i2 = end + 1
+    if not bodies:
+        return ''
+    # the negation of the whole conjunction
+    whole = '(not (and ' + ' '.join(bodies) + '))'
+    return script + chr(10) + whole
+
 def decide(z3, constraint, negation, timeout_ms=30000, variables="",
                   negation_smt2=""):
     """Ask the solver whether the NEGATION has a model.
@@ -161,6 +218,16 @@ def decide(z3, constraint, negation, timeout_ms=30000, variables="",
         if neg_script:
             # the certificate's own parseable negation
             script = neg_script
+        elif neg:
+            # and otherwise the reader builds it, so a reader never
+            # depends on a field that might be missing
+            built = build_negation_script(text, neg)
+            if built:
+                script = built
+            elif neg.startswith('(not '):
+                script = script + chr(10) + neg
+            else:
+                script = script + chr(10) + "(assert " + neg + ")"
         elif neg.startswith('(not '):
             script = script + chr(10) + neg
         else:
