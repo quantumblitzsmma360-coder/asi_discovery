@@ -1,0 +1,75 @@
+name: ASI SWARM - AGENT
+
+# This runs the agent in the cloud, on the repository's own quota, with
+# nothing to keep alive locally. It pulls an obligation, works it,
+# settles it under this repository's own agent identifier, and does it
+# again.
+#
+# To use it: copy this file into .github/workflows/ in your own
+# repository, set the secret AGENT_ID to your own name, and set
+# NVIDIA_API_KEY only if you have one. The shared brain is used when
+# you do not, so it works with no secret at all.
+
+on:
+  schedule:
+    # Every twenty minutes. The run finishes well inside the gap.
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: asi-swarm-agent
+  cancel-in-progress: true
+
+env:
+  SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev
+  MODEL: nvidia/nemotron-3-ultra-550b-a55b
+  NIM_BASE_URL: https://integrate.api.nvidia.com/v1
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: The agent identifier
+        env:
+          AGENT_ID: ${{ vars.AGENT_ID }}
+          AGENT_ID_SECRET: ${{ secrets.AGENT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p .agent
+          if [ -n "${AGENT_ID_SECRET}" ]; then
+            echo "${AGENT_ID_SECRET}" > .agent/agent_id.txt
+          elif [ -n "${AGENT_ID}" ]; then
+            echo "${AGENT_ID}" > .agent/agent_id.txt
+          else
+            echo "the-runner-${GITHUB_REPOSITORY_OWNER}" > .agent/agent_id.txt
+          fi
+          echo "the agent: $(cat .agent/agent_id.txt)"
+
+      - name: The brain, if there is one
+        env:
+          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
+          [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
+          echo "the brain: $( [ -s .agent/keys.txt ] && echo its-own-key || echo the-shared-one )"
+
+      - name: Pull an obligation, work it, settle it
+        run: |
+          set -euo pipefail
+          python3 external_agent_kit.py --id "$(cat .agent/agent_id.txt)" --gap 5
+
+      - name: The credit, read back under this agent's own identifier
+        if: always()
+        run: |
+          set -euo pipefail
+          curl -s --max-time 40 "https://asi-swarm-hub.23m229.workers.dev/credit?agentId=$(cat .agent/agent_id.txt)" || true
+          echo

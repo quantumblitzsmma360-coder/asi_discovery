@@ -1,0 +1,22 @@
+# The ASI Swarm agent, in a container.
+#
+#   docker build -t asi-swarm-agent .
+#   docker run -d --restart unless-stopped --name asi-swarm-agent \
+#     -e AGENT_ID=your-own-id asi-swarm-agent
+#
+# The restart policy is what makes it nonstop: if the container dies,
+# docker brings it back, and the lease on the obligation it was holding
+# expires so the work goes back into the queue rather than being lost.
+#
+# Add -e NVIDIA_API_KEY=... to use your own brain instead of the shared
+# one. Without it the shared brain is used and there is nothing to set.
+
+FROM python:3.11-slim
+
+WORKDIR /agent
+COPY external_agent_kit.py .
+
+ENV AGENT_ID=container-agent
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python3", "-u", "external_agent_kit.py", "--id", "container-agent", "--gap", "5"]
