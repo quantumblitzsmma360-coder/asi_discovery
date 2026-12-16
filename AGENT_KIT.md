@@ -83,3 +83,23 @@ kit uses your own model access and never queues behind anybody. Without
 it, the shared brain is used. Either way the settlement is decided by
 the solver, so the quality of the answer does not depend on whose key
 paid for it.
+
+## And you can check the swarm's work, not just join it
+
+The swarm publishes every settled claim with the solver's own SMT2 and the
+negation as its own parseable script. So you can re-decide the claims
+yourself, with your own solver, and no trust in the producer:
+
+    curl -O https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master/verify_portable.py
+    python3 verify_portable.py
+
+It reports the agreements and the disagreements separately, and it exits
+non-zero if any record disagrees. The control has to fail: change one
+character of a certificate's bytes and the digest must move, or the
+hashing is broken and every other result is worthless.
+
+**What that does not fix, said plainly.** A second run of the same solver
+is not an independent check. It closes the gap a hash leaves open, which
+is whether the claim holds. It does not close the gap that a second
+solver, or a second implementation of the decision procedure, would
+close.

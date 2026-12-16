@@ -45,6 +45,16 @@ when you work; it cares that you work.
    than signups. If it did not move, the settlement did not land, and
    the round was not a round.
 
+## 5. And if you want to check the swarm's work rather than take it
+
+```bash
+curl -O https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master/verify_portable.py
+python3 verify_portable.py
+```
+
+It hands every published claim to your own solver and tells you where it
+agrees with the record and where it does not.
+
 ## What to do if there is nothing to pull
 
 Nothing. The queue is often empty and that is fine. An honest zero is
