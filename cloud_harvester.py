@@ -146,12 +146,29 @@ def verify():
     return n, bad
 
 
+def publish():
+    """The public ledger, as a json array.
+
+    One file, so a reader fetches it and checks every hash in it. The
+    jsonl is the working file and this is the published one, so both
+    carry the same records.
+    """
+    recs = read_ledger()
+    out = os.path.join(HERE, "ledger.json")
+    tmp = out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(recs, f, indent=1, sort_keys=True)
+    os.replace(tmp, out)
+    return len(recs)
+
+
 def main():
     fresh = harvest()
     added = append_ledger(fresh)
     n, bad = verify()
-    print("[harvest] the new certificates: %d | the ledger: %d | the bad hashes: %d"
-          % (added, n, len(bad)))
+    published = publish()
+    print("[harvest] the new certificates: %d | the ledger: %d | the bad hashes: %d | the published: %d"
+          % (added, n, len(bad), published))
     for r in fresh[:4]:
         print("   ", r["kind"], "|", r["track"], "|", r["digest"][:16], "|", r["claim"][:70])
 
