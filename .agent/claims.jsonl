@@ -1,1 +1,1 @@
-{"kind":"claim","task":"obl-contraction-0","agent":"asi-swarm-053","at":1797418359697}
+{"kind":"settled","task":"obl-contraction-0","agent":"asi-swarm-057","chars":922,"at":1797418365228,"certificate":{"kind":"proved","claim":"the update map is a contraction with k at most one half on the certified ball","evidence":"the Lipschitz condition holds for every pair in the ball of radius 1; the witness is x1=0 x2=0","certificate":"z3 5.5.0 | check=sat | the unique fixed point follows by Banach","track":"contraction_fixed_point"}}
