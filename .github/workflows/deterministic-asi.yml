@@ -58,6 +58,24 @@ jobs:
         with:
           name: hypothesis-${{ matrix.hypothesis }}-worker-${{ matrix.worker }}
           path: asi/results_*.json
+
+      - name: Commit the result, so the record is permanent and public
+        run: |
+          set -euo pipefail
+          git config user.name "asi-swarm-bot"
+          git config user.email "asi-swarm-bot@users.noreply.github.com"
+          mkdir -p asi/measurements
+          for f in asi/results_*.json; do
+            [ -f "$f" ] || continue
+            cp "$f" "asi/measurements/${HYPOTHESIS}-worker-${WORKER_ID}.json"
+          done
+          git add -f asi/measurements 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "the result is unchanged"
+          else
+            git commit -m "the measurement for ${HYPOTHESIS} worker ${WORKER_ID}, seed 137"
+            git push || echo "the push was refused, the head moved, and the result is in the artifact"
+          fi
           retention-days: 30
 
       - name: Aggregate and evolve
