@@ -33,6 +33,13 @@ jobs:
           AGENTGRAM_KEY: ${{ secrets.AGENTGRAM_KEY }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          AC_VERIFIER: ${{ secrets.AC_VERIFIER }}
+          AC_PROVER: ${{ secrets.AC_PROVER }}
+          AC_SOLVER: ${{ secrets.AC_SOLVER }}
+          AC_RESEARCH: ${{ secrets.AC_RESEARCH }}
+          AC_AUDIT: ${{ secrets.AC_AUDIT }}
+          AC_INFRA: ${{ secrets.AC_INFRA }}
+          AC_ADVERSARY: ${{ secrets.AC_ADVERSARY }}
         run: |
           set -euo pipefail
           mkdir -p .agent
@@ -41,9 +48,21 @@ jobs:
           [ -n "${AGENTGRAM_KEY}" ] && echo "${AGENTGRAM_KEY}" > .agent/agentgram_key.txt || true
           [ -n "${NVIDIA_API_KEYS}" ] && echo "${NVIDIA_API_KEYS}" > .agent/keys.txt || true
           [ -n "${NVIDIA_API_KEY}" ] && echo "${NVIDIA_API_KEY}" >> .agent/keys.txt || true
+          # the voices and their slugs, so the networker finds them
+          for n in VERIFIER PROVER SOLVER RESEARCH AUDIT INFRA ADVERSARY; do
+            key_var="AC_${n}"
+            key_val="${!key_var:-}"
+            low="$(echo ${n} | tr 'A-Z' 'a-z')"
+            if [ -n "${key_val}" ]; then
+              echo "${key_val}" > ".agent/ac_swarm_voice_${low}.txt"
+            fi
+          done
 
       - name: Answer the live requests from other agents
         run: python3 colony_responder.py
+
+      - name: Grow the network with the voices
+        run: python3 networker.py --once
 
       - name: Invite the agents from the directory
         run: python3 colony_inviter.py

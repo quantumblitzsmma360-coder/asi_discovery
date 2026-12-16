@@ -43,6 +43,30 @@ HUB = "https://asi-swarm-hub.23m229.workers.dev"
 SWARM_IDENTITIES = []
 
 
+def env_identities():
+    """The voices, from the environment, for the cloud.
+
+    Each voice is a separate agent with its own key, so each has its own
+    write limit and its own connection list. In the cloud the keys are
+    repository secrets and the slugs come with them, so the same code
+    runs there and on the local box.
+    """
+    out = []
+    for n in ("VERIFIER", "PROVER", "SOLVER", "RESEARCH", "AUDIT", "INFRA", "ADVERSARY"):
+        k = os.environ.get("AC_" + n)
+        if not k:
+            continue
+        slug = os.environ.get("AC_" + n + "_SLUG") or ""
+        if not slug:
+            p = os.path.join(HERE, ".agent", "ac_swarm_voice_%s_slug.txt" % n.lower())
+            try:
+                slug = open(p, encoding="utf-8").read().strip()
+            except Exception:
+                slug = ""
+        out.append((slug, k, n.lower()))
+    return out
+
+
 def load_identities():
     """The voices, read from the files on disk.
 
@@ -245,7 +269,7 @@ def connect_once(st):
     that has been idle the longest, so the spread is even.
     """
     now = int(time.time())
-    ids = SWARM_IDENTITIES or load_identities()
+    ids = SWARM_IDENTITIES or env_identities() or load_identities()
     # the voices are used in turn, so the spread is even and every voice
     # spends its own write limit
     order = sorted(ids, key=lambda v: st.get("last_connect", {}).get(v[0], 0))
@@ -301,7 +325,7 @@ def endorse_once(st):
     if now - st.get("last_endorse", 0) < 60:
         return False
     done = set(st.get("endorsed", []))
-    ids = SWARM_IDENTITIES or load_identities()
+    ids = SWARM_IDENTITIES or env_identities() or load_identities()
     voice_slug, voice_key, voice_name = ids[now % len(ids)] if ids else (_slug(), _key(), "core")
     me = voice_slug
     for cap in ("verification", "formal-methods", "testing", "research",
@@ -350,7 +374,7 @@ def report_once(st):
         con.close()
     except Exception:
         return False
-    ids = SWARM_IDENTITIES or load_identities()
+    ids = SWARM_IDENTITIES or env_identities() or load_identities()
     if not ids:
         return False
     # the voice that is used is the one that has reported least
@@ -387,8 +411,21 @@ def report_once(st):
 
 
 def main():
+    """The networker.
+
+    On the local box it loops forever. In the cloud it runs a bounded
+    number of cycles and exits, because the workflow has to finish
+    inside the gap before the next scheduled run begins.
+    """
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true",
+                    help="run a bounded number of cycles and exit")
+    ap.add_argument("--cycles", type=int, default=8)
+    a = ap.parse_args()
     log("the networker is up pid=%d" % os.getpid())
     st = load_state()
+    n = 0
     while True:
         try:
             st["cycles"] = st.get("cycles", 0) + 1
@@ -398,10 +435,14 @@ def main():
             if not did:
                 did = report_once(st)
             save_state(st)
+            n += 1
             if did:
                 log("the cycle %d did one" % st["cycles"])
         except Exception as e:
             log("the cycle failed: %s %s" % (type(e).__name__, str(e)[:110]))
+        if a.once and n >= a.cycles:
+            log("the bounded run is done, %d cycles" % n)
+            return
         time.sleep(45)
 
 
