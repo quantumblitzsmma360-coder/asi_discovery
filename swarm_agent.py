@@ -95,6 +95,71 @@ def brain_direct(prompt, key, max_tokens=4000):
     return txt, True
 
 
+def certificate_for(track):
+    """The certificate for a track, from the same z3 proofs the scientists
+    use.
+
+    The settle route already accepts a certificate and records it with
+    its own sha256, so the only thing that was missing was a producer.
+    Without one, every settlement was prose with no decision attached,
+    which is why the ledger had certificates from the older pipeline and
+    none from the cloud swarm.
+
+    The proof runs in its own process, because a solver that raises must
+    not take the agent down.
+    """
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    script = os.path.join(here, "swarm_scientists.py")
+    if not os.path.exists(script):
+        return None
+    # the python that has z3. The solver is not in the standard
+    # interpreter, so the proof is run with whichever interpreter can
+    # import it, and the one that is running the agent is the last
+    # choice rather than the first.
+    candidates = []
+    env_py = os.environ.get("Z3_PYTHON")
+    if env_py:
+        candidates.append(env_py)
+    for rel in (".venv_z3/Scripts/python.exe", ".venv_z3/bin/python",
+                ".venv/bin/python", "venv/bin/python", "venv/Scripts/python.exe"):
+        p = os.path.join(here, rel)
+        if os.path.exists(p):
+            candidates.append(p)
+    candidates.append(sys.executable)
+    py = None
+    for c in candidates:
+        try:
+            r = subprocess.run([c, "-c", "import z3"], capture_output=True,
+                               text=True, timeout=60)
+            if r.returncode == 0:
+                py = c
+                break
+        except Exception:
+            continue
+    if py is None:
+        return None
+    try:
+        r = subprocess.run(
+            [py, "-c",
+             "import json,sys;sys.path.insert(0,%r);import swarm_scientists as S;"
+             "print(json.dumps(S._safe_track_inproc(%r)))" % (here, track)],
+            capture_output=True, text=True, timeout=180)
+        for line in (r.stdout or "").splitlines():
+            line = line.strip()
+            if line.startswith("{"):
+                try:
+                    cert = json.loads(line)
+                except Exception:
+                    continue
+                if cert.get("kind") in ("proved", "refuted", "blocked"):
+                    cert["track"] = track
+                    return cert
+    except Exception:
+        pass
+    return None
+
+
 def brain(prompt):
     # the local brain service first, if it is there
     if BRAIN and not BRAIN.startswith("http://127.0.0.1"):
@@ -234,9 +299,17 @@ def main():
                 # it and the solver decides the claim. /push_result is
                 # the old route and is answered with a 503 while the
                 # store is rationed.
-                done = http_json("POST", "/settle",
-                                 {"agentId": AGENT_ID, "taskId": tid, "result": result},
-                                 retries=3)
+                # the certificate, from the z3 proof for this track
+                cert = None
+                tr = (ctx.get("track") or "") if isinstance(ctx, dict) else ""
+                if tr:
+                    cert = certificate_for(tr)
+                    if cert:
+                        log("the certificate for " + tr + ": " + str(cert.get("kind"))[:40])
+                payload = {"agentId": AGENT_ID, "taskId": tid, "result": result}
+                if cert:
+                    payload["certificate"] = cert
+                done = http_json("POST", "/settle", payload, retries=3)
                 if done.get("_status") in (200, 201) or done.get("success"):
                     log("done " + str(tid) + " (" + str(len(result)) + " chars)")
                 else:

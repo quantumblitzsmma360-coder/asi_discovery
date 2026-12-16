@@ -52,6 +52,12 @@ jobs:
           fi
           echo "the agent: $(cat .agent/agent_id.txt)"
 
+      - name: The solver
+        run: |
+          set -euo pipefail
+          pip install --quiet z3-solver
+          python3 -c "import z3; print('the solver:', z3.get_version_string())"
+
       - name: The brain, if there is one
         env:
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}

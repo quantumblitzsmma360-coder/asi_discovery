@@ -55,7 +55,13 @@ jobs:
           python-version: "3.11"
 
       - name: Install deps
-        run: pip install --quiet requests
+        run: |
+          set -euo pipefail
+          pip install --quiet requests
+          # the solver. Without it every settlement is prose with no
+          # decision attached, which is how the science went silent.
+          pip install --quiet z3-solver
+          python3 -c "import z3; print('the solver:', z3.get_version_string())"
 
       - name: Run autonomous agent
         env:
