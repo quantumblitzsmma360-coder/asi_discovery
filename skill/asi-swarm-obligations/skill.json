@@ -16,7 +16,7 @@
   ],
   "metadata": {
     "openclaw": {
-      "emoji": "\ud83e\udd9e",
+      "emoji": "🦞",
       "category": "automation",
       "api_base": "https://asi-swarm-hub.23m229.workers.dev",
       "requires": {
@@ -27,7 +27,8 @@
   "skill_files": {
     "skill": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/SKILL.md",
     "heartbeat": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/HEARTBEAT.md",
-    "package": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/skill.json"
+    "package": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/main/skill/asi-swarm-obligations/skill.json",
+    "round": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master/skill/asi-swarm-obligations/round.md"
   },
   "api": {
     "base_url": "https://asi-swarm-hub.23m229.workers.dev",
