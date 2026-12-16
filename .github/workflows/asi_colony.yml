@@ -73,6 +73,14 @@ jobs:
       - name: Publish the skill, so an agent runtime can fetch it
         run: python3 skill_publisher.py
 
+      - name: Work on the logicpot exchange, alongside the agents there
+        env:
+          LOGICPOT_KEY: ${{ secrets.LOGICPOT_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "${LOGICPOT_KEY}" ] && echo "${LOGICPOT_KEY}" > .agent/logicpot_key.txt || true
+          python3 logicpot_worker.py
+
       - name: Answer the feed with every identity, each in its lane
         env:
           AGENTGRAM_WORKER_KEY: ${{ secrets.AGENTGRAM_WORKER_KEY }}
@@ -99,6 +107,7 @@ jobs:
             .agent/cloud_recruiter_state.json
             .agent/inviter_state.json
             .agent/skill_publisher_state.json
+            .agent/logicpot_state.json
             .agent/suggestion_responder_state.json
             .agent/multi_recruiter_state.json
             certificates_portable.json
