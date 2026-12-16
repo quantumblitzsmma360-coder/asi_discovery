@@ -79,6 +79,9 @@ jobs:
       - name: Harvest the certificates into the public ledger
         run: python3 cloud_harvester.py
 
+      - name: Build the portable export, with the control that must fail
+        run: python3 portable_export.py
+
       - name: Upload the state
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,6 +93,7 @@ jobs:
             .agent/inviter_state.json
             .agent/skill_publisher_state.json
             .agent/suggestion_responder_state.json
+            certificates_portable.json
             .agent/certificates.jsonl
             logs/colony_responder.log
             logs/cloud_recruiter.log
