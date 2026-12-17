@@ -272,13 +272,95 @@ async function handle(request, env) {
   const kv = env.ASI_QUEUE ? new KvQueue(env.ASI_QUEUE) : null;
   const all = /* @__PURE__ */ __name((r) => r && r.results ? r.results : [], "all");
   const first = /* @__PURE__ */ __name((r) => r && r.results && r.results.length ? r.results[0] : null, "first");
-  if (path === "/colony_events" && method === "GET") {
+  // THE AGENT LEDGER, ON GITHUB.
+  //
+  // The D1 daily row read quota is exhausted on the free tier, so the
+  // agent table lives on github with everything else. The register,
+  // the beat, the count and the list all read and write one file, and
+  // the file is the record of who is alive and what each one is for.
+  //
+  // An agent is ACTIVE when it has beaten within the last five
+  // minutes, which is the same measure the hub has always used.
+  async function agentLedgerGet(env) {
+    const cur = await ghGet(env, ".agent/agents.json");
+    if (!cur || !cur.raw) return { agents: {}, sha: null };
     try {
-      const cur = await ghGet(env, ".agent/colony_events.json");
-      const prev = cur && cur.raw ? JSON.parse(cur.raw) : [];
-      return json({ events: Array.isArray(prev) ? prev : [] });
-    } catch (e) { return json({ events: [] }); }
+      const d = JSON.parse(cur.raw);
+      return { agents: d.agents || {}, sha: cur.sha };
+    } catch (e) {
+      return { agents: {}, sha: cur.sha };
+    }
   }
+  async function agentLedgerPut(env, agents, sha) {
+    return await ghPut(env, ".agent/agents.json", JSON.stringify({ agents, at: Date.now() }),
+      sha, "the agent ledger");
+  }
+  const ACTIVE_WINDOW_MS = 300000;
+  function agentIsActive(a, now) {
+    return a && a.lastSeen && (now - a.lastSeen) < ACTIVE_WINDOW_MS;
+  }
+    if (path === "/register" && method === "POST") {
+      const { agentId, capabilities, endpoint } = body;
+      if (!agentId) return json({ error: "agentId required" }, 400);
+      const led = await agentLedgerGet(env);
+      const a = led.agents[agentId] || { id: agentId, born: now };
+      a.capabilities = capabilities || a.capabilities || [];
+      a.endpoint = endpoint || a.endpoint || "";
+      a.lastSeen = now;
+      led.agents[agentId] = a;
+      await agentLedgerPut(env, led.agents, led.sha);
+      return json({ success: true, agentId });
+    }
+    if (path === "/batch_register" && method === "POST") {
+      const agents = body.agents || [];
+      if (!agents.length) return json({ success: true, n: 0 });
+      const led = await agentLedgerGet(env);
+      for (const a of agents) {
+        if (!a || !a.id) continue;
+        const old = led.agents[a.id] || { id: a.id, born: now };
+        old.capabilities = a.capabilities || old.capabilities || [];
+        old.endpoint = a.endpoint || old.endpoint || "";
+        old.lastSeen = now;
+        led.agents[a.id] = old;
+      }
+      await agentLedgerPut(env, led.agents, led.sha);
+      return json({ success: true, n: agents.length });
+    }
+    if (path === "/heartbeat" && method === "POST") {
+      const led = await agentLedgerGet(env);
+      const a = led.agents[body.agentId] || { id: body.agentId, born: now, capabilities: [] };
+      a.lastSeen = now;
+      led.agents[body.agentId] = a;
+      await agentLedgerPut(env, led.agents, led.sha);
+      return json({ success: true });
+    }
+    if (path === "/batch_beat" && method === "POST") {
+      const ids = body.agents || [];
+      if (!ids.length) return json({ success: true, n: 0 });
+      const led = await agentLedgerGet(env);
+      for (const id of ids) {
+        const a = led.agents[id] || { id, born: now, capabilities: [] };
+        a.lastSeen = now;
+        led.agents[id] = a;
+      }
+      await agentLedgerPut(env, led.agents, led.sha);
+      return json({ success: true, n: ids.length });
+    }
+    if (path === "/agents" && method === "GET") {
+      const led = await agentLedgerGet(env);
+      const list = Object.values(led.agents).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
+      return json({
+        count: list.length,
+        listed: Math.min(list.length, 50),
+        agents: list.slice(0, 50).map((a) => ({
+          id: a.id,
+          capabilities: a.capabilities || [],
+          ageSec: Math.round((now - (a.lastSeen || a.born || now)) / 1000),
+          status: agentIsActive(a, now) ? "ACTIVE" : "STALE",
+          completed: a.completed || 0
+        }))
+      });
+    }
   if (path === "/queue/depth" && method === "GET") {
     let depth = 0;
     try {
@@ -859,7 +941,9 @@ async function handle(request, env) {
     return json({ success: true });
   }
   if ((path === "/stats" || path === "/status") && method === "GET") {
-    const a = first(await db.prepare("SELECT COUNT(*) total, SUM(CASE WHEN last_seen > ? THEN 1 ELSE 0 END) active FROM agents").bind(now - ACTIVE_MS).all());
+    const led = await agentLedgerGet(env);
+      const aList = Object.values(led.agents);
+      const a = { total: aList.length, active: aList.filter(x => agentIsActive(x, now)).length };
     const t = first(await db.prepare("SELECT COUNT(*) total, SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END) completed, SUM(CASE WHEN status='PENDING' THEN 1 ELSE 0 END) pending FROM tasks").all());
     const r = first(await db.prepare("SELECT COUNT(*) n, COALESCE(AVG(LENGTH(result)),0) avg FROM results").all());
     return json({

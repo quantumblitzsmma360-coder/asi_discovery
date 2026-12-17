@@ -1,0 +1,34 @@
+name: ASI SWARM - HOLD THE HUNDRED ACTIVE
+
+on:
+  schedule:
+    # EVERY THREE MINUTES. the hub counts an agent active when it has
+    # beaten within the last five minutes, so a twenty minute schedule
+    # would let every one of them go stale between runs. three minutes
+    # gives two beats of margin.
+    - "*/3 * * * *"
+  workflow_dispatch:
+
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Register the hundred and beat
+        run: |
+          set -euo pipefail
+          python3 activator.py
+
+      - name: Read the count back
+        run: |
+          set -euo pipefail
+          curl -s --max-time 40 https://asi-swarm-hub.23m229.workers.dev/stats | tee stats.json
+          python3 -c "import json; d=json.load(open('stats.json')); print('the agents:', d.get('totalAgents'), '| the active:', d.get('activeAgents')); raise SystemExit(0 if (d.get('activeAgents') or 0) >= 100 else 1)"
