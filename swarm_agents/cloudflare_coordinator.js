@@ -308,7 +308,7 @@ async function handle(request, env) {
       const g = groups[lane];
       if (!g || !g.ids || !g.ids.length) return false;
       const path = lanePath(lane);
-      const cur = await ghGet(env, path);
+      let cur = await ghGet(env, path);
       const old = { lane, agents: {}, capabilities: [] };
       if (cur && cur.raw) {
         try {
@@ -325,13 +325,35 @@ async function handle(request, env) {
           capabilities: g.capabilities || (agents[id] && agents[id].capabilities) || [] };
       }
       const rec = { lane, agents, capabilities: g.capabilities || old.capabilities || [] };
-      const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
-        "the lane beat: " + lane);
-      return !!ok;
+      // A LANE WRITE COLLIDES WHEN ANOTHER WRITER TOUCHED THE SAME LANE
+      // BETWEEN THE READ AND THE PUT. The cloud activator and the local one
+      // both beat the same ten lanes, so the loser used to get a sha
+      // mismatch and the write was DROPPED. That is why the activator
+      // reported "written: 2" out of ten lanes and the count kept falling.
+      //
+      // A sha conflict is a race, not a failure. Re-read the lane and write
+      // again, merging the other writer's agents in rather than dropping them.
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
+          "the lane beat: " + lane);
+        if (ok) return true;
+        const fresh = await ghGet(env, path);
+        if (!fresh || !fresh.raw) return false;
+        try {
+          const d2 = JSON.parse(fresh.raw);
+          const a2 = d2.agents || {};
+          for (const id of Object.keys(a2)) if (!agents[id]) agents[id] = a2[id];
+          rec.agents = agents;
+        } catch (err2) {
+        }
+        cur = fresh;
+      }
+      return false;
     }));
     for (const ok of results) if (ok) n++;
     return n;
-  }  // THE LEDGER CACHE.
+  }
+  // THE LEDGER CACHE.
   //
   // WITHOUT IT, /stats, /status and /agents EACH FETCHED THE LANE DIRECTORY
   // FROM GITHUB AND THEN FETCHED EVERY LANE FILE, SEQUENTIALLY. With ten
