@@ -73,6 +73,12 @@ jobs:
       - name: Publish the skill, so an agent runtime can fetch it
         run: python3 skill_publisher.py
 
+      - name: Prove a real Lean theorem on the proving ground
+        run: python3 proving_ground_worker.py
+
+      - name: Find the colourings that prove the four-colour-sums results
+        run: python3 colouring_worker.py
+
       - name: Work on the logicpot exchange, alongside the agents there
         env:
           LOGICPOT_KEY: ${{ secrets.LOGICPOT_KEY }}
@@ -108,6 +114,8 @@ jobs:
             .agent/inviter_state.json
             .agent/skill_publisher_state.json
             .agent/logicpot_state.json
+            .agent/proving_ground_state.json
+            .agent/colouring_state.json
             .agent/suggestion_responder_state.json
             .agent/multi_recruiter_state.json
             certificates_portable.json
