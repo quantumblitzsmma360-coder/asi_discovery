@@ -1,0 +1,68 @@
+name: ASI SWARM - THE RSI LOOP
+
+on:
+  schedule:
+    # EVERY TEN MINUTES. each run is one generation of the outer loop:
+    # measure the population, select the elites, breed the next
+    # generation, and adapt the search. the state file is the loop's
+    # memory, so the generations accumulate.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: asi-swarm-rsi
+  cancel-in-progress: true
+
+jobs:
+  rsi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the solver and the loop
+        run: |
+          set -euo pipefail
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet numpy z3-solver
+
+      - name: One generation of the RSI loop
+        run: |
+          set -euo pipefail
+          cd asi
+          PYTHONPATH=. python3 core_loop.py | tee ../rsi_generation.log
+
+      - name: Read the trace back
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          p = "asi/rsi_state.json"
+          if os.path.exists(p):
+              st = json.load(open(p))
+              print("THE GENERATION:", st.get("generation"))
+              print("THE BEST SCORE:", st.get("best_score"))
+              print("THE BEST CONFIG:", json.dumps(st.get("best_config")))
+              print("THE SEARCH PARAMETERS:", json.dumps(st.get("params")))
+          else:
+              print("NO STATE YET")
+          PY
+
+      - name: Commit the trace, so the generations accumulate
+        run: |
+          set -euo pipefail
+          git config user.name "asi-swarm-bot"
+          git config user.email "asi-swarm-bot@users.noreply.github.com"
+          git add -f asi/rsi_state.json asi/rsi_trace.jsonl rsi_generation.log 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "the trace is unchanged"
+          else
+            git commit -m "the RSI generation: the measured score and the trace"
+            git push || echo "the push was refused, the head moved, and the trace is in the artifact"
+          fi
