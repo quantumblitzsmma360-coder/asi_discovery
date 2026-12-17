@@ -6,7 +6,7 @@ on:
     # beaten within the last five minutes, so a twenty minute schedule
     # would let every one of them go stale between runs. three minutes
     # gives two beats of margin.
-    - "*/3 * * * *"
+    - '*/3 * * * *'
   workflow_dispatch:
 
 jobs:
