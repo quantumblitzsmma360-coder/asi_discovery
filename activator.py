@@ -111,11 +111,12 @@ def main():
 
     # 1. REGISTER, every one of them, with its lane.
     s, d = post("/batch_register", {"agents": [{"id": a["id"], "capabilities": a["capabilities"],
-                                                "endpoint": a["endpoint"]} for a in ids]})
+                                                "endpoint": a["endpoint"], "lane": a["lane"]}
+                                               for a in ids]})
     log("the register -> %s %s" % (s, json.dumps(d)[:100]))
 
     # 2. BEAT, every one of them. this is what makes them active.
-    s2, d2 = post("/batch_beat", {"agents": names})
+    s2, d2 = post("/batch_beat", {"agents": ids})
     log("the beat -> %s %s" % (s2, json.dumps(d2)[:100]))
 
     # 3. THE COUNT, read back from the hub's own measure.
