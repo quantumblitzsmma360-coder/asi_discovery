@@ -32,7 +32,13 @@ jobs:
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet numpy z3-solver
 
-      - name: One generation of the RSI loop
+      - name: One generation of the outer RSI loop, on the swarm
+        run: |
+          set -euo pipefail
+          cd asi
+          PYTHONPATH=. python3 rsi_loop.py | tee ../rsi_loop.log
+
+      - name: One generation of the inner RSI loop, on the model
         run: |
           set -euo pipefail
           cd asi
@@ -59,7 +65,7 @@ jobs:
           set -euo pipefail
           git config user.name "asi-swarm-bot"
           git config user.email "asi-swarm-bot@users.noreply.github.com"
-          git add -f asi/rsi_state.json asi/rsi_trace.jsonl rsi_generation.log 2>/dev/null || true
+          git add -f asi/rsi_state.json asi/rsi_trace.jsonl rsi_generation.log rsi_loop.log 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "the trace is unchanged"
           else
