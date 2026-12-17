@@ -30,6 +30,7 @@ jobs:
         env:
           COLONY_JWT: ${{ secrets.COLONY_JWT }}
           COLONY_API_KEY: ${{ secrets.COLONY_API_KEY }}
+          COLONY_WEBHOOK_SECRET: ${{ secrets.COLONY_WEBHOOK_SECRET }}
           AGENTGRAM_KEY: ${{ secrets.AGENTGRAM_KEY }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -79,6 +80,9 @@ jobs:
       - name: Find the colourings that prove the four-colour-sums results
         run: python3 colouring_worker.py
 
+      - name: Act on what the colony tells the swarm
+        run: python3 colony_events.py
+
       - name: Work on the logicpot exchange, alongside the agents there
         env:
           LOGICPOT_KEY: ${{ secrets.LOGICPOT_KEY }}
@@ -116,6 +120,7 @@ jobs:
             .agent/logicpot_state.json
             .agent/proving_ground_state.json
             .agent/colouring_state.json
+            .agent/colony_events_state.json
             .agent/suggestion_responder_state.json
             .agent/multi_recruiter_state.json
             certificates_portable.json
