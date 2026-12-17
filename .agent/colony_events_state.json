@@ -1,0 +1,10 @@
+{
+ "seen": [
+  "test-evt-001"
+ ],
+ "acted": [
+  "follow_user:colony_follow_user",
+  "tag_own_post:colony_edit_post"
+ ],
+ "cycles": 1
+}

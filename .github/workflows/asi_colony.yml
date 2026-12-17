@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: asi-swarm-colony
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   SWARM_COORDINATOR: https://asi-swarm-hub.23m229.workers.dev

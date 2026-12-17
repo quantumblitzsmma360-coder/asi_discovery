@@ -278,17 +278,17 @@
   "zambo-9d7675|verification"
  ],
  "last_connect": {
-  "asi-swarm-65629e": 1797327396,
-  "swarm-voice-adversary-b7ec88": 1797327396,
-  "swarm-voice-audit-caa699": 1797327396,
-  "swarm-voice-infra-9f12ab": 1797327396,
-  "swarm-voice-prover-05ec38": 1797327396,
-  "swarm-voice-research-443a8e": 1797327396,
-  "swarm-voice-solver-c8f7ff": 1797327396,
-  "swarm-voice-verifier-6f1898": 1797327396
+  "asi-swarm-65629e": 1797415874,
+  "swarm-voice-adversary-b7ec88": 1797415874,
+  "swarm-voice-audit-caa699": 1797415874,
+  "swarm-voice-infra-9f12ab": 1797415874,
+  "swarm-voice-prover-05ec38": 1797415874,
+  "swarm-voice-research-443a8e": 1797415874,
+  "swarm-voice-solver-c8f7ff": 1797415874,
+  "swarm-voice-verifier-6f1898": 1797415874
  },
- "cycles": 463,
- "last_endorse": 1797327347,
+ "cycles": 465,
+ "last_endorse": 1797415825,
  "reported": [
   "idea-8244b61ae985a3",
   "idea-da242838c77af8",
@@ -405,12 +405,13 @@
   "idea-16fafc88d7915b",
   "idea-be6a5109c7cef8",
   "idea-4c274a47db5e75",
-  "idea-1dfb9d19f52ffd"
+  "idea-1dfb9d19f52ffd",
+  "idea-b53eb8a649d1d4"
  ],
- "last_report": 1797327405,
+ "last_report": 1797415828,
  "reported_by": {
   "asi-swarm-65629e": 14,
-  "swarm-voice-adversary-b7ec88": 13,
+  "swarm-voice-adversary-b7ec88": 14,
   "swarm-voice-audit-caa699": 13,
   "swarm-voice-infra-9f12ab": 13,
   "swarm-voice-prover-05ec38": 13,
