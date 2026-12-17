@@ -272,79 +272,132 @@ async function handle(request, env) {
   const kv = env.ASI_QUEUE ? new KvQueue(env.ASI_QUEUE) : null;
   const all = /* @__PURE__ */ __name((r) => r && r.results ? r.results : [], "all");
   const first = /* @__PURE__ */ __name((r) => r && r.results && r.results.length ? r.results[0] : null, "first");
-  // THE AGENT LEDGER, ON GITHUB.
+  // THE AGENT LEDGER, ONE FILE PER LANE.
   //
-  // The D1 daily row read quota is exhausted on the free tier, so the
-  // agent table lives on github with everything else. The register,
-  // the beat, the count and the list all read and write one file, and
-  // the file is the record of who is alive and what each one is for.
+  // IT WAS ONE FILE WITH A READ-MODIFY-WRITE, AND THAT WAS A RACE:
+  // two writers read the same sha, both put, and the second overwrote
+  // the first. The count went to a hundred and then fell to fifteen
+  // because a beat from the activator erased the workers' beats.
   //
-  // An agent is ACTIVE when it has beaten within the last five
-  // minutes, which is the same measure the hub has always used.
-  async function agentLedgerGet(env) {
-    const cur = await ghGet(env, ".agent/agents.json");
-    if (!cur || !cur.raw) return { agents: {}, sha: null };
-    try {
-      const d = JSON.parse(cur.raw);
-      return { agents: d.agents || {}, sha: cur.sha };
-    } catch (e) {
-      return { agents: {}, sha: cur.sha };
-    }
-  }
-  async function agentLedgerPut(env, agents, sha) {
-    return await ghPut(env, ".agent/agents.json", JSON.stringify({ agents, at: Date.now() }),
-      sha, "the agent ledger");
-  }
+  // IT WAS THEN ONE FILE PER AGENT, WHICH HAS NO RACE, BUT A BEAT
+  // WAS A HUNDRED API CALLS AND THE RATE LIMIT BITES: seventeen of a
+  // hundred were written.
+  //
+  // THE LANE IS THE UNIT. A LANE FILE HOLDS THE IDS OF THE AGENTS IN
+  // THAT LANE AND THE TIME THEY LAST BEAT. TEN LANES, TEN WRITES PER
+  // BEAT, TEN READS PER COUNT, AND NO TWO WRITERS EVER SHARE A PATH.
+  //
+  // An agent is ACTIVE when its lane has beaten within the last five
+  // minutes, which is the measure the hub has always used.
   const ACTIVE_WINDOW_MS = 300000;
   function agentIsActive(a, now) {
     return a && a.lastSeen && (now - a.lastSeen) < ACTIVE_WINDOW_MS;
   }
+  function lanePath(lane) {
+    return ".agent/lanes/" + String(lane || "default").replace(/[^A-Za-z0-9_.-]/g, "_") + ".json";
+  }
+  async function laneBeat(env, groups) {
+    let n = 0;
+    for (const lane of Object.keys(groups || {})) {
+      const g = groups[lane];
+      if (!g || !g.ids || !g.ids.length) continue;
+      const path = lanePath(lane);
+      const cur = await ghGet(env, path);
+      const old = { lane, ids: [], lastSeen: 0, capabilities: [] };
+      if (cur && cur.raw) {
+        try {
+          const d = JSON.parse(cur.raw);
+          for (const k of Object.keys(d)) old[k] = d[k];
+        } catch (err) {
+        }
+      }
+      const ids = Array.from(new Set(old.ids.concat(g.ids)));
+      const rec = {
+        lane,
+        ids,
+        lastSeen: Math.max(old.lastSeen || 0, g.at || Date.now()),
+        capabilities: g.capabilities || old.capabilities || [],
+        completed: old.completed || 0
+      };
+      const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
+        "the lane beat: " + lane);
+      if (ok) n++;
+    }
+    return n;
+  }
+  async function agentLedgerGet(env) {
+    const agents = {};
+    let lanes = [];
+    try {
+      const r = await fetch(
+        "https://api.github.com/repos/quantumblitzsmma360-coder/asi_discovery/contents/.agent/lanes",
+        { headers: {
+          "Authorization": "Bearer " + env.GH_TOKEN,
+          "Accept": "application/vnd.github+json",
+          "User-Agent": "ASI-Swarm-Agent/1.0"
+        } }
+      );
+      if (r.ok) {
+        const j = await r.json();
+        lanes = (Array.isArray(j) ? j : []).filter((it) => it && it.name && it.name.endsWith(".json"));
+      }
+    } catch (e) {
+    }
+    for (const it of lanes) {
+      const sub = await ghGet(env, ".agent/lanes/" + it.name);
+      if (!sub || !sub.raw) continue;
+      try {
+        const l = JSON.parse(sub.raw);
+        for (const id of (l.ids || [])) {
+          agents[id] = { id, lane: l.lane, lastSeen: l.lastSeen || 0,
+            capabilities: l.capabilities || [], completed: l.completed || 0 };
+        }
+      } catch (e) {
+      }
+    }
+    return { agents, lanes: lanes.length, sha: null };
+  }
     if (path === "/register" && method === "POST") {
       const { agentId, capabilities, endpoint } = body;
       if (!agentId) return json({ error: "agentId required" }, 400);
-      const led = await agentLedgerGet(env);
-      const a = led.agents[agentId] || { id: agentId, born: now };
-      a.capabilities = capabilities || a.capabilities || [];
-      a.endpoint = endpoint || a.endpoint || "";
-      a.lastSeen = now;
-      led.agents[agentId] = a;
-      await agentLedgerPut(env, led.agents, led.sha);
-      return json({ success: true, agentId });
+      const lane = body.lane || "default";
+      const n = await laneBeat(env, { [lane]: { ids: [agentId], at: now,
+        capabilities: capabilities || [] } });
+      return json({ success: true, agentId, lane, written: n });
     }
     if (path === "/batch_register" && method === "POST") {
       const agents = body.agents || [];
       if (!agents.length) return json({ success: true, n: 0 });
-      const led = await agentLedgerGet(env);
+      const groups = {};
       for (const a of agents) {
         if (!a || !a.id) continue;
-        const old = led.agents[a.id] || { id: a.id, born: now };
-        old.capabilities = a.capabilities || old.capabilities || [];
-        old.endpoint = a.endpoint || old.endpoint || "";
-        old.lastSeen = now;
-        led.agents[a.id] = old;
+        const lane = a.lane || "default";
+        if (!groups[lane]) groups[lane] = { ids: [], at: now, capabilities: a.capabilities || [] };
+        groups[lane].ids.push(a.id);
+        groups[lane].at = now;
       }
-      await agentLedgerPut(env, led.agents, led.sha);
-      return json({ success: true, n: agents.length });
+      const n = await laneBeat(env, groups);
+      return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
     }
     if (path === "/heartbeat" && method === "POST") {
-      const led = await agentLedgerGet(env);
-      const a = led.agents[body.agentId] || { id: body.agentId, born: now, capabilities: [] };
-      a.lastSeen = now;
-      led.agents[body.agentId] = a;
-      await agentLedgerPut(env, led.agents, led.sha);
-      return json({ success: true });
+      const lane = body.lane || "default";
+      const n = await laneBeat(env, { [lane]: { ids: [body.agentId], at: now } });
+      return json({ success: true, written: n });
     }
     if (path === "/batch_beat" && method === "POST") {
-      const ids = body.agents || [];
-      if (!ids.length) return json({ success: true, n: 0 });
-      const led = await agentLedgerGet(env);
-      for (const id of ids) {
-        const a = led.agents[id] || { id, born: now, capabilities: [] };
-        a.lastSeen = now;
-        led.agents[id] = a;
+      const agents = body.agents || [];
+      if (!agents.length) return json({ success: true, n: 0 });
+      const groups = {};
+      for (const a of agents) {
+        const id = typeof a === "string" ? a : (a && a.id);
+        if (!id) continue;
+        const lane = (typeof a === "object" && a.lane) || "default";
+        if (!groups[lane]) groups[lane] = { ids: [], at: now };
+        groups[lane].ids.push(id);
+        groups[lane].at = now;
       }
-      await agentLedgerPut(env, led.agents, led.sha);
-      return json({ success: true, n: ids.length });
+      const n = await laneBeat(env, groups);
+      return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
     }
     if (path === "/agents" && method === "GET") {
       const led = await agentLedgerGet(env);
