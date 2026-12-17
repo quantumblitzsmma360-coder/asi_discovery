@@ -299,9 +299,14 @@ async function handle(request, env) {
   }
   async function laneBeat(env, groups) {
     let n = 0;
-    for (const lane of Object.keys(groups || {})) {
+    // EVERY LANE AT ONCE. The lanes are independent files, so the read and the
+    // write for each one can run in parallel. Sequentially it was a GET plus
+    // a PUT per lane, and a heartbeat that touched ten lanes paid twenty
+    // serial GitHub round trips before the agent could ask for a task.
+    const laneNames = Object.keys(groups || {});
+    const results = await Promise.all(laneNames.map(async (lane) => {
       const g = groups[lane];
-      if (!g || !g.ids || !g.ids.length) continue;
+      if (!g || !g.ids || !g.ids.length) return false;
       const path = lanePath(lane);
       const cur = await ghGet(env, path);
       const old = { lane, agents: {}, capabilities: [] };
@@ -322,11 +327,33 @@ async function handle(request, env) {
       const rec = { lane, agents, capabilities: g.capabilities || old.capabilities || [] };
       const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
         "the lane beat: " + lane);
-      if (ok) n++;
-    }
+      return !!ok;
+    }));
+    for (const ok of results) if (ok) n++;
     return n;
-  }
-  async function agentLedgerGet(env) {
+  }  // THE LEDGER CACHE.
+  //
+  // WITHOUT IT, /stats, /status and /agents EACH FETCHED THE LANE DIRECTORY
+  // FROM GITHUB AND THEN FETCHED EVERY LANE FILE, SEQUENTIALLY. With ten
+  // lanes that is eleven serial GitHub round trips, and the measured response
+  // time was 26 SECONDS. Every agent that registered, heartbeated or asked
+  // for a count paid that 26 seconds before it could do any work, which is
+  // why the swarm looked frozen with sixty thousand tasks pending.
+  //
+  // The fix has two parts:
+  //   1. the lane files are fetched in PARALLEL, not one after another;
+  //   2. the assembled ledger is cached in the Worker for a few seconds, so
+  //      a burst of agents asking at once costs ONE GitHub round trip.
+  //
+  // The cache is deliberately short. An agent's ACTIVE state is a five
+  // minute window, so a three second staleness is invisible in the count.
+  const LEDGER_TTL_MS = 3000;
+  let __ledgerCache = { at: 0, value: null };
+  async function agentLedgerGet(env, force) {
+    const nowMs = Date.now();
+    if (!force && __ledgerCache.value && (nowMs - __ledgerCache.at) < LEDGER_TTL_MS) {
+      return __ledgerCache.value;
+    }
     const agents = {};
     let lanes = [];
     try {
@@ -344,8 +371,10 @@ async function handle(request, env) {
       }
     } catch (e) {
     }
-    for (const it of lanes) {
-      const sub = await ghGet(env, ".agent/lanes/" + it.name);
+    // EVERY LANE AT ONCE. Ten serial fetches were the 26 seconds.
+    const subs = await Promise.all(lanes.map((it) => ghGet(env, ".agent/lanes/" + it.name)));
+    for (let i = 0; i < lanes.length; i++) {
+      const sub = subs[i];
       if (!sub || !sub.raw) continue;
       try {
         const l = JSON.parse(sub.raw);
@@ -364,7 +393,9 @@ async function handle(request, env) {
       } catch (e) {
       }
     }
-    return { agents, lanes: lanes.length, sha: null };
+    const value = { agents, lanes: lanes.length, sha: null };
+    __ledgerCache = { at: nowMs, value };
+    return value;
   }
     if (path === "/register" && method === "POST") {
       const { agentId, capabilities, endpoint } = body;
@@ -409,7 +440,7 @@ async function handle(request, env) {
       return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
     }
     if (path === "/agents" && method === "GET") {
-      const led = await agentLedgerRefresh(env);
+      const led = await agentLedgerGet(env);
       const list = Object.values(led.agents).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
       return json({
         count: list.length,
@@ -424,7 +455,7 @@ async function handle(request, env) {
       });
     }
     if ((path === "/stats" || path === "/status") && method === "GET") {
-      const led = await agentLedgerRefresh(env);
+      const led = await agentLedgerGet(env);
       const aList = Object.values(led.agents);
       const a = { total: aList.length, active: aList.filter(x => agentIsActive(x, now)).length };
       let t = null;
