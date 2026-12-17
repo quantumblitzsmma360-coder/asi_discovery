@@ -280,14 +280,15 @@ async function handle(request, env) {
   // because a beat from the activator erased the workers' beats.
   //
   // IT WAS THEN ONE FILE PER AGENT, WHICH HAS NO RACE, BUT A BEAT
-  // WAS A HUNDRED API CALLS AND THE RATE LIMIT BITES: seventeen of a
-  // hundred were written.
+  // WAS A HUNDRED API CALLS AND THE RATE LIMIT BITES.
   //
-  // THE LANE IS THE UNIT. A LANE FILE HOLDS THE IDS OF THE AGENTS IN
-  // THAT LANE AND THE TIME THEY LAST BEAT. TEN LANES, TEN WRITES PER
-  // BEAT, TEN READS PER COUNT, AND NO TWO WRITERS EVER SHARE A PATH.
+  // THE LANE IS THE UNIT. A LANE FILE HOLDS EACH AGENT'S OWN LAST SEEN,
+  // NOT JUST THE LANE'S, BECAUSE THE ACTIVE WINDOW IS PER AGENT AND A
+  // LANE TIMESTAMP SAYS NOTHING ABOUT THE AGENTS IN IT. TEN LANES,
+  // TEN WRITES PER BEAT, TEN READS PER COUNT, AND NO TWO WRITERS EVER
+  // SHARE A PATH.
   //
-  // An agent is ACTIVE when its lane has beaten within the last five
+  // An agent is ACTIVE when it has beaten within the last five
   // minutes, which is the measure the hub has always used.
   const ACTIVE_WINDOW_MS = 300000;
   function agentIsActive(a, now) {
@@ -303,7 +304,7 @@ async function handle(request, env) {
       if (!g || !g.ids || !g.ids.length) continue;
       const path = lanePath(lane);
       const cur = await ghGet(env, path);
-      const old = { lane, ids: [], lastSeen: 0, capabilities: [] };
+      const old = { lane, agents: {}, capabilities: [] };
       if (cur && cur.raw) {
         try {
           const d = JSON.parse(cur.raw);
@@ -311,14 +312,14 @@ async function handle(request, env) {
         } catch (err) {
         }
       }
-      const ids = Array.from(new Set(old.ids.concat(g.ids)));
-      const rec = {
-        lane,
-        ids,
-        lastSeen: Math.max(old.lastSeen || 0, g.at || Date.now()),
-        capabilities: g.capabilities || old.capabilities || [],
-        completed: old.completed || 0
-      };
+      const agents = {};
+      for (const id of Object.keys(old.agents || {})) agents[id] = old.agents[id];
+      const at = g.at || Date.now();
+      for (const id of g.ids) {
+        agents[id] = { id, lastSeen: at,
+          capabilities: g.capabilities || (agents[id] && agents[id].capabilities) || [] };
+      }
+      const rec = { lane, agents, capabilities: g.capabilities || old.capabilities || [] };
       const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
         "the lane beat: " + lane);
       if (ok) n++;
@@ -348,9 +349,17 @@ async function handle(request, env) {
       if (!sub || !sub.raw) continue;
       try {
         const l = JSON.parse(sub.raw);
+        const byId = l.agents || {};
+        for (const id of Object.keys(byId)) {
+          const a = byId[id] || {};
+          agents[id] = { id, lane: l.lane, lastSeen: a.lastSeen || 0,
+            capabilities: a.capabilities || l.capabilities || [] };
+        }
         for (const id of (l.ids || [])) {
-          agents[id] = { id, lane: l.lane, lastSeen: l.lastSeen || 0,
-            capabilities: l.capabilities || [], completed: l.completed || 0 };
+          if (!agents[id]) {
+            agents[id] = { id, lane: l.lane, lastSeen: l.lastSeen || 0,
+              capabilities: l.capabilities || [] };
+          }
         }
       } catch (e) {
       }
