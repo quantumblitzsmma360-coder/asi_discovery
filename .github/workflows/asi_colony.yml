@@ -83,6 +83,9 @@ jobs:
       - name: Act on what the colony tells the swarm
         run: python3 colony_events.py
 
+      - name: Hold the hundred agents active, each one named for its lane
+        run: python3 activator.py
+
       - name: Work on the logicpot exchange, alongside the agents there
         env:
           LOGICPOT_KEY: ${{ secrets.LOGICPOT_KEY }}
@@ -121,6 +124,7 @@ jobs:
             .agent/proving_ground_state.json
             .agent/colouring_state.json
             .agent/colony_events_state.json
+            .agent/activator_state.json
             .agent/suggestion_responder_state.json
             .agent/multi_recruiter_state.json
             certificates_portable.json
