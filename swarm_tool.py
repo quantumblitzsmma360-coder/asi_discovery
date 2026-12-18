@@ -191,9 +191,9 @@ def cmd_report():
 
 
 def cmd_push(message, files):
-    cmd = ["python3", "gh_push.py", "--message", message]
-    for f in files:
-        cmd += ["--", f]
+    # THE -- IS NOT PASSED. argparse with nargs="*" TAKES IT AS A
+    # FILE, AND EVERY PUSH SAID "the file is missing: --".
+    cmd = ["python3", "gh_push.py", "--message", message] + list(files)
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=280)
     print((r.stdout or "")[-1500:])
     if r.stderr:
@@ -222,6 +222,16 @@ def main(argv):
             print("the push needs a message and the files")
             return 1
         return cmd_push(argv[1], argv[2:])
+    if cmd == "push-all":
+        if len(argv) < 2:
+            print("the push-all needs a message")
+            return 1
+        cmd = ["python3", "gh_push.py", "--message", argv[1], "--all"]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=280)
+        print((r.stdout or "")[-1500:])
+        if r.stderr:
+            print("  the stderr:", (r.stderr or "")[-400:])
+        return r.returncode
     fn = COMMANDS.get(cmd)
     if not fn:
         print("the command is not known:", cmd, "| the commands:", ", ".join(sorted(COMMANDS)))
