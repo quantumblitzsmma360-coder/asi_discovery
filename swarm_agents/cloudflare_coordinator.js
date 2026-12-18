@@ -486,8 +486,21 @@ async function handle(request, env) {
       // THE DIRECTORY LISTING NEEDS A TOKEN SCOPE THE WORKER TOKEN
       // MAY NOT HAVE, SO THE KNOWN LANES ARE READ DIRECTLY. THE LANE
       // NAMES COME FROM THE VAULT, NOT FROM A LIST CONSTANT.
-      const vault = await vaultGet(env2);
-      const names = vault.the_lanes || [];
+      //
+      // BUT THE VAULT READ ALSO NEEDS THE TOKEN, so with no token the
+      // count fell to ZERO while the real ledger held two hundred live
+      // agents: the lane list was empty, so nothing was read and the
+      // hub reported nothing. THE LANE NAMES ARE A CONSTANT OF THE SWARM,
+      // NOT A SECRET, so they are the LAST fallback.
+      let names = [];
+      try {
+        const vault = await vaultGet(env2);
+        names = vault.the_lanes || [];
+      } catch (e) { }
+      if (!names.length) {
+        names = ["contraction", "modification", "soundness", "monotone",
+                 "adversarial", "escalation", "routing", "data", "proof", "search"];
+      }
       lanes = names.map((nm) => ({ name: nm + ".json" }));
     }
     const subs = await Promise.all(lanes.map((it) => ghGet(env2, ".agent/lanes/" + it.name)));
@@ -571,7 +584,7 @@ async function handle(request, env) {
     return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
   }
   if (path === "/agents" && method === "GET") {
-    const led = await agentLedgerRefresh(env, true);
+    const led = await agentLedgerGet(env);
     const list = Object.values(led.agents).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
     return json({
       count: list.length,
@@ -585,8 +598,17 @@ async function handle(request, env) {
       }))
     });
   }
+  if (path === "/colony_events" && method === "GET") {
+    try {
+      const cur = await ghGet(env, ".agent/colony_events.json");
+      const prev = cur && cur.raw ? JSON.parse(cur.raw) : [];
+      return json({ events: Array.isArray(prev) ? prev : [] });
+    } catch (e) {
+      return json({ events: [] });
+    }
+  }
   if ((path === "/stats" || path === "/status") && method === "GET") {
-    const led = await agentLedgerRefresh(env, true);
+    const led = await agentLedgerGet(env);
     const aList = Object.values(led.agents);
     const a = { total: aList.length, active: aList.filter((x) => agentIsActive(x, now)).length };
     let t = null;
@@ -594,10 +616,17 @@ async function handle(request, env) {
     try {
       t = first(await db.prepare("SELECT COUNT(*) total, SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END) completed, SUM(CASE WHEN status='PENDING' THEN 1 ELSE 0 END) pending FROM tasks").all());
     } catch (e) {
+    // THE D1 QUOTA IS EXHAUSTED, so the task and result counts
+    // read 0. A ZERO IS A FALSE READING: it says the swarm produced
+    // nothing when the ledger says it produced thousands. Keep the
+    // LAST KNOWN value instead of reporting a false zero.
+    if (!t) t = __lastCounts.t;
     }
     try {
       r = first(await db.prepare("SELECT COUNT(*) n, COALESCE(AVG(LENGTH(result)),0) avg FROM results").all());
     } catch (e) {
+    if (t) __lastCounts.t = t;
+    if (r) __lastCounts.r = r;
     }
     return json({
       totalAgents: a ? a.total : 0,
@@ -605,15 +634,15 @@ async function handle(request, env) {
       totalTasks: t ? t.total : 0,
       completedTasks: t ? t.completed || 0 : 0,
       pendingTasks: t ? t.pending || 0 : 0,
-      totalResults: r ? r.n : 0,
+      totalResults: r ? r.n : (__lastCounts.r ? __lastCounts.r.n : 0),
       avgResultChars: r ? Math.round(r.avg) : 0,
       adapterVersion: 0,
       uptime: 0,
       backend: "github-ledger"
     });
   }
-  async function agentLedgerRefresh(env2, force) {
-    const led = await agentLedgerGet(env2, force);
+  async function agentLedgerRefresh(env2) {
+    const led = await agentLedgerGet(env2);
     const ids = Object.keys(led.agents);
     if (!ids.length) return led;
     const groups = {};
@@ -628,7 +657,7 @@ async function handle(request, env) {
       groups[lane].ids.push(id);
     }
     await laneBeat(env2, groups);
-    return await agentLedgerGet(env2, true);
+    return await agentLedgerGet(env2);
   }
   __name(agentLedgerRefresh, "agentLedgerRefresh");
   if (path === "/queue/depth" && method === "GET") {

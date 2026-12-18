@@ -90,11 +90,25 @@ def agent_ids():
     return out
 
 
-def cmd_beat():
+def cmd_beat(attempts=3):
     ids = agent_ids()
     hub = vault.hub()
-    r1 = post(hub + "/batch_register", {"agents": ids})
-    r2 = post(hub + "/batch_beat", {"agents": ids})
+    # THE GITHUB API RATE LIMIT BITES, AND A BEAT THAT WRITES SIX OF
+    # TEN LANES LEAVES THE OTHER FOUR STALE, WHICH IS WHY THE COUNT
+    # SAT AT NINETY. SO THE BEAT IS TRIED AGAIN, AND EACH ATTEMPT IS
+    # CHECKED AGAINST THE COUNT.
+    r1 = r2 = {}
+    for attempt in range(attempts):
+        r1 = post(hub + "/batch_register", {"agents": ids})
+        r2 = post(hub + "/batch_beat", {"agents": ids})
+        d = jget(hub + "/stats")
+        active = d.get("activeAgents") or 0
+        target = vault.target_count()
+        print("  the attempt %d: the register wrote %s lanes, the beat wrote %s, the active is %s of %s"
+              % (attempt + 1, r1.get("lanes"), r2.get("lanes"), active, target))
+        if active >= target:
+            break
+        time.sleep(4)
     print("  the register:", json.dumps(r1)[:150])
     print("  the beat:", json.dumps(r2)[:150])
     return r1, r2
