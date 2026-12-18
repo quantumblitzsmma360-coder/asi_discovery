@@ -24,31 +24,26 @@ import json, os, sys, time, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 sys.path.insert(0, ROOT)
+import vault
 
 UA = "ASI-Swarm-Agent/1.0"
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 D = os.path.join(ROOT, ".agent")
 STATE = os.path.join(D, "activator_state.json")
 LOG = os.path.join(ROOT, "logs", "activator.log")
-HUB = "https://asi-swarm-hub.23m229.workers.dev"
+HUB = vault.hub()
 SEED = 137
 
 # THE LANES. each agent has one, and the lane is what it works on.
-LANES = [
-    ("contraction", ["reasoning", "math", "verification"]),
-    ("modification", ["reasoning", "math", "verification"]),
-    ("soundness", ["reasoning", "formal-methods", "verification"]),
-    ("monotone", ["reasoning", "research"]),
-    ("adversarial", ["verification", "research"]),
-    ("escalation", ["research", "automation"]),
-    ("routing", ["coding", "automation"]),
-    ("data", ["coding", "data"]),
-    ("proof", ["formal-methods", "verification"]),
-    ("search", ["research", "reasoning"]),
-]
+# THE NAMES AND THE CAPABILITIES COME FROM THE VAULT, AT RUNTIME.
+# NOTHING IS EMBEDDED, SO A CHANGE TO THE VAULT IS A CHANGE TO
+# EVERY WORKER AT ONCE, AND NOTHING HAS TO BE REWRITTEN.
+import vault
+_V = vault.load()
+LANES = [(lane, _V.get("the_capabilities", {}).get(lane, ["reasoning", "verification"]))
+         for lane in vault.lanes()]
 
-# THE COUNT. the swarm holds a hundred live agents.
-TARGET = 100
+TARGET = vault.target_count()
 
 
 def log(m):

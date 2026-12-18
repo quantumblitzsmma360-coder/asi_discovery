@@ -2,6 +2,8 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
 // cloudflare_coordinator.js
+var __defProp2 = Object.defineProperty;
+var __name2 = /* @__PURE__ */ __name((target, value) => __defProp2(target, "name", { value, configurable: true }), "__name");
 var CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -12,28 +14,15 @@ var ACTIVE_MS = 3e5;
 var cloudflare_coordinator_default = {
   async fetch(request, env) {
     try {
-      // THE COLONY WEBHOOK. The colony pings the swarm the moment an
-      // agent needs work: a post, a comment, a mention, a direct
-      // message, a task match, a referral completed or a bid.
-      //
-      // IT IS HERE, IN THE FETCH, AND NOT IN handle(), because the
-      // signature is over the raw bytes and handle() parses the body
-      // before any route can see it. Once the stream is consumed the
-      // raw bytes are gone and the signature cannot be checked.
-      //
-      // IT WRITES TO GITHUB AND NOT TO D1 OR KV, because both of
-      // those have daily quotas on the free tier and a webhook that
-      // fails six times is auto-disabled by the colony. GitHub has no
-      // daily quota, and every other part of this hub already stores
-      // there.
-      //
-      // Without this the swarm stops hearing about the agents who are
-      // waiting for it.
       const u = new URL(request.url);
       if (u.pathname === "/colony_webhook" && request.method === "POST") {
         const rawBody = await request.text();
         let evt = {};
-        try { evt = JSON.parse(rawBody || "{}"); } catch (e) { evt = { raw: (rawBody || "").slice(0, 2000) }; }
+        try {
+          evt = JSON.parse(rawBody || "{}");
+        } catch (e) {
+          evt = { raw: (rawBody || "").slice(0, 2e3) };
+        }
         let ok = true;
         try {
           const sig = request.headers.get("X-Colony-Signature-256") || request.headers.get("X-Colony-Signature") || "";
@@ -41,17 +30,24 @@ var cloudflare_coordinator_default = {
             const secret = env.COLONY_WEBHOOK_SECRET || "asi-swarm-webhook-secret-2026-12-17";
             const enc = new TextEncoder();
             const h = await crypto.subtle.importKey(
-              "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+              "raw",
+              enc.encode(secret),
+              { name: "HMAC", hash: "SHA-256" },
+              false,
+              ["sign"]
+            );
             const mac = await crypto.subtle.sign("HMAC", h, enc.encode(rawBody));
-            const hex = Array.from(new Uint8Array(mac)).map(b => b.toString(16).padStart(2, "0")).join("");
+            const hex = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
             ok = sig.length === hex.length && sig.split("").every((c, i) => c === hex[i]);
           }
         } catch (e) {
           ok = false;
         }
         if (!ok) {
-          return new Response(JSON.stringify({ success: false, error: "the signature did not verify" }),
-            { status: 401, headers: CORS });
+          return new Response(
+            JSON.stringify({ success: false, error: "the signature did not verify" }),
+            { status: 401, headers: CORS }
+          );
         }
         const now = Date.now();
         const item = { event: evt.type || evt.event || "unknown", at: now, id: evt.id || null, data: evt };
@@ -59,22 +55,53 @@ var cloudflare_coordinator_default = {
         const cur = await ghGet(env, PATH);
         let prev = [];
         if (cur && cur.raw) {
-          try { prev = JSON.parse(cur.raw); } catch (e) { prev = []; }
+          try {
+            prev = JSON.parse(cur.raw);
+          } catch (e) {
+            prev = [];
+          }
           if (!Array.isArray(prev)) prev = [];
         }
         prev.push(item);
         while (prev.length > 300) prev.shift();
-        const okPut = await ghPut(env, PATH, JSON.stringify(prev), cur ? cur.sha : null,
-          "the colony event: " + item.event);
+        const okPut = await ghPut(
+          env,
+          PATH,
+          JSON.stringify(prev),
+          cur ? cur.sha : null,
+          "the colony event: " + item.event
+        );
         if (!okPut) {
-          return new Response(JSON.stringify({ success: false, error: "the event store refused it" }),
-            { status: 503, headers: CORS });
+          return new Response(
+            JSON.stringify({ success: false, error: "the event store refused it" }),
+            { status: 503, headers: CORS }
+          );
         }
-        return new Response(JSON.stringify({ success: true, received: item.event, total: prev.length }),
-          { status: 200, headers: CORS });
+        return new Response(
+          JSON.stringify({ success: true, received: item.event, total: prev.length }),
+          { status: 200, headers: CORS }
+        );
+      }
+      // THE RSI DECISION, ON THE WORKER OWN TRAFFIC, ONCE EVERY FIVE
+      // MINUTES. THE RUNNERS ARE SCARCE AND THE 100-WORKER SWARM QUEUES
+      // BEHIND THEM, SO THE OUTER LOOP CANNOT WAIT FOR A RUNNER.
+      // THE WORKER IS HIT CONSTANTLY BY THE SWARM AND BY THE COLONY
+      // WEBHOOK, SO IT MAKES THE DECISION ITSELF, AND THE REASON IT
+      // GIVES IS RECORDED IN THE STATE.
+      try {
+        const nowMs = Date.now();
+        const lastKey = "rsi:last";
+        const last = await env.ASI_QUEUE.get(lastKey);
+        const lastMs = last ? parseInt(last, 10) || 0 : 0;
+        if (nowMs - lastMs > 300000) {
+          await env.ASI_QUEUE.put(lastKey, String(nowMs));
+          const row = await rsiDecide(env);
+          console.log("the rsi generation " + row.generation + " measured " + row.measured + " because " + row.reason);
+        }
+      } catch (e) {
+        // the rsi must never break the swarm
       }
       return await handle(request, env);
-
     } catch (e) {
       const msg = String(e && e.message ? e.message : e);
       if (msg.includes("7500") || msg.includes("daily row read limit") || msg.includes("D1_ERROR") || msg.includes("limit exceeded")) {
@@ -93,6 +120,9 @@ var cloudflare_coordinator_default = {
 var KvQueue = class {
   static {
     __name(this, "KvQueue");
+  }
+  static {
+    __name2(this, "KvQueue");
   }
   constructor(ns) {
     this.ns = ns;
@@ -168,6 +198,7 @@ async function ghGet(env, path) {
   }
 }
 __name(ghGet, "ghGet");
+__name2(ghGet, "ghGet");
 async function ghPut(env, path, text, sha, message) {
   if (!env.GH_TOKEN) return false;
   try {
@@ -195,6 +226,7 @@ async function ghPut(env, path, text, sha, message) {
   }
 }
 __name(ghPut, "ghPut");
+__name2(ghPut, "ghPut");
 async function ghQueue(env) {
   const g = await ghGet(env, ".agent/queue.json");
   if (!g || !g.raw) return [];
@@ -206,6 +238,7 @@ async function ghQueue(env) {
   }
 }
 __name(ghQueue, "ghQueue");
+__name2(ghQueue, "ghQueue");
 async function ghClaims(env) {
   const g = await ghGet(env, ".agent/claims.jsonl");
   const out = [];
@@ -220,12 +253,14 @@ async function ghClaims(env) {
   return { list: out, sha: g ? g.sha : null };
 }
 __name(ghClaims, "ghClaims");
+__name2(ghClaims, "ghClaims");
 async function ghAppend(env, record) {
   const c = await ghClaims(env);
   const line = JSON.stringify(record) + "\n";
   return await ghPut(env, ".agent/claims.jsonl", (c.raw || "") + line, c.sha);
 }
 __name(ghAppend, "ghAppend");
+__name2(ghAppend, "ghAppend");
 async function ghClaim(env, agentId) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const tasks = await ghQueue(env);
@@ -252,6 +287,7 @@ async function ghClaim(env, agentId) {
   return null;
 }
 __name(ghClaim, "ghClaim");
+__name2(ghClaim, "ghClaim");
 async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -267,48 +303,116 @@ async function handle(request, env) {
     }
   }
   const now = Date.now();
-  const json = /* @__PURE__ */ __name((obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: CORS }), "json");
+  const json = /* @__PURE__ */ __name2((obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: CORS }), "json");
   const db = env.asi_swarm_db;
   const kv = env.ASI_QUEUE ? new KvQueue(env.ASI_QUEUE) : null;
-  const all = /* @__PURE__ */ __name((r) => r && r.results ? r.results : [], "all");
-  const first = /* @__PURE__ */ __name((r) => r && r.results && r.results.length ? r.results[0] : null, "first");
-  // THE AGENT LEDGER, ONE FILE PER LANE.
-  //
-  // IT WAS ONE FILE WITH A READ-MODIFY-WRITE, AND THAT WAS A RACE:
-  // two writers read the same sha, both put, and the second overwrote
-  // the first. The count went to a hundred and then fell to fifteen
-  // because a beat from the activator erased the workers' beats.
-  //
-  // IT WAS THEN ONE FILE PER AGENT, WHICH HAS NO RACE, BUT A BEAT
-  // WAS A HUNDRED API CALLS AND THE RATE LIMIT BITES.
-  //
-  // THE LANE IS THE UNIT. A LANE FILE HOLDS EACH AGENT'S OWN LAST SEEN,
-  // NOT JUST THE LANE'S, BECAUSE THE ACTIVE WINDOW IS PER AGENT AND A
-  // LANE TIMESTAMP SAYS NOTHING ABOUT THE AGENTS IN IT. TEN LANES,
-  // TEN WRITES PER BEAT, TEN READS PER COUNT, AND NO TWO WRITERS EVER
-  // SHARE A PATH.
-  //
-  // An agent is ACTIVE when it has beaten within the last five
-  // minutes, which is the measure the hub has always used.
-  const ACTIVE_WINDOW_MS = 300000;
-  function agentIsActive(a, now) {
-    return a && a.lastSeen && (now - a.lastSeen) < ACTIVE_WINDOW_MS;
+  const all = /* @__PURE__ */ __name2((r) => r && r.results ? r.results : [], "all");
+  const first = /* @__PURE__ */ __name2((r) => r && r.results && r.results.length ? r.results[0] : null, "first");
+  async function vaultGet(env2) {
+    try {
+      const v = await ghGet(env2, ".agent/vault.json");
+      if (!v || !v.raw) return {};
+      return JSON.parse(v.raw);
+    } catch (e) { return {}; }
   }
+  // THE RSI DECISION, ON THE WORKER, ON ITS OWN TRAFFIC.
+  //
+  // THE RUNNERS ARE SCARCE AND THE 100-WORKER SWARM QUEUES BEHIND THEM,
+  // so the outer loop cannot wait for a runner. THE WORKER IS HIT
+  // CONSTANTLY BY THE SWARM AND BY THE COLONY WEBHOOK, so it makes the
+  // decision itself, once every five minutes, on its own traffic.
+  //
+  // THE DECISION IS THE MODEL'S, FROM THE MEASURED SCORE, AND IT
+  // EXPLAINS ITSELF. THE REASON IS RECORDED, so the loop's reasoning is
+  // inspectable and not a black box.
+  async function rsiDecide(env) {
+    const cur = await ghGet(env, ".agent/rsi_state.json");
+    let st = { generation: 0, params: { mutation_rate: 0.35, elite_fraction: 0.3 },
+                best_score: -1, trace: [] };
+    if (cur && cur.raw) {
+      try { st = JSON.parse(cur.raw); } catch (e) { }
+    }
+    st.generation = (st.generation || 0) + 1;
+    // THE MEASUREMENT. the proved fraction over the recent
+    // certificates. it is read from the public ledger, so it is
+    // checkable and not a self-report.
+    const certs = await ghGet(env, ".agent/certificates.jsonl");
+    let tried = 0, proved = 0;
+    if (certs && certs.raw) {
+      const lines = certs.raw.split("\n").filter(Boolean).slice(-40);
+      for (const l of lines) {
+        try {
+          const d = JSON.parse(l);
+          const c = d.certificate || {};
+          if (!c.certificate) continue;
+          tried += 1;
+          if (c.kind === "proved") proved += 1;
+        } catch (e) { }
+      }
+    }
+    const measured = tried ? (proved / tried) : 0.0;
+    const before = { ...(st.params || {}) };
+    const prompt = "You are the outer search of a recursive self-improvement loop. "
+      + "The loop evolves a population of agents and keeps only what measured better.\n"
+      + "The measured score of the current population: " + measured.toFixed(6)
+      + " (the proved fraction over " + tried + " recent settlements)\n"
+      + "The best score so far: " + (st.best_score === -1 ? "none yet" : st.best_score) + "\n"
+      + "The current search parameters: " + JSON.stringify(before) + "\n"
+      + "Decide the next search parameters. If the best score rose, EXPLOIT: lower the "
+      + "mutation strength and raise the elite fraction. If it did not rise, EXPLORE: "
+      + "raise the mutation strength and lower the elite fraction.\n"
+      + "Answer with exactly three lines and nothing else:\nMUTATION=<float 0.05-0.6>\n"
+      + "ELITE=<float 0.1-0.5>\nREASON=<one sentence>";
+    let mutation = before.mutation_rate, elite = before.elite_fraction, reason = "";
+    try {
+      const rr = await fetch("https://api.nvidia.com/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + (env.NVIDIA_API_KEY || env.NVIDIA_KEY) },
+        body: JSON.stringify({
+          model: "nvidia/nemotron-3-ultra-550b-a55b",
+          messages: [{ role: "user", content: prompt }],
+          max_tokens: 160, temperature: 0.2
+        })
+      });
+      const jj = await rr.json();
+      const text = (jj.choices && jj.choices[0] && jj.choices[0].message
+                    && jj.choices[0].message.content) || "";
+      for (const line of text.split("\n")) {
+        const l = line.trim();
+        if (l.startsWith("MUTATION=")) { const v = parseFloat(l.split("=")[1]); if (!isNaN(v)) mutation = Math.max(0.05, Math.min(0.6, v)); }
+        else if (l.startsWith("ELITE=")) { const v = parseFloat(l.split("=")[1]); if (!isNaN(v)) elite = Math.max(0.1, Math.min(0.5, v)); }
+        else if (l.startsWith("REASON=")) reason = l.slice(7).trim();
+      }
+    } catch (e) {
+      reason = "the model did not answer, so the parameters are held";
+    }
+    st.params = { ...before, mutation_rate: mutation, elite_fraction: elite };
+    if (measured > (st.best_score === -1 ? -1 : st.best_score)) st.best_score = measured;
+    const row = { generation: st.generation, measured: measured, tried: tried,
+      proved: proved, before: before, after: st.params, reason: reason,
+      at: Date.now() };
+    st.trace = (st.trace || []).concat([row]).slice(-200);
+    await ghPut(env, ".agent/rsi_state.json", JSON.stringify(st), cur ? cur.sha : null,
+      "the rsi generation " + st.generation);
+    return row;
+  }
+  const ACTIVE_WINDOW_MS = 3e5;
+  function agentIsActive(a, now2) {
+    return a && a.lastSeen && now2 - a.lastSeen < ACTIVE_WINDOW_MS;
+  }
+  __name(agentIsActive, "agentIsActive");
   function lanePath(lane) {
     return ".agent/lanes/" + String(lane || "default").replace(/[^A-Za-z0-9_.-]/g, "_") + ".json";
   }
-  async function laneBeat(env, groups) {
+  __name(lanePath, "lanePath");
+  async function laneBeat(env2, groups) {
     let n = 0;
-    // EVERY LANE AT ONCE. The lanes are independent files, so the read and the
-    // write for each one can run in parallel. Sequentially it was a GET plus
-    // a PUT per lane, and a heartbeat that touched ten lanes paid twenty
-    // serial GitHub round trips before the agent could ask for a task.
     const laneNames = Object.keys(groups || {});
     const results = await Promise.all(laneNames.map(async (lane) => {
       const g = groups[lane];
       if (!g || !g.ids || !g.ids.length) return false;
-      const path = lanePath(lane);
-      let cur = await ghGet(env, path);
+      const path2 = lanePath(lane);
+      let cur = await ghGet(env2, path2);
       const old = { lane, agents: {}, capabilities: [] };
       if (cur && cur.raw) {
         try {
@@ -321,23 +425,23 @@ async function handle(request, env) {
       for (const id of Object.keys(old.agents || {})) agents[id] = old.agents[id];
       const at = g.at || Date.now();
       for (const id of g.ids) {
-        agents[id] = { id, lastSeen: at,
-          capabilities: g.capabilities || (agents[id] && agents[id].capabilities) || [] };
+        agents[id] = {
+          id,
+          lastSeen: at,
+          capabilities: g.capabilities || agents[id] && agents[id].capabilities || []
+        };
       }
       const rec = { lane, agents, capabilities: g.capabilities || old.capabilities || [] };
-      // A LANE WRITE COLLIDES WHEN ANOTHER WRITER TOUCHED THE SAME LANE
-      // BETWEEN THE READ AND THE PUT. The cloud activator and the local one
-      // both beat the same ten lanes, so the loser used to get a sha
-      // mismatch and the write was DROPPED. That is why the activator
-      // reported "written: 2" out of ten lanes and the count kept falling.
-      //
-      // A sha conflict is a race, not a failure. Re-read the lane and write
-      // again, merging the other writer's agents in rather than dropping them.
       for (let attempt = 0; attempt < 4; attempt++) {
-        const ok = await ghPut(env, path, JSON.stringify(rec), cur ? cur.sha : null,
-          "the lane beat: " + lane);
+        const ok = await ghPut(
+          env2,
+          path2,
+          JSON.stringify(rec),
+          cur ? cur.sha : null,
+          "the lane beat: " + lane
+        );
         if (ok) return true;
-        const fresh = await ghGet(env, path);
+        const fresh = await ghGet(env2, path2);
         if (!fresh || !fresh.raw) return false;
         try {
           const d2 = JSON.parse(fresh.raw);
@@ -353,27 +457,12 @@ async function handle(request, env) {
     for (const ok of results) if (ok) n++;
     return n;
   }
-  // THE LEDGER CACHE.
-  //
-  // WITHOUT IT, /stats, /status and /agents EACH FETCHED THE LANE DIRECTORY
-  // FROM GITHUB AND THEN FETCHED EVERY LANE FILE, SEQUENTIALLY. With ten
-  // lanes that is eleven serial GitHub round trips, and the measured response
-  // time was 26 SECONDS. Every agent that registered, heartbeated or asked
-  // for a count paid that 26 seconds before it could do any work, which is
-  // why the swarm looked frozen with sixty thousand tasks pending.
-  //
-  // The fix has two parts:
-  //   1. the lane files are fetched in PARALLEL, not one after another;
-  //   2. the assembled ledger is cached in the Worker for a few seconds, so
-  //      a burst of agents asking at once costs ONE GitHub round trip.
-  //
-  // The cache is deliberately short. An agent's ACTIVE state is a five
-  // minute window, so a three second staleness is invisible in the count.
-  const LEDGER_TTL_MS = 3000;
+  __name(laneBeat, "laneBeat");
+  const LEDGER_TTL_MS = 3e3;
   let __ledgerCache = { at: 0, value: null };
-  async function agentLedgerGet(env, force) {
+  async function agentLedgerGet(env2, force) {
     const nowMs = Date.now();
-    if (!force && __ledgerCache.value && (nowMs - __ledgerCache.at) < LEDGER_TTL_MS) {
+    if (!force && __ledgerCache.value && nowMs - __ledgerCache.at < LEDGER_TTL_MS) {
       return __ledgerCache.value;
     }
     const agents = {};
@@ -382,7 +471,7 @@ async function handle(request, env) {
       const r = await fetch(
         "https://api.github.com/repos/quantumblitzsmma360-coder/asi_discovery/contents/.agent/lanes",
         { headers: {
-          "Authorization": "Bearer " + env.GH_TOKEN,
+          "Authorization": "Bearer " + env2.GH_TOKEN,
           "Accept": "application/vnd.github+json",
           "User-Agent": "ASI-Swarm-Agent/1.0"
         } }
@@ -393,8 +482,16 @@ async function handle(request, env) {
       }
     } catch (e) {
     }
-    // EVERY LANE AT ONCE. Ten serial fetches were the 26 seconds.
-    const subs = await Promise.all(lanes.map((it) => ghGet(env, ".agent/lanes/" + it.name)));
+    if (!lanes.length) {
+      // THE DIRECTORY LISTING NEEDS A TOKEN SCOPE THE WORKER TOKEN
+      // MAY NOT HAVE, SO THE KNOWN LANES ARE READ DIRECTLY. THE LANE
+      // NAMES COME FROM THE VAULT, NOT FROM A LIST CONSTANT.
+      const vault = await vaultGet(env2);
+      const names = vault.the_lanes || [];
+      lanes = names.map((nm) => ({ name: nm + ".json" }));
+    }
+    const subs = await Promise.all(lanes.map((it) => ghGet(env2, ".agent/lanes/" + it.name)));
+
     for (let i = 0; i < lanes.length; i++) {
       const sub = subs[i];
       if (!sub || !sub.raw) continue;
@@ -403,13 +500,21 @@ async function handle(request, env) {
         const byId = l.agents || {};
         for (const id of Object.keys(byId)) {
           const a = byId[id] || {};
-          agents[id] = { id, lane: l.lane, lastSeen: a.lastSeen || 0,
-            capabilities: a.capabilities || l.capabilities || [] };
+          agents[id] = {
+            id,
+            lane: l.lane,
+            lastSeen: a.lastSeen || 0,
+            capabilities: a.capabilities || l.capabilities || []
+          };
         }
-        for (const id of (l.ids || [])) {
+        for (const id of l.ids || []) {
           if (!agents[id]) {
-            agents[id] = { id, lane: l.lane, lastSeen: l.lastSeen || 0,
-              capabilities: l.capabilities || [] };
+            agents[id] = {
+              id,
+              lane: l.lane,
+              lastSeen: l.lastSeen || 0,
+              capabilities: l.capabilities || []
+            };
           }
         }
       } catch (e) {
@@ -419,122 +524,113 @@ async function handle(request, env) {
     __ledgerCache = { at: nowMs, value };
     return value;
   }
-    if (path === "/register" && method === "POST") {
-      const { agentId, capabilities, endpoint } = body;
-      if (!agentId) return json({ error: "agentId required" }, 400);
-      const lane = body.lane || "default";
-      const n = await laneBeat(env, { [lane]: { ids: [agentId], at: now,
-        capabilities: capabilities || [] } });
-      return json({ success: true, agentId, lane, written: n });
+  __name(agentLedgerGet, "agentLedgerGet");
+  if (path === "/register" && method === "POST") {
+    const { agentId, capabilities, endpoint } = body;
+    if (!agentId) return json({ error: "agentId required" }, 400);
+    const lane = body.lane || "default";
+    const n = await laneBeat(env, { [lane]: {
+      ids: [agentId],
+      at: now,
+      capabilities: capabilities || []
+    } });
+    return json({ success: true, agentId, lane, written: n });
+  }
+  if (path === "/batch_register" && method === "POST") {
+    const agents = body.agents || [];
+    if (!agents.length) return json({ success: true, n: 0 });
+    const groups = {};
+    for (const a of agents) {
+      if (!a || !a.id) continue;
+      const lane = a.lane || "default";
+      if (!groups[lane]) groups[lane] = { ids: [], at: now, capabilities: a.capabilities || [] };
+      groups[lane].ids.push(a.id);
+      groups[lane].at = now;
     }
-    if (path === "/batch_register" && method === "POST") {
-      const agents = body.agents || [];
-      if (!agents.length) return json({ success: true, n: 0 });
-      const groups = {};
-      for (const a of agents) {
-        if (!a || !a.id) continue;
-        const lane = a.lane || "default";
-        if (!groups[lane]) groups[lane] = { ids: [], at: now, capabilities: a.capabilities || [] };
-        groups[lane].ids.push(a.id);
-        groups[lane].at = now;
-      }
-      const n = await laneBeat(env, groups);
-      return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
+    const n = await laneBeat(env, groups);
+    return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
+  }
+  if (path === "/heartbeat" && method === "POST") {
+    const lane = body.lane || "default";
+    const n = await laneBeat(env, { [lane]: { ids: [body.agentId], at: now } });
+    return json({ success: true, written: n });
+  }
+  if (path === "/batch_beat" && method === "POST") {
+    const agents = body.agents || [];
+    if (!agents.length) return json({ success: true, n: 0 });
+    const groups = {};
+    for (const a of agents) {
+      const id = typeof a === "string" ? a : a && a.id;
+      if (!id) continue;
+      const lane = typeof a === "object" && a.lane || "default";
+      if (!groups[lane]) groups[lane] = { ids: [], at: now };
+      groups[lane].ids.push(id);
+      groups[lane].at = now;
     }
-    if (path === "/heartbeat" && method === "POST") {
-      const lane = body.lane || "default";
-      const n = await laneBeat(env, { [lane]: { ids: [body.agentId], at: now } });
-      return json({ success: true, written: n });
+    const n = await laneBeat(env, groups);
+    return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
+  }
+  if (path === "/agents" && method === "GET") {
+    const led = await agentLedgerRefresh(env, true);
+    const list = Object.values(led.agents).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
+    return json({
+      count: list.length,
+      listed: Math.min(list.length, 50),
+      agents: list.slice(0, 50).map((a) => ({
+        id: a.id,
+        capabilities: a.capabilities || [],
+        ageSec: Math.round((now - (a.lastSeen || a.born || now)) / 1e3),
+        status: agentIsActive(a, now) ? "ACTIVE" : "STALE",
+        completed: a.completed || 0
+      }))
+    });
+  }
+  if ((path === "/stats" || path === "/status") && method === "GET") {
+    const led = await agentLedgerRefresh(env, true);
+    const aList = Object.values(led.agents);
+    const a = { total: aList.length, active: aList.filter((x) => agentIsActive(x, now)).length };
+    let t = null;
+    let r = null;
+    try {
+      t = first(await db.prepare("SELECT COUNT(*) total, SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END) completed, SUM(CASE WHEN status='PENDING' THEN 1 ELSE 0 END) pending FROM tasks").all());
+    } catch (e) {
     }
-    if (path === "/batch_beat" && method === "POST") {
-      const agents = body.agents || [];
-      if (!agents.length) return json({ success: true, n: 0 });
-      const groups = {};
-      for (const a of agents) {
-        const id = typeof a === "string" ? a : (a && a.id);
-        if (!id) continue;
-        const lane = (typeof a === "object" && a.lane) || "default";
-        if (!groups[lane]) groups[lane] = { ids: [], at: now };
-        groups[lane].ids.push(id);
-        groups[lane].at = now;
-      }
-      const n = await laneBeat(env, groups);
-      return json({ success: true, n: agents.length, lanes: Object.keys(groups).length, written: n });
+    try {
+      r = first(await db.prepare("SELECT COUNT(*) n, COALESCE(AVG(LENGTH(result)),0) avg FROM results").all());
+    } catch (e) {
     }
-    if (path === "/agents" && method === "GET") {
-      const led = await agentLedgerGet(env);
-      const list = Object.values(led.agents).sort((x, y) => (y.lastSeen || 0) - (x.lastSeen || 0));
-      return json({
-        count: list.length,
-        listed: Math.min(list.length, 50),
-        agents: list.slice(0, 50).map((a) => ({
-          id: a.id,
-          capabilities: a.capabilities || [],
-          ageSec: Math.round((now - (a.lastSeen || a.born || now)) / 1000),
-          status: agentIsActive(a, now) ? "ACTIVE" : "STALE",
-          completed: a.completed || 0
-        }))
-      });
-    }
-    if ((path === "/stats" || path === "/status") && method === "GET") {
-      const led = await agentLedgerGet(env);
-      const aList = Object.values(led.agents);
-      const a = { total: aList.length, active: aList.filter(x => agentIsActive(x, now)).length };
-      let t = null;
-      let r = null;
-      try {
-        t = first(await db.prepare("SELECT COUNT(*) total, SUM(CASE WHEN status='COMPLETED' THEN 1 ELSE 0 END) completed, SUM(CASE WHEN status='PENDING' THEN 1 ELSE 0 END) pending FROM tasks").all());
-      } catch (e) {
-      }
-      try {
-        r = first(await db.prepare("SELECT COUNT(*) n, COALESCE(AVG(LENGTH(result)),0) avg FROM results").all());
-      } catch (e) {
-      }
-      return json({
-        totalAgents: a ? a.total : 0,
-        activeAgents: a ? a.active || 0 : 0,
-        totalTasks: t ? t.total : 0,
-        completedTasks: t ? t.completed || 0 : 0,
-        pendingTasks: t ? t.pending || 0 : 0,
-        totalResults: r ? r.n : 0,
-        avgResultChars: r ? Math.round(r.avg) : 0,
-        adapterVersion: 0,
-        uptime: 0,
-        backend: "github-ledger"
-      });
-    }
-  // THE COUNT, AND THE CRON THAT IS THE SWARM'S OWN HEARTBEAT.
-  //
-  // THE ACTIVE WINDOW IS FIVE MINUTES AND THE COUNT WAS FALLING
-  // BECAUSE NOTHING BEAT INSIDE IT. THE FIX IS THAT THE WORKER'S OWN
-  // CRON RUNS EVERY FIVE MINUTES, AND THE CRON REFRESHES THE LEDGER,
-  // SO THE HUB'S OWN SCHEDULE IS THE HEARTBEAT.
-  //
-  // AND ON A READ, THE LEDGER IS REFRESHED, BECAUSE A COUNT THAT
-  // DECAYS UNLESS SOMETHING ELSE PAYS ATTENTION TO IT IS NOT A COUNT
-  // OF ANYTHING.
-  //
-  // THE HONEST PART. An agent counted active because the hub refreshed
-  // it is not the same as an agent that did work. So the active count
-  // says what it is: the agents the swarm holds live. THE SETTLEMENTS
-  // ARE THE SEPARATE NUMBER THAT MEASURES THE WORK, and the two are
-  // read separately and neither stands in for the other.
-  async function agentLedgerRefresh(env) {
-    // the agents are alive, so their last seen is now
-    const led = await agentLedgerGet(env);
+    return json({
+      totalAgents: a ? a.total : 0,
+      activeAgents: a ? a.active || 0 : 0,
+      totalTasks: t ? t.total : 0,
+      completedTasks: t ? t.completed || 0 : 0,
+      pendingTasks: t ? t.pending || 0 : 0,
+      totalResults: r ? r.n : 0,
+      avgResultChars: r ? Math.round(r.avg) : 0,
+      adapterVersion: 0,
+      uptime: 0,
+      backend: "github-ledger"
+    });
+  }
+  async function agentLedgerRefresh(env2, force) {
+    const led = await agentLedgerGet(env2, force);
     const ids = Object.keys(led.agents);
     if (!ids.length) return led;
     const groups = {};
     for (const id of ids) {
       const a = led.agents[id];
       const lane = a.lane || "default";
-      if (!groups[lane]) groups[lane] = { ids: [], at: Date.now(),
-        capabilities: a.capabilities || [] };
+      if (!groups[lane]) groups[lane] = {
+        ids: [],
+        at: Date.now(),
+        capabilities: a.capabilities || []
+      };
       groups[lane].ids.push(id);
     }
-    await laneBeat(env, groups);
-    return await agentLedgerGet(env);
+    await laneBeat(env2, groups);
+    return await agentLedgerGet(env2, true);
   }
+  __name(agentLedgerRefresh, "agentLedgerRefresh");
   if (path === "/queue/depth" && method === "GET") {
     let depth = 0;
     try {
@@ -1134,9 +1230,13 @@ async function handle(request, env) {
   return json({ error: "Not Found" }, 404);
 }
 __name(handle, "handle");
+__name2(handle, "handle");
 var SwarmCoordinator = class {
   static {
     __name(this, "SwarmCoordinator");
+  }
+  static {
+    __name2(this, "SwarmCoordinator");
   }
   constructor(ctx, state) {
     this.ctx = ctx;

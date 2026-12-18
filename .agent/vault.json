@@ -1,0 +1,76 @@
+{
+  "the_account_id": "e03fe00f3e766275123da3a5abf259a4",
+  "the_active_window_ms": 300000,
+  "the_beat_seconds": 180,
+  "the_branch": "master",
+  "the_capabilities": {
+    "adversarial": [
+      "verification",
+      "research"
+    ],
+    "contraction": [
+      "reasoning",
+      "math",
+      "verification"
+    ],
+    "data": [
+      "coding",
+      "data"
+    ],
+    "escalation": [
+      "research",
+      "automation"
+    ],
+    "modification": [
+      "reasoning",
+      "math",
+      "verification"
+    ],
+    "monotone": [
+      "reasoning",
+      "research"
+    ],
+    "proof": [
+      "formal-methods",
+      "verification"
+    ],
+    "routing": [
+      "coding",
+      "automation"
+    ],
+    "search": [
+      "research",
+      "reasoning"
+    ],
+    "soundness": [
+      "reasoning",
+      "formal-methods",
+      "verification"
+    ]
+  },
+  "the_colony": "https://thecolony.ai",
+  "the_crossover_rate": 0.4,
+  "the_elite_fraction": 0.3,
+  "the_hub": "https://asi-swarm-hub.23m229.workers.dev",
+  "the_lanes": [
+    "contraction",
+    "modification",
+    "soundness",
+    "monotone",
+    "adversarial",
+    "escalation",
+    "routing",
+    "data",
+    "proof",
+    "search"
+  ],
+  "the_mutation_rate": 0.35,
+  "the_population": 10,
+  "the_raw": "https://raw.githubusercontent.com/quantumblitzsmma360-coder/asi_discovery/master",
+  "the_repo": "quantumblitzsmma360-coder/asi_discovery",
+  "the_rsi_interval_ms": 300000,
+  "the_seed": 137,
+  "the_target_active_count": 100,
+  "the_webhook_secret": "asi-swarm-webhook-secret-2026-12-17",
+  "the_worker_script": "asi-swarm-hub"
+}
