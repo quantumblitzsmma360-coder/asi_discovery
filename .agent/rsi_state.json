@@ -1,0 +1,1 @@
+{"generation":1,"params":{"mutation_rate":0.35,"elite_fraction":0.3},"best_score":0,"trace":[{"generation":1,"measured":0,"tried":0,"proved":0,"before":{"mutation_rate":0.35,"elite_fraction":0.3},"after":{"mutation_rate":0.35,"elite_fraction":0.3},"reason":"the model did not answer, so the parameters are held","at":1797613136045}],"lastDecision":1797613136045}
